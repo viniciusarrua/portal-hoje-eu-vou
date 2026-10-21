@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" width="100%" height="100%">
+  <rect width="300" height="120" rx="12" fill="#0F172A"/>
+  <g transform="translate(25, 20)">
+    <!-- Monogram Ring -->
+    <circle cx="35" cy="40" r="30" fill="none" stroke="#38BDF8" stroke-width="2"/>
+    <circle cx="35" cy="40" r="26" fill="none" stroke="#0284C7" stroke-width="1" stroke-dasharray="2 3"/>
+    <text x="35" y="47" fill="#FFFFFF" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="20" font-weight="700" text-anchor="middle">AC</text>
+    <!-- Brand Name -->
+    <text x="80" y="32" fill="#FFFFFF" font-family="'Playfair Display', Georgia, serif" font-size="22" font-weight="700" letter-spacing="1">ÁGUAS CLARAS</text>
+    <text x="82" y="48" fill="#38BDF8" font-family="'Inter', Arial, sans-serif" font-size="10" font-weight="800" letter-spacing="4">HOTEL &amp; SPA</text>
+    <g transform="translate(82, 56)">
+      <polygon points="5,0 6.5,4 11,4 7.5,7 9,11 5,8.5 1,11 2.5,7 -1,4 3.5,4" fill="#F59E0B"/>
+      <polygon points="20,0 21.5,4 26,4 22.5,7 24,11 20,8.5 16,11 17.5,7 14,4 18.5,4" fill="#F59E0B"/>
+      <polygon points="35,0 36.5,4 41,4 37.5,7 39,11 35,8.5 31,11 32.5,7 29,4 33.5,4" fill="#F59E0B"/>
+      <polygon points="50,0 51.5,4 56,4 52.5,7 54,11 50,8.5 46,11 47.5,7 44,4 48.5,4" fill="#F59E0B"/>
+    </g>
+  </g>
+</svg>

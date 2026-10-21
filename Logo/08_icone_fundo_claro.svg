@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="512" height="512" viewBox="0 0 512 512" version="1.1" role="img" aria-label="Hoje Eu Vou. Ícone fundo off-white">
+  <title>Hoje Eu Vou. Ícone fundo off-white</title>
+  <desc>Identidade Hoje Eu Vou. Marca vetorial em curvas, sem fontes externas, fundo transparente.</desc>
+<rect x="0" y="0" width="512" height="512" rx="110" ry="110" fill="#F7F4EC" />
+<g transform="translate(64 61) scale(1.2)">
+<g id="simbolo-rota-destino" fill="none" stroke="#1F1F1F" stroke-width="31" stroke-linecap="round" stroke-linejoin="round">
+ <path id="contorno-esquerdo" d="M 154,36 C 93,36 48,80 48,138 C 48,176 67,204 95,227" />
+ <path id="contorno-direito" d="M 154,36 C 214,36 259,80 259,138 C 259,183 233,211 173,282" />
+ <path id="rota-interna" d="M 104,263 C 126,232 146,211 177,184" />
+</g>
+<circle id="ponto-laranja" cx="154" cy="142" r="33" fill="#FF6400" />
+</g>
+</svg>

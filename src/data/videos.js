@@ -1,0 +1,117 @@
+export const YOUTUBE_CHANNEL = {
+  channelName: 'Canal Hoje Eu Vou',
+  channelUrl: 'https://youtube.com/@respiracomunicacao',
+  handle: '@hojeeuvou',
+  subscribers: '38.5K inscritos',
+  verified: true,
+  description: 'Canal oficial Hoje Eu Vou com cobertura completa de shows, 39ª Oktoberfest, turismo no Lago Dourado, passeios em Vera Cruz, estreias de cinema e a melhor gastronomia da nossa região.'
+};
+
+export const VIDEO_CATEGORIES = [
+  { id: 'todos', label: 'Todos os Vídeos' },
+  { id: 'turismo', label: 'Lago Dourado & Turismo' },
+  { id: 'oktoberfest', label: 'Oktoberfest & Shows' },
+  { id: 'regiao', label: 'Vera Cruz & Região' },
+  { id: 'cinema', label: 'Cinema & Cultura' },
+  { id: 'gastronomia', label: 'Gastronomia & Chopp' },
+  { id: 'podcast', label: 'Hoje Eu Vou Pod' },
+];
+
+export const FEATURED_VIDEOS = [
+  {
+    id: 'vid-oktoberfest',
+    title: '39ª Oktoberfest de Santa Cruz do Sul: Guia Oficial, Chopps Artesanais e Pavilhões',
+    category: 'Oktoberfest & Shows',
+    categoryFilter: 'oktoberfest',
+    duration: '06:40',
+    views: '112.500 visualizações',
+    date: 'Publicado há 2 dias',
+    thumbnail: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop',
+    youtubeEmbedId: 'fJ9rUzIMcZQ',
+    youtubeUrl: 'https://www.youtube.com/watch?v=fJ9rUzIMcZQ',
+    author: 'Canal Hoje Eu Vou',
+    badge: 'Em Alta',
+    featured: true,
+    summary: 'Acompanhe nossa equipe pelos pavilhões gastronômicos, mais de 40 estilos de chopp artesanal e os preparativos para os grandes shows nacionais na Arena.'
+  },
+  {
+    id: 'vid-lago-dourado',
+    title: 'Pôr do Sol no Lago Dourado: A Pista de 6km, Caminhadas e o Maior Espelho d\'Água da Cidade',
+    category: 'Lago Dourado & Turismo',
+    categoryFilter: 'turismo',
+    duration: '05:22',
+    views: '41.200 visualizações',
+    date: 'Publicado há 4 dias',
+    thumbnail: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop',
+    youtubeEmbedId: 'dQw4w9WgXcQ',
+    youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    author: 'Canal Hoje Eu Vou',
+    badge: 'Roteiro Oficial',
+    featured: true,
+    summary: 'Um tour completo pela pista de 6.000 metros do Lago Dourado: onde caminhar, pedalar, tomar chimarrão e contemplar o entardecer mais bonito de Santa Cruz.'
+  },
+  {
+    id: 'vid-vera-cruz',
+    title: 'Descobrindo Vera Cruz: Feira da Produção, Cascatas Naturais e o Turismo Colonial',
+    category: 'Vera Cruz & Região',
+    categoryFilter: 'regiao',
+    duration: '07:15',
+    views: '28.900 visualizações',
+    date: 'Publicado há 1 semana',
+    thumbnail: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop',
+    youtubeEmbedId: '3JZ_D3ELwOQ',
+    youtubeUrl: 'https://www.youtube.com/watch?v=3JZ_D3ELwOQ',
+    author: 'Canal Hoje Eu Vou',
+    badge: 'Regional',
+    featured: false,
+    summary: 'Pegamos a estrada vizinha para mostrar os encantos de Vera Cruz: a famosa Feira da Produção, os cafés coloniais e trilhas de ecoturismo no Vale.'
+  },
+  {
+    id: 'vid-cinema-estreias',
+    title: 'Cinema em Foco: Lançamentos da Semana e O que Assistir no Cine Max e Cine Santa Cruz',
+    category: 'Cinema & Cultura',
+    categoryFilter: 'cinema',
+    duration: '04:30',
+    views: '19.400 visualizações',
+    date: 'Publicado há 3 dias',
+    thumbnail: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=800&auto=format&fit=crop',
+    youtubeEmbedId: '7wtfhZwyrcc',
+    youtubeUrl: 'https://www.youtube.com/watch?v=7wtfhZwyrcc',
+    author: 'Canal Hoje Eu Vou',
+    badge: 'Dica de Cinema',
+    featured: false,
+    summary: 'Comentários sobre os filmes em cartaz: trailers, sinopses e onde conferir os horários oficiais nos sites dos cinemas da nossa cidade.'
+  },
+  {
+    id: 'vid-cervejarias',
+    title: 'Rota das Cervejarias Artesanais de Santa Cruz: Dos Mestres Cervejeiros ao Seu Copo',
+    category: 'Gastronomia & Chopp',
+    categoryFilter: 'gastronomia',
+    duration: '08:12',
+    views: '36.800 visualizações',
+    date: 'Publicado há 2 semanas',
+    thumbnail: 'https://images.unsplash.com/photo-1575444758702-4a6b9222336e?q=80&w=800&auto=format&fit=crop',
+    youtubeEmbedId: 'dQw4w9WgXcQ',
+    youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    author: 'Canal Hoje Eu Vou',
+    badge: 'Sabores do Vale',
+    featured: false,
+    summary: 'Visitamos as fábricas e taprooms das marcas premiadas internacionalmente que colocam Santa Cruz no mapa da cerveja artesanal brasileira.'
+  },
+  {
+    id: 'vid-podcast-ep1',
+    title: 'Hoje Eu Vou Pod #01: Bastidores dos Grandes Shows e a Vida Cultural das Nossas Cidades',
+    category: 'Hoje Eu Vou Pod',
+    categoryFilter: 'podcast',
+    duration: '45:10',
+    views: '23.100 visualizações',
+    date: 'Publicado há 5 dias',
+    thumbnail: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800&auto=format&fit=crop',
+    youtubeEmbedId: 'jNQXAC9IVRw',
+    youtubeUrl: 'https://www.youtube.com/watch?v=jNQXAC9IVRw',
+    author: 'Agência Respira • Hoje Eu Vou',
+    badge: 'Podcast',
+    featured: false,
+    summary: 'Bate-papo descontraído com produtores de eventos, músicos locais e personalidades sobre o que move a cultura e a noite de Santa Cruz e região.'
+  }
+];

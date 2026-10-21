@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" width="100%" height="100%">
+  <rect width="300" height="120" rx="12" fill="#1C1917"/>
+  <g transform="translate(25, 20)">
+    <!-- German Heritage Woodcut Icon -->
+    <circle cx="35" cy="40" r="28" fill="#78350F" stroke="#D97706" stroke-width="2"/>
+    <path d="M25 45 C25 30, 45 30, 45 45 Z" fill="#FEF3C7"/>
+    <path d="M28 45 L42 45 L40 55 L30 55 Z" fill="#92400E"/>
+    <!-- Typography -->
+    <text x="75" y="30" fill="#FEF3C7" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="800" letter-spacing="1.5">CENTENÁRIO</text>
+    <text x="76" y="47" fill="#D97706" font-family="'Inter', Arial, sans-serif" font-size="9" font-weight="800" letter-spacing="2.5">RESTAURANTE &amp; CAFÉ COLONIAL</text>
+    <text x="76" y="62" fill="#A8A29E" font-family="'Inter', Arial, sans-serif" font-size="8" font-weight="600" letter-spacing="2">ROTA GERMÂNICA • SANTA CRUZ DO SUL</text>
+  </g>
+</svg>

@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Refined, airy, balanced editorial headings */
+  h1, h2 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Tactile Button Styles - Elegant, light, breathable */
+.btn-flame {
+  background: linear-gradient(135deg, #FF5500 0%, #FF6D00 100%);
+  color: #FFFFFF !important;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(255, 85, 0, 0.25);
+  transition: all 0.15s ease-in-out;
+}
+
+.btn-flame:hover {
+  background: linear-gradient(135deg, #E64A00 0%, #FF5500 100%);
+  box-shadow: 0 4px 12px rgba(255, 85, 0, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-flame:active {
+  transform: translateY(0);
+}
+
+.btn-forest {
+  background: #082F24;
+  border: 1px solid rgba(0, 229, 153, 0.4);
+  color: #00E599 !important;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 229, 153, 0.15);
+  transition: all 0.15s ease-in-out;
+}
+
+.btn-forest:hover {
+  background: #0D3B2E;
+  border-color: #00E599;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(0, 229, 153, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-forest:active {
+  transform: translateY(0);
+}
+
+.btn-bavaria {
+  background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+  color: #0F172A !important;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.2);
+  transition: all 0.15s ease-in-out;
+}
+
+.btn-bavaria:hover {
+  background: linear-gradient(135deg, #B45309 0%, #D97706 100%);
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+}
+
+.btn-bavaria:active {
+  transform: translateY(0);
+}
+
+/* Spring Bounce for Heart / Save */
+@keyframes springBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  70% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.animate-spring {
+  animation: springBounce 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Kinetic Ken Burns zoom for Hero slides */
+@keyframes kenburns {
+  0% { transform: scale(1.0) translate(0, 0); }
+  50% { transform: scale(1.05) translate(-1%, -1%); }
+  100% { transform: scale(1.0) translate(0, 0); }
+}
+
+.animate-kenburns {
+  animation: kenburns 22s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate;
+  will-change: transform;
+}
+
+/* Infinite Marquee Ticker Tape */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker 28s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

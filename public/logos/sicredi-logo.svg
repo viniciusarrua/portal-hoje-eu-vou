@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" width="100%" height="100%">
+  <rect width="300" height="120" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <g transform="translate(25, 25)">
+    <!-- Sicredi Origami Pinwheel Icon -->
+    <g transform="translate(10, 10)">
+      <polygon points="15,0 25,18 15,18" fill="#007A33"/>
+      <polygon points="30,15 12,25 12,15" fill="#00A84D"/>
+      <polygon points="15,30 5,12 15,12" fill="#78BE20"/>
+      <polygon points="0,15 18,5 18,15" fill="#005A24"/>
+    </g>
+    <!-- Brand Name -->
+    <text x="65" y="32" fill="#007A33" font-family="'Inter', Arial, sans-serif" font-size="28" font-weight="900" letter-spacing="-0.5">Sicredi</text>
+    <text x="66" y="48" fill="#475569" font-family="'Inter', Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1">VALE DO RIO PARDO</text>
+    <text x="66" y="60" fill="#64748B" font-family="'Inter', Arial, sans-serif" font-size="7.5" font-weight="500">Gente que coopera cresce</text>
+  </g>
+</svg>
