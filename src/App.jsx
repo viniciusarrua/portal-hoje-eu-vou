@@ -6,6 +6,8 @@ import { BannersProvider } from './context/BannersContext';
 import { EventsProvider } from './context/EventsContext';
 import { StaysProvider } from './context/StaysContext';
 import { PodcastProvider } from './context/PodcastContext';
+import { TouristSpotsProvider } from './context/TouristSpotsContext';
+import { TheaterProvider } from './context/TheaterContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BrandSelectorModal } from './components/BrandSelectorModal';
@@ -30,6 +32,7 @@ import { SubmitEventPage } from './pages/SubmitEventPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { CinemaPage } from './pages/CinemaPage';
 import { TheaterPage } from './pages/TheaterPage';
+import { TheaterDetailPage } from './pages/TheaterDetailPage';
 import { PodcastPage } from './pages/PodcastPage';
 import { StorePage } from './pages/StorePage';
 
@@ -60,58 +63,64 @@ export function App() {
         <BannersProvider>
           <EventsProvider>
             <StaysProvider>
-              <PodcastProvider>
-                <BrowserRouter>
-                  <ScrollToTop />
-                  <div className="min-h-screen flex flex-col bg-[#FFFFFF] font-sans text-slate-900 selection:bg-[#FF6D00] selection:text-white">
-                    {/* Header */}
-                    <Navbar onOpenSearch={() => setIsSearchOpen(true)} />
+              <TouristSpotsProvider>
+                <TheaterProvider>
+                  <PodcastProvider>
+                    <BrowserRouter>
+                      <ScrollToTop />
+                      <div className="min-h-screen flex flex-col bg-[#FFFFFF] font-sans text-slate-900 selection:bg-[#FF6D00] selection:text-white">
+                        {/* Header */}
+                        <Navbar onOpenSearch={() => setIsSearchOpen(true)} />
 
-                    {/* Multipage Routing */}
-                    <main className="flex-1">
-                      <Routes>
-                        <Route path="/" element={<HomePage onPlayVideo={handlePlayVideo} />} />
-                        <Route path="/agenda" element={<AgendaPage onPlayVideo={handlePlayVideo} />} />
-                        <Route path="/evento/:id" element={<EventDetailPage onPlayVideo={handlePlayVideo} />} />
-                        <Route path="/categorias/:slug" element={<CategoryPage onPlayVideo={handlePlayVideo} />} />
-                        <Route path="/estabelecimentos" element={<AdvertisersDirectoryPage onPlayVideo={handlePlayVideo} />} />
-                        <Route path="/gastronomia" element={<AdvertisersDirectoryPage onPlayVideo={handlePlayVideo} />} />
-                        <Route path="/anunciantes" element={<AdvertisersDirectoryPage onPlayVideo={handlePlayVideo} />} />
-                        <Route path="/anunciante/:id" element={<AdvertiserDetailPage onPlayVideo={handlePlayVideo} />} />
-                        <Route path="/pontos-turisticos" element={<TouristGuidePage />} />
-                        <Route path="/o-que-fazer" element={<TouristGuidePage />} />
-                        <Route path="/onde-comer-e-ficar" element={<GastronomyGuidePage />} />
-                        <Route path="/estadia" element={<StaysPage />} />
-                        <Route path="/hospedagem" element={<StaysPage />} />
-                        <Route path="/estadia/:id" element={<StayDetailPage />} />
-                        <Route path="/cinema" element={<CinemaPage onPlayVideo={handlePlayVideo} />} />
-                        <Route path="/teatro" element={<TheaterPage onPlayVideo={handlePlayVideo} />} />
-                        <Route path="/podcast" element={<PodcastPage />} />
-                        <Route path="/loja" element={<StorePage />} />
-                        <Route path="/produtos" element={<StorePage />} />
-                        <Route path="/anuncie" element={<MediaKitPage />} />
-                        <Route path="/cadastrar-evento" element={<SubmitEventPage />} />
-                        <Route path="/admin" element={<AdminDashboardPage />} />
-                      </Routes>
-                    </main>
+                        {/* Multipage Routing */}
+                        <main className="flex-1">
+                          <Routes>
+                            <Route path="/" element={<HomePage onPlayVideo={handlePlayVideo} />} />
+                            <Route path="/agenda" element={<AgendaPage onPlayVideo={handlePlayVideo} />} />
+                            <Route path="/evento/:id" element={<EventDetailPage onPlayVideo={handlePlayVideo} />} />
+                            <Route path="/categorias/:slug" element={<CategoryPage onPlayVideo={handlePlayVideo} />} />
+                            <Route path="/estabelecimentos" element={<AdvertisersDirectoryPage onPlayVideo={handlePlayVideo} />} />
+                            <Route path="/gastronomia" element={<AdvertisersDirectoryPage onPlayVideo={handlePlayVideo} />} />
+                            <Route path="/anunciantes" element={<AdvertisersDirectoryPage onPlayVideo={handlePlayVideo} />} />
+                            <Route path="/anunciante/:id" element={<AdvertiserDetailPage onPlayVideo={handlePlayVideo} />} />
+                            <Route path="/pontos-turisticos" element={<TouristGuidePage />} />
+                            <Route path="/o-que-fazer" element={<TouristGuidePage />} />
+                            <Route path="/onde-comer-e-ficar" element={<GastronomyGuidePage />} />
+                            <Route path="/estadia" element={<StaysPage />} />
+                            <Route path="/hospedagem" element={<StaysPage />} />
+                            <Route path="/estadia/:id" element={<StayDetailPage />} />
+                            <Route path="/cinema" element={<CinemaPage onPlayVideo={handlePlayVideo} />} />
+                            <Route path="/teatro" element={<TheaterPage onPlayVideo={handlePlayVideo} />} />
+                            <Route path="/teatro/:id" element={<TheaterDetailPage onPlayVideo={handlePlayVideo} />} />
+                            <Route path="/espetaculo/:id" element={<TheaterDetailPage onPlayVideo={handlePlayVideo} />} />
+                            <Route path="/podcast" element={<PodcastPage />} />
+                            <Route path="/loja" element={<StorePage />} />
+                            <Route path="/produtos" element={<StorePage />} />
+                            <Route path="/anuncie" element={<MediaKitPage />} />
+                            <Route path="/cadastrar-evento" element={<SubmitEventPage />} />
+                            <Route path="/admin" element={<AdminDashboardPage />} />
+                          </Routes>
+                        </main>
 
-                    {/* Institutional Footer */}
-                    <Footer />
+                        {/* Institutional Footer */}
+                        <Footer />
 
-                    {/* Global Modals & Persistent Players */}
-                    <BrandSelectorModal />
-                    <QuickSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-                    <VideoModal
-                      isOpen={videoModal.isOpen}
-                      videoId={videoModal.videoId}
-                      videoTitle={videoModal.title}
-                      onClose={handleCloseVideo}
-                    />
-                    <PodcastGlobalPlayer />
-                    <PodcastVideoModal />
-                  </div>
-                </BrowserRouter>
-              </PodcastProvider>
+                        {/* Global Modals & Persistent Players */}
+                        <BrandSelectorModal />
+                        <QuickSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+                        <VideoModal
+                          isOpen={videoModal.isOpen}
+                          videoId={videoModal.videoId}
+                          videoTitle={videoModal.title}
+                          onClose={handleCloseVideo}
+                        />
+                        <PodcastGlobalPlayer />
+                        <PodcastVideoModal />
+                      </div>
+                    </BrowserRouter>
+                  </PodcastProvider>
+                </TheaterProvider>
+              </TouristSpotsProvider>
             </StaysProvider>
           </EventsProvider>
         </BannersProvider>

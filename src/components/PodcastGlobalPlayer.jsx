@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { usePodcast } from '../context/PodcastContext';
 import { 
   Play, 
@@ -13,6 +13,8 @@ import {
   Maximize2, 
   Minimize2, 
   ChevronDown,
+  ListMusic,
+  Check,
   Tv, 
   Headphones, 
   Sparkles,
@@ -21,8 +23,11 @@ import {
 } from 'lucide-react';
 
 export const PodcastGlobalPlayer = () => {
+  const [showEpisodeSelector, setShowEpisodeSelector] = useState(false);
   const {
     currentEpisode,
+    episodes,
+    playEpisode,
     isPlaying,
     currentTime,
     duration,
@@ -54,7 +59,7 @@ export const PodcastGlobalPlayer = () => {
         aria-label="Player de Podcast Minimizado" 
         className="fixed bottom-4 right-4 z-40 animate-fade-in pointer-events-auto select-none"
       >
-        <div className="flex items-center gap-2.5 p-1.5 pr-3 rounded-full bg-slate-950/95 hover:bg-slate-900 text-white border border-slate-800 hover:border-[#FF6D00]/50 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:scale-102 group">
+        <div className="flex items-center gap-2 p-1.5 pr-2.5 rounded-full bg-slate-950/95 hover:bg-slate-900 text-white border border-slate-800 hover:border-[#FF6D00]/50 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:scale-102 group">
           {/* Quick Round Play/Pause Button */}
           <button
             type="button"
@@ -76,7 +81,7 @@ export const PodcastGlobalPlayer = () => {
           <button
             type="button"
             onClick={() => setIsPlayerVisible(true)}
-            className="text-left min-w-0 max-w-[140px] sm:max-w-[220px] cursor-pointer"
+            className="text-left min-w-0 max-w-[130px] sm:max-w-[200px] cursor-pointer"
             title="Clique para expandir player completo"
           >
             <div className="flex items-center gap-1.5">
@@ -97,11 +102,24 @@ export const PodcastGlobalPlayer = () => {
             </span>
           </button>
 
+          {/* Quick Episode List Button */}
+          <button
+            type="button"
+            onClick={() => {
+              setIsPlayerVisible(true);
+              setShowEpisodeSelector(true);
+            }}
+            className="p-1.5 rounded-full text-slate-400 hover:text-[#FF6D00] hover:bg-slate-800 transition-colors cursor-pointer"
+            title="Escolher outro episódio da lista"
+          >
+            <ListMusic className="w-3.5 h-3.5" />
+          </button>
+
           {/* Expand Button */}
           <button
             type="button"
             onClick={() => setIsPlayerVisible(true)}
-            className="p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1 rounded-full text-slate-400 hover:text-white transition-colors cursor-pointer"
             title="Expandir player completo"
           >
             <Maximize2 className="w-3.5 h-3.5" />
@@ -183,6 +201,77 @@ export const PodcastGlobalPlayer = () => {
               </button>
             </div>
 
+          </div>
+        </div>
+      )}
+
+      {/* Episode Selector Drawer / Popover */}
+      {showEpisodeSelector && (
+        <div className="bg-slate-900/98 backdrop-blur-2xl border-t border-slate-800 p-4 sm:p-5 shadow-2xl max-h-[380px] overflow-y-auto">
+          <div className="max-w-7xl mx-auto space-y-3">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+              <div className="flex items-center gap-2">
+                <ListMusic className="w-4 h-4 text-[#FF6D00]" />
+                <span className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
+                  Selecionar Episódio do Podcast
+                </span>
+                <span className="text-xs text-slate-400">({episodes?.length || 0} episódios)</span>
+              </div>
+              <button
+                onClick={() => setShowEpisodeSelector(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                title="Fechar lista de episódios"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {episodes?.map((ep) => {
+                const isCurrent = currentEpisode?.id === ep.id;
+                const isThisPlaying = isCurrent && isPlaying;
+                return (
+                  <button
+                    key={ep.id}
+                    onClick={() => {
+                      playEpisode(ep, true);
+                      setShowEpisodeSelector(false);
+                    }}
+                    className={`p-3 rounded-2xl border text-left transition-all flex items-center gap-3 cursor-pointer group ${
+                      isCurrent
+                        ? 'bg-[#FF6D00]/15 border-[#FF6D00] text-white shadow-md'
+                        : 'bg-slate-950/60 hover:bg-slate-850 border-slate-800/80 text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-slate-900 border border-slate-700 shrink-0">
+                      <img src={ep.coverImage} alt={ep.title} className="w-full h-full object-cover" />
+                      <div className={`absolute inset-0 flex items-center justify-center ${isCurrent ? 'bg-black/50' : 'bg-black/20 group-hover:bg-black/40'}`}>
+                        {isThisPlaying ? (
+                          <div className="flex items-end gap-0.5 h-3">
+                            <span className="w-0.5 bg-[#FF6D00] h-3 animate-pulse" />
+                            <span className="w-0.5 bg-[#FF6D00] h-2 animate-pulse delay-75" />
+                            <span className="w-0.5 bg-[#FF6D00] h-3.5 animate-pulse delay-150" />
+                          </div>
+                        ) : (
+                          <Play className={`w-3.5 h-3.5 fill-current ${isCurrent ? 'text-[#FF6D00]' : 'text-white'}`} />
+                        )}
+                      </div>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 text-[10px] text-slate-400">
+                        <span className="font-mono font-bold text-[#FF6D00]">EP {ep.number}</span>
+                        <span>•</span>
+                        <span>{ep.duration}</span>
+                        {isCurrent && <span className="text-emerald-400 font-bold ml-auto flex items-center gap-0.5"><Check className="w-3 h-3" /> Tocando</span>}
+                      </div>
+                      <h5 className="text-xs font-bold text-white truncate mt-0.5 leading-snug group-hover:text-amber-300 transition-colors">
+                        {ep.title}
+                      </h5>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
@@ -320,6 +409,23 @@ export const PodcastGlobalPlayer = () => {
           {/* 3. Right Controls: Speed, Volume, Videocast, Close */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             
+            {/* Episode Selector Button */}
+            <button
+              onClick={() => setShowEpisodeSelector(!showEpisodeSelector)}
+              className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                showEpisodeSelector
+                  ? 'bg-[#FF6D00] text-white border-[#FF6D00] shadow-md'
+                  : 'bg-slate-900/90 hover:bg-slate-800 text-slate-200 border-slate-750'
+              }`}
+              title="Ver e selecionar episódios do podcast"
+            >
+              <ListMusic className="w-3.5 h-3.5 text-amber-400" />
+              <span className="hidden sm:inline">Episódios</span>
+              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20 font-mono">
+                {episodes?.length || 5}
+              </span>
+            </button>
+
             {/* Videocast Button (if YouTube available) */}
             {currentEpisode.youtubeUrl && (
               <button

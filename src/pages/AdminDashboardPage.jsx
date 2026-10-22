@@ -5,6 +5,8 @@ import { useAdvertisers } from '../context/AdvertisersContext';
 import { useBanners } from '../context/BannersContext';
 import { useEvents } from '../context/EventsContext';
 import { useStays } from '../context/StaysContext';
+import { useTouristSpots } from '../context/TouristSpotsContext';
+import { useTheater } from '../context/TheaterContext';
 import { EVENTS } from '../data/events';
 import { ADVERTISEMENTS } from '../data/advertisements';
 import { 
@@ -50,7 +52,10 @@ import {
   Radio,
   Mic,
   Headphones,
-  Disc3
+  Disc3,
+  Trees,
+  Utensils,
+  Compass
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { getYouTubeId, getYouTubeThumbnail, getYouTubeStartTime } from '../utils/youtube';
@@ -270,6 +275,201 @@ export const AdminDashboardPage = () => {
     description: ''
   };
   const [stayFormData, setStayFormData] = useState(emptyStayForm);
+
+  // Tourist Spots Management State
+  const {
+    touristSpots,
+    addTouristSpot,
+    updateTouristSpot,
+    deleteTouristSpot,
+    resetToDefaultTouristSpots
+  } = useTouristSpots();
+
+  const [isTouristSpotModalOpen, setIsTouristSpotModalOpen] = useState(false);
+  const [editingTouristSpotId, setEditingTouristSpotId] = useState(null);
+  const [touristSpotCityFilter, setTouristSpotCityFilter] = useState('todos');
+
+  const emptyTouristSpot = {
+    title: '',
+    tagline: '',
+    category: 'Parque Ecológico & Lazer',
+    city: 'Santa Cruz do Sul',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop',
+    description: '',
+    admission: 'Entrada Gratuita',
+    address: 'Santa Cruz do Sul - RS',
+    routeTip: 'Ótimo local para caminhadas, passeios em família e apreciar a natureza.',
+    highlights: 'Pista de caminhada, Área verde, Fácil estacionamento',
+    hasEstablishments: true,
+    establishmentsNote: 'Restaurantes, quiosques e serviços no local',
+    amenities: 'Restaurante & Bar, Sanitários, Água Quente Chimarrão, Estacionamento'
+  };
+
+  const [touristSpotFormData, setTouristSpotFormData] = useState(emptyTouristSpot);
+
+  const handleOpenCreateTouristSpot = () => {
+    setEditingTouristSpotId(null);
+    setTouristSpotFormData(emptyTouristSpot);
+    setIsTouristSpotModalOpen(true);
+  };
+
+  const handleEditTouristSpot = (spot) => {
+    setEditingTouristSpotId(spot.id);
+    setTouristSpotFormData({
+      title: spot.title || '',
+      tagline: spot.tagline || '',
+      category: spot.category || 'Parque Ecológico & Lazer',
+      city: spot.city || 'Santa Cruz do Sul',
+      image: spot.image || '',
+      description: spot.description || '',
+      admission: spot.admission || 'Entrada Gratuita',
+      address: spot.address || '',
+      routeTip: spot.routeTip || '',
+      highlights: Array.isArray(spot.highlights) ? spot.highlights.join(', ') : (spot.highlights || ''),
+      hasEstablishments: Boolean(spot.hasEstablishments),
+      establishmentsNote: spot.establishmentsNote || '',
+      amenities: Array.isArray(spot.amenities) ? spot.amenities.join(', ') : (spot.amenities || '')
+    });
+    setIsTouristSpotModalOpen(true);
+  };
+
+  const handleSaveTouristSpot = (e) => {
+    e.preventDefault();
+    const highlightsArray = typeof touristSpotFormData.highlights === 'string'
+      ? touristSpotFormData.highlights.split(/[\n,]/).map(t => t.trim()).filter(Boolean)
+      : [];
+    const amenitiesArray = typeof touristSpotFormData.amenities === 'string'
+      ? touristSpotFormData.amenities.split(/[\n,]/).map(t => t.trim()).filter(Boolean)
+      : [];
+
+    const payload = {
+      title: touristSpotFormData.title,
+      tagline: touristSpotFormData.tagline,
+      category: touristSpotFormData.category,
+      city: touristSpotFormData.city,
+      image: touristSpotFormData.image,
+      description: touristSpotFormData.description,
+      admission: touristSpotFormData.admission,
+      address: touristSpotFormData.address,
+      routeTip: touristSpotFormData.routeTip,
+      highlights: highlightsArray,
+      hasEstablishments: Boolean(touristSpotFormData.hasEstablishments),
+      establishmentsNote: touristSpotFormData.establishmentsNote,
+      amenities: amenitiesArray
+    };
+
+    if (editingTouristSpotId) {
+      updateTouristSpot(editingTouristSpotId, payload);
+      setSuccessToast(`Ponto turístico "${payload.title}" atualizado com sucesso!`);
+    } else {
+      addTouristSpot(payload);
+      setSuccessToast(`Novo ponto turístico "${payload.title}" cadastrado com sucesso!`);
+    }
+    setIsTouristSpotModalOpen(false);
+    setTimeout(() => setSuccessToast(''), 3500);
+  };
+
+  const handleDeleteTouristSpot = (id, title) => {
+    if (window.confirm(`Deseja realmente remover o ponto turístico "${title}"?`)) {
+      deleteTouristSpot(id);
+      setSuccessToast(`Ponto turístico "${title}" removido com sucesso.`);
+      setTimeout(() => setSuccessToast(''), 3000);
+    }
+  };
+
+  // Theater Shows Management State
+  const {
+    theaterShows,
+    addTheaterShow,
+    updateTheaterShow,
+    deleteTheaterShow,
+    resetToDefaultTheaterShows
+  } = useTheater();
+
+  const [isTheaterModalOpen, setIsTheaterModalOpen] = useState(false);
+  const [editingTheaterId, setEditingTheaterId] = useState(null);
+  const [theaterCategoryFilter, setTheaterCategoryFilter] = useState('todos');
+
+  const emptyTheaterForm = {
+    title: '',
+    category: 'Comédia Stand-Up',
+    genre: 'Humor & Entretenimento',
+    rating: '14 Anos',
+    poster: 'https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800&auto=format&fit=crop',
+    date: '28 de Outubro de 2026',
+    time: '20h30',
+    theater: 'Teatro Mauá',
+    address: 'Rua Cristóvão Colombo, 366 - Centro',
+    ticketPrice: 'A partir de R$ 50,00',
+    ticketUrl: 'https://www.sympla.com.br',
+    synopsis: '',
+    cast: 'Artistas & Comediantes Convidados',
+    duration: '75 min',
+    badge: 'Imperdível',
+    featured: false,
+    sponsor: 'Cervejaria Parceira Oficial',
+    sponsorTag: 'Apresenta',
+    whatsappSponsor: '5551999998888',
+    whatsappSponsorMessage: 'Olá! Tenho interesse em ser patrocinador deste espetáculo teatral no portal Hoje Eu Vou.',
+    videoUrl: ''
+  };
+
+  const [theaterFormData, setTheaterFormData] = useState(emptyTheaterForm);
+
+  const handleOpenCreateTheater = () => {
+    setEditingTheaterId(null);
+    setTheaterFormData(emptyTheaterForm);
+    setIsTheaterModalOpen(true);
+  };
+
+  const handleEditTheater = (show) => {
+    setEditingTheaterId(show.id);
+    setTheaterFormData({
+      title: show.title || '',
+      category: show.category || 'Comédia Stand-Up',
+      genre: show.genre || '',
+      rating: show.rating || 'Livre',
+      poster: show.poster || '',
+      date: show.date || '',
+      time: show.time || '20h00',
+      theater: show.theater || 'Teatro Mauá',
+      address: show.address || '',
+      ticketPrice: show.ticketPrice || 'A partir de R$ 40,00',
+      ticketUrl: show.ticketUrl || '',
+      synopsis: show.synopsis || '',
+      cast: show.cast || '',
+      duration: show.duration || '60 min',
+      badge: show.badge || 'Destaque',
+      featured: Boolean(show.featured),
+      sponsor: show.sponsor || 'Espaço para Patrocinador',
+      sponsorTag: show.sponsorTag || 'Apresenta',
+      whatsappSponsor: show.whatsappSponsor || '5551999998888',
+      whatsappSponsorMessage: show.whatsappSponsorMessage || '',
+      videoUrl: show.videoUrl || ''
+    });
+    setIsTheaterModalOpen(true);
+  };
+
+  const handleSaveTheater = (e) => {
+    e.preventDefault();
+    if (editingTheaterId) {
+      updateTheaterShow(editingTheaterId, theaterFormData);
+      setSuccessToast(`Espetáculo "${theaterFormData.title}" atualizado com sucesso!`);
+    } else {
+      addTheaterShow(theaterFormData);
+      setSuccessToast(`Novo espetáculo "${theaterFormData.title}" publicado com página comercial!`);
+    }
+    setIsTheaterModalOpen(false);
+    setTimeout(() => setSuccessToast(''), 3500);
+  };
+
+  const handleDeleteTheater = (id, title) => {
+    if (window.confirm(`Deseja realmente remover o espetáculo "${title}"?`)) {
+      deleteTheaterShow(id);
+      setSuccessToast(`Espetáculo "${title}" removido com sucesso.`);
+      setTimeout(() => setSuccessToast(''), 3000);
+    }
+  };
 
   // Agenda Top Banner Form
   const [agendaBannerFormData, setAgendaBannerFormData] = useState(agendaTopBanner || {});
@@ -579,7 +779,13 @@ export const AdminDashboardPage = () => {
     spec1Name: 'Prato Principal Assinatura',
     spec1Desc: 'Cortes nobres selecionados preparados na brasa com guarnições coloniais.',
     spec2Name: 'Menu Degustação Germânico',
-    spec2Desc: 'Trilogia de receitas clássicas reinterpretadas com molhos artesanais.'
+    spec2Desc: 'Trilogia de receitas clássicas reinterpretadas com molhos artesanais.',
+    couponActive: false,
+    couponCode: '',
+    couponDiscount: '',
+    couponDescription: '',
+    couponRules: '',
+    couponExpiry: ''
   };
 
   const [formData, setFormData] = useState(emptyForm);
@@ -632,7 +838,13 @@ export const AdminDashboardPage = () => {
       spec1Name: adv.specialties?.[0]?.name || '',
       spec1Desc: adv.specialties?.[0]?.desc || '',
       spec2Name: adv.specialties?.[1]?.name || '',
-      spec2Desc: adv.specialties?.[1]?.desc || ''
+      spec2Desc: adv.specialties?.[1]?.desc || '',
+      couponActive: Boolean(adv.coupon?.active ?? adv.coupon?.code),
+      couponCode: adv.coupon?.code || '',
+      couponDiscount: adv.coupon?.discount || '',
+      couponDescription: adv.coupon?.description || '',
+      couponRules: adv.coupon?.rules || '',
+      couponExpiry: adv.coupon?.expiry || ''
     });
     setIsModalOpen(true);
   };
@@ -668,7 +880,15 @@ export const AdminDashboardPage = () => {
       specialties: [
         { name: formData.spec1Name, desc: formData.spec1Desc },
         { name: formData.spec2Name, desc: formData.spec2Desc }
-      ].filter(s => s.name)
+      ].filter(s => s.name),
+      coupon: formData.couponActive && formData.couponCode ? {
+        active: true,
+        code: formData.couponCode.toUpperCase().trim(),
+        discount: formData.couponDiscount || 'Benefício Exclusivo',
+        description: formData.couponDescription || 'Desconto exclusivo para visitantes do portal.',
+        rules: formData.couponRules || 'Apresente este código no estabelecimento ou via WhatsApp.',
+        expiry: formData.couponExpiry || 'Válido por tempo limitado'
+      } : null
     };
 
     if (editingAdvId) {
@@ -940,6 +1160,8 @@ export const AdminDashboardPage = () => {
                   else if (activeTab === 'stays') handleOpenCreateStay();
                   else if (activeTab === 'banners') handleOpenCreateBanner(bannerSubTab === 'billboard' ? 'hero' : bannerSubTab);
                   else if (activeTab === 'podcast') handleOpenCreateEpisode();
+                  else if (activeTab === 'touristSpots') handleOpenCreateTouristSpot();
+                  else if (activeTab === 'theater') handleOpenCreateTheater();
                   else handleOpenCreateModal();
                 }}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-extrabold shadow-sm hover:shadow-md transition-all active:scale-95"
@@ -950,6 +1172,8 @@ export const AdminDashboardPage = () => {
                    activeTab === 'stays' ? '+ Nova Estadia' :
                    activeTab === 'banners' ? '+ Novo Banner' :
                    activeTab === 'podcast' ? '+ Novo Episódio' :
+                   activeTab === 'touristSpots' ? '+ Novo Ponto Turístico' :
+                   activeTab === 'theater' ? '+ Novo Espetáculo' :
                    '+ Novo Anunciante'}
                 </span>
               </button>
@@ -1016,6 +1240,30 @@ export const AdminDashboardPage = () => {
             >
               <Radio className="w-3.5 h-3.5 text-[#FF6D00]" />
               <span>Podcast Hoje Eu Vou ({episodes.length})</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('touristSpots')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
+                activeTab === 'touristSpots'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              <Trees className="w-3.5 h-3.5 text-emerald-600" />
+              <span>Pontos Turísticos ({touristSpots.length})</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('theater')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
+                activeTab === 'theater'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              <Ticket className="w-3.5 h-3.5 text-[#FF6D00]" />
+              <span>Peças &amp; Espetáculos ({theaterShows.length})</span>
             </button>
           </div>
         </div>
@@ -1163,6 +1411,12 @@ export const AdminDashboardPage = () => {
                             {adv.isCustom && (
                               <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
                                 Criado no Painel
+                              </span>
+                            )}
+                            {adv.coupon?.code && (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-[#FF6D00] border border-orange-200 flex items-center gap-1">
+                                <Ticket className="w-2.5 h-2.5" />
+                                <span>Cupom: {adv.coupon.code} ({adv.coupon.discount || 'Ativo'})</span>
                               </span>
                             )}
                           </div>
@@ -2696,6 +2950,380 @@ export const AdminDashboardPage = () => {
                     </div>
                   );
                 })}
+              </div>
+
+            </div>
+          </div>
+        )}
+
+        {/* TAB 6: GESTÃO DE PONTOS TURÍSTICOS */}
+        {activeTab === 'touristSpots' && (
+          <div className="space-y-6">
+            <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
+              
+              {/* Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">
+                      Turismo, Lago Dourado &amp; Vera Cruz
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-black text-slate-900 tracking-tight mt-1">
+                    Gestão dos Pontos Turísticos
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Adicione, edite ou remova pontos turísticos e configure se existem estabelecimentos comerciais (restaurantes, quiosques, atrações).
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    onClick={resetToDefaultTouristSpots}
+                    className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors"
+                    title="Restaurar pontos turísticos padrão"
+                  >
+                    Restaurar Padrões
+                  </button>
+                  <button
+                    onClick={handleOpenCreateTouristSpot}
+                    className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-sm transition-all flex items-center gap-2"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>+ Novo Ponto Turístico</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* City Filter Pills */}
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button
+                  onClick={() => setTouristSpotCityFilter('todos')}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                    touristSpotCityFilter === 'todos'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  Todos ({touristSpots.length})
+                </button>
+                <button
+                  onClick={() => setTouristSpotCityFilter('santa-cruz')}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                    touristSpotCityFilter === 'santa-cruz'
+                      ? 'bg-[#FF6D00] text-white shadow-xs'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  Santa Cruz do Sul ({touristSpots.filter(s => s.city === 'Santa Cruz do Sul').length})
+                </button>
+                <button
+                  onClick={() => setTouristSpotCityFilter('vera-cruz')}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                    touristSpotCityFilter === 'vera-cruz'
+                      ? 'bg-emerald-700 text-white shadow-xs'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  Vera Cruz ({touristSpots.filter(s => s.city === 'Vera Cruz').length})
+                </button>
+              </div>
+
+              {/* Tourist Spots Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {touristSpots
+                  .filter(spot => {
+                    if (touristSpotCityFilter === 'todos') return true;
+                    if (touristSpotCityFilter === 'santa-cruz') return spot.city === 'Santa Cruz do Sul';
+                    if (touristSpotCityFilter === 'vera-cruz') return spot.city === 'Vera Cruz';
+                    return true;
+                  })
+                  .map((spot) => (
+                    <div
+                      key={spot.id}
+                      className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                    >
+                      <div>
+                        {/* Image Thumbnail */}
+                        <div className="relative aspect-video w-full bg-slate-900 overflow-hidden group">
+                          <img
+                            src={spot.image}
+                            alt={spot.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-slate-900 text-[10px] font-bold shadow-xs">
+                            {spot.admission || 'Entrada Gratuita'}
+                          </span>
+                          <span className={`absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase ${
+                            spot.city === 'Vera Cruz' ? 'bg-emerald-700 text-white' : 'bg-slate-900 text-white'
+                          }`}>
+                            {spot.city}
+                          </span>
+                          <div className="absolute bottom-3 left-3 right-3 text-white text-xs">
+                            <span className="font-semibold text-amber-300 block text-[11px] uppercase">
+                              {spot.category}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Spot Info */}
+                        <div className="p-5 space-y-3">
+                          <h4 className="text-base font-bold text-slate-900 leading-snug">
+                            {spot.title}
+                          </h4>
+                          <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                            {spot.description}
+                          </p>
+
+                          {/* Badge de Estabelecimentos no Local */}
+                          <div className={`p-2.5 rounded-xl border text-xs flex items-center gap-2 ${
+                            spot.hasEstablishments
+                              ? 'bg-amber-50 border-amber-200 text-amber-900'
+                              : 'bg-slate-50 border-slate-200 text-slate-600'
+                          }`}>
+                            {spot.hasEstablishments ? (
+                              <Utensils className="w-4 h-4 text-[#FF6D00] shrink-0" />
+                            ) : (
+                              <Trees className="w-4 h-4 text-emerald-600 shrink-0" />
+                            )}
+                            <div className="min-w-0">
+                              <span className="font-bold block text-[11px]">
+                                {spot.hasEstablishments ? 'Possui estabelecimentos no local' : 'Área de contemplação natural'}
+                              </span>
+                              <span className="text-[10px] text-slate-500 truncate block">
+                                {spot.establishmentsNote || (spot.hasEstablishments ? 'Restaurantes, quiosques e lazer' : 'Sem estabelecimentos comerciais')}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Amenidades */}
+                          {Array.isArray(spot.amenities) && spot.amenities.length > 0 && (
+                            <div className="flex flex-wrap gap-1 pt-1">
+                              {spot.amenities.slice(0, 3).map((item, idx) => (
+                                <span
+                                  key={idx}
+                                  className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-medium"
+                                >
+                                  {item}
+                                </span>
+                              ))}
+                              {spot.amenities.length > 3 && (
+                                <span className="px-1.5 py-0.5 rounded text-[10px] text-slate-400">
+                                  +{spot.amenities.length - 3}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Card Footer Actions */}
+                      <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <Link
+                          to="/pontos-turisticos"
+                          className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors flex items-center gap-1"
+                        >
+                          <ExternalLink className="w-3 h-3" />
+                          <span>Ver no Guia</span>
+                        </Link>
+
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            onClick={() => handleEditTouristSpot(spot)}
+                            className="p-2 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition-colors"
+                            title="Editar ponto turístico"
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={() => handleDeleteTouristSpot(spot.id, spot.title)}
+                            className="p-2 rounded-xl bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 transition-colors"
+                            title="Excluir ponto turístico"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+
+            </div>
+          </div>
+        )}
+
+        {/* TAB 7: GESTÃO DE PEÇAS & ESPETÁCULOS DE TEATRO */}
+        {activeTab === 'theater' && (
+          <div className="space-y-6">
+            <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
+              
+              {/* Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FF6D00] animate-pulse" />
+                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF6D00]">
+                      Palcos, Comédia &amp; Espetáculos
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-black text-slate-900 tracking-tight mt-1">
+                    Gestão de Peças Teatrais &amp; Espetáculos
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Cadastre peças de teatro e noites de stand-up com páginas exclusivas, venda de ingressos e espaço de patrocínio comercial vendável para produtores.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    onClick={resetToDefaultTheaterShows}
+                    className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors"
+                    title="Restaurar espetáculos padrão"
+                  >
+                    Restaurar Padrões
+                  </button>
+                  <button
+                    onClick={handleOpenCreateTheater}
+                    className="px-5 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-extrabold shadow-sm transition-all flex items-center gap-2"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>+ Novo Espetáculo</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Category Filter Pills */}
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button
+                  onClick={() => setTheaterCategoryFilter('todos')}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                    theaterCategoryFilter === 'todos'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  Todos ({theaterShows.length})
+                </button>
+                <button
+                  onClick={() => setTheaterCategoryFilter('stand-up')}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                    theaterCategoryFilter === 'stand-up'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  Stand-Up Comedy
+                </button>
+                <button
+                  onClick={() => setTheaterCategoryFilter('peça')}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                    theaterCategoryFilter === 'peça'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  Peças Teatrais
+                </button>
+              </div>
+
+              {/* Theater Shows Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {theaterShows
+                  .filter(show => {
+                    if (theaterCategoryFilter === 'todos') return true;
+                    return show.category?.toLowerCase().includes(theaterCategoryFilter.toLowerCase());
+                  })
+                  .map((show) => (
+                    <div
+                      key={show.id}
+                      className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                    >
+                      <div>
+                        {/* Poster Thumbnail */}
+                        <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden group">
+                          <img
+                            src={show.poster}
+                            alt={show.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider">
+                            {show.category}
+                          </span>
+                          <span className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-white/95 text-slate-900 text-[10px] font-bold font-mono">
+                            {show.rating}
+                          </span>
+                          <div className="absolute bottom-3 left-3 right-3 text-white text-xs flex items-center justify-between">
+                            <span className="font-semibold text-amber-300">{show.theater}</span>
+                            <span className="font-mono bg-black/60 px-2 py-0.5 rounded text-[11px] font-bold">
+                              {show.date}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Show Info */}
+                        <div className="p-5 space-y-3">
+                          <h4 className="text-base font-bold text-slate-900 leading-snug">
+                            {show.title}
+                          </h4>
+                          <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                            {show.synopsis}
+                          </p>
+
+                          {/* Slot de Patrocínio do Espetáculo */}
+                          <div className="p-2.5 rounded-xl bg-orange-50/80 border border-orange-200 text-xs space-y-1">
+                            <div className="flex items-center justify-between">
+                              <span className="text-[10px] font-bold text-orange-950 uppercase tracking-wider flex items-center gap-1">
+                                <Sparkles className="w-3 h-3 text-[#FF6D00]" />
+                                Patrocínio Comercial
+                              </span>
+                              <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.5 bg-orange-200 text-orange-950 rounded">
+                                {show.sponsorTag || 'Apresenta'}
+                              </span>
+                            </div>
+                            <strong className="text-xs font-bold text-slate-900 block truncate">
+                              {show.sponsor || 'Espaço Disponível'}
+                            </strong>
+                          </div>
+
+                          <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
+                            <span>Ingressos: <strong className="text-emerald-700">{show.ticketPrice}</strong></span>
+                            <span>⏱️ {show.duration}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Card Footer Actions */}
+                      <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <Link
+                          to={`/teatro/${show.id}`}
+                          className="px-3 py-1.5 rounded-xl bg-[#FF6D00] hover:bg-orange-600 text-white text-xs font-bold transition-colors flex items-center gap-1 shadow-2xs"
+                        >
+                          <Ticket className="w-3 h-3" />
+                          <span>Ver Página</span>
+                        </Link>
+
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            onClick={() => handleEditTheater(show)}
+                            className="p-2 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition-colors"
+                            title="Editar espetáculo"
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={() => handleDeleteTheater(show.id, show.title)}
+                            className="p-2 rounded-xl bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 transition-colors"
+                            title="Excluir espetáculo"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
               </div>
 
             </div>
@@ -4258,7 +4886,7 @@ export const AdminDashboardPage = () => {
                     />
                   </div>
 
-                  <div>
+                    <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
                       Horário de Funcionamento
                     </label>
@@ -4271,6 +4899,107 @@ export const AdminDashboardPage = () => {
                     />
                   </div>
                 </div>
+              </div>
+
+              {/* Seção 5: Sistema de Cupons & Vouchers Promocionais */}
+              <div className="space-y-4 p-5 rounded-2xl bg-amber-50/70 border border-amber-200">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 bg-[#FF6D00] text-white rounded-xl shadow-xs">
+                      <Ticket className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900">
+                        5. Cupom Promocional / Voucher Exclusivo
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        Incentive os usuários que acessam o portal a visitarem o estabelecimento através de um código de desconto ou brinde.
+                      </p>
+                    </div>
+                  </div>
+                  <label className="flex items-center gap-2 cursor-pointer self-start sm:self-auto px-3 py-1.5 bg-white rounded-xl border border-amber-200 shadow-2xs">
+                    <input
+                      type="checkbox"
+                      checked={formData.couponActive}
+                      onChange={(e) => setFormData({ ...formData, couponActive: e.target.checked })}
+                      className="rounded border-slate-300 text-[#FF6D00] focus:ring-[#FF6D00] h-4 w-4"
+                    />
+                    <span className="text-xs font-bold text-slate-900">Ativar Cupom</span>
+                  </label>
+                </div>
+
+                {formData.couponActive && (
+                  <div className="space-y-4 pt-3 border-t border-amber-200/60">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-800 mb-1">
+                          Código do Cupom * (ex: HEILIGE10, AGUAS15)
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="Ex: HEILIGE10"
+                          value={formData.couponCode}
+                          onChange={(e) => setFormData({ ...formData, couponCode: e.target.value.toUpperCase() })}
+                          className="w-full px-3 py-2 text-xs font-mono font-bold uppercase rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-slate-800 mb-1">
+                          Benefício / Desconto * (ex: 10% OFF, Chopp Duplo)
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="Ex: 10% OFF"
+                          value={formData.couponDiscount}
+                          onChange={(e) => setFormData({ ...formData, couponDiscount: e.target.value })}
+                          className="w-full px-3 py-2 text-xs font-bold text-[#FF6D00] rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Descrição do Benefício
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Ex: 10% de desconto em todo o cardápio e chopes artesanais da casa."
+                        value={formData.couponDescription}
+                        onChange={(e) => setFormData({ ...formData, couponDescription: e.target.value })}
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          Regras de Utilização
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="Ex: Válido de terça a quinta mediante apresentação do código."
+                          value={formData.couponRules}
+                          onChange={(e) => setFormData({ ...formData, couponRules: e.target.value })}
+                          className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          Validade do Voucher
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="Ex: Válido até 31/12/2026"
+                          value={formData.couponExpiry}
+                          onChange={(e) => setFormData({ ...formData, couponExpiry: e.target.value })}
+                          className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Botões de Ação */}
@@ -4760,6 +5489,509 @@ export const AdminDashboardPage = () => {
                   className="px-6 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-bold shadow-md transition-all"
                 >
                   {editingStayId ? 'Salvar Alterações da Estadia' : 'Publicar Página da Hospedagem'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* 5. MODAL DE CRIAÇÃO / EDIÇÃO DE PONTO TURÍSTICO */}
+      {isTouristSpotModalOpen && (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto">
+            
+            {/* Modal Header */}
+            <div className="p-6 border-b border-slate-100 sticky top-0 bg-white z-10 flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-extrabold text-emerald-700 uppercase tracking-wider block">
+                  Guia Regional • Pontos Turísticos
+                </span>
+                <h3 className="text-lg font-black text-slate-900">
+                  {editingTouristSpotId ? 'Editar Ponto Turístico' : '+ Novo Ponto Turístico'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsTouristSpotModalOpen(false)}
+                className="p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
+              >
+                <XCircle className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Form */}
+            <form onSubmit={handleSaveTouristSpot} className="p-6 sm:p-8 space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Nome do Ponto Turístico *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Ex: Lago Dourado"
+                    value={touristSpotFormData.title}
+                    onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, title: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Município / Região *</label>
+                  <select
+                    value={touristSpotFormData.city}
+                    onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, city: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600 bg-white"
+                  >
+                    <option value="Santa Cruz do Sul">Santa Cruz do Sul</option>
+                    <option value="Vera Cruz">Vera Cruz</option>
+                    <option value="Região dos Vales">Região dos Vales</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Categoria *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Ex: Parque Ecológico & Lazer"
+                    value={touristSpotFormData.category}
+                    onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, category: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Frase de Destaque / Slogan</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: O espelho d'água mais famoso da região para caminhadas e pôr do sol"
+                    value={touristSpotFormData.tagline}
+                    onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, tagline: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-900 mb-1">URL da Foto Principal (16:9) *</label>
+                  <input
+                    type="url"
+                    required
+                    placeholder="https://images.unsplash.com/..."
+                    value={touristSpotFormData.image}
+                    onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, image: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600 font-mono"
+                  />
+                  {touristSpotFormData.image && (
+                    <div className="mt-2 aspect-video w-48 rounded-xl overflow-hidden border border-slate-200">
+                      <img src={touristSpotFormData.image} alt="Preview" className="w-full h-full object-cover" />
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Entrada / Ingresso</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Entrada Gratuita"
+                    value={touristSpotFormData.admission}
+                    onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, admission: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Localização / Endereço</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Bairro Várzea - Santa Cruz do Sul - RS"
+                    value={touristSpotFormData.address}
+                    onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, address: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Descrição do Ponto Turístico *</label>
+                  <textarea
+                    rows={3}
+                    required
+                    placeholder="Descreva as atrações, história e atmosfera do local..."
+                    value={touristSpotFormData.description}
+                    onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, description: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Dica de Roteiro</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Vá no final da tarde para curtir o pôr do sol na beira do lago."
+                    value={touristSpotFormData.routeTip}
+                    onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, routeTip: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Destaques (separados por vírgula)</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Pista de 6 km, Pôr do Sol, Fácil Acesso"
+                    value={touristSpotFormData.highlights}
+                    onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, highlights: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+              </div>
+
+              {/* Bloco de Configuração de Estabelecimentos */}
+              <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Utensils className="w-4 h-4 text-[#FF6D00]" />
+                    <span className="text-xs font-bold text-slate-900">
+                      Estabelecimentos &amp; Comércio no Ponto Turístico
+                    </span>
+                  </div>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={touristSpotFormData.hasEstablishments}
+                      onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, hasEstablishments: e.target.checked })}
+                      className="rounded border-slate-300 text-[#FF6D00] focus:ring-[#FF6D00] h-4 w-4"
+                    />
+                    <span className="text-xs font-bold text-slate-800">Possui Estabelecimentos</span>
+                  </label>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Nota sobre os Estabelecimentos (restaurantes, quiosques, aluguel de bikes, etc.)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Restaurantes, quiosques e aluguel de bikes no local"
+                    value={touristSpotFormData.establishmentsNote}
+                    onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, establishmentsNote: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-emerald-700"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Estrutura &amp; Comodidades (separadas por vírgula)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Restaurante & Bar, Sanitários, Água Quente Chimarrão, Estacionamento"
+                    value={touristSpotFormData.amenities}
+                    onChange={(e) => setTouristSpotFormData({ ...touristSpotFormData, amenities: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-emerald-700"
+                  />
+                </div>
+              </div>
+
+              {/* Botões do Modal */}
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3 sticky bottom-0 bg-white py-3">
+                <button
+                  type="button"
+                  onClick={() => setIsTouristSpotModalOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-md transition-all"
+                >
+                  {editingTouristSpotId ? 'Salvar Alterações do Ponto Turístico' : 'Cadastrar Ponto Turístico'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* 6. MODAL DE CRIAÇÃO / EDIÇÃO DE ESPETÁCULO DE TEATRO */}
+      {isTheaterModalOpen && (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto">
+            
+            {/* Modal Header */}
+            <div className="p-6 border-b border-slate-100 sticky top-0 bg-white z-10 flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-extrabold text-[#FF6D00] uppercase tracking-wider block">
+                  Cultura &amp; Palcos • Peças e Comédia
+                </span>
+                <h3 className="text-lg font-black text-slate-900">
+                  {editingTheaterId ? 'Editar Espetáculo Teatral' : '+ Novo Espetáculo de Teatro'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsTheaterModalOpen(false)}
+                className="p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
+              >
+                <XCircle className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Form */}
+            <form onSubmit={handleSaveTheater} className="p-6 sm:p-8 space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Título do Espetáculo *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Ex: Noite Gaúcha de Stand-Up Comedy"
+                    value={theaterFormData.title}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, title: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Categoria *</label>
+                  <select
+                    value={theaterFormData.category}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, category: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00] bg-white"
+                  >
+                    <option value="Comédia Stand-Up">Comédia Stand-Up</option>
+                    <option value="Peça Teatral">Peça Teatral</option>
+                    <option value="Infantil & Família">Infantil &amp; Família</option>
+                    <option value="Show Musical">Show Musical</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Gênero / Estilo</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Humor & Entretenimento"
+                    value={theaterFormData.genre}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, genre: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Classificação Indicativa</label>
+                  <select
+                    value={theaterFormData.rating}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, rating: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00] bg-white"
+                  >
+                    <option value="Livre">Livre</option>
+                    <option value="12 Anos">12 Anos</option>
+                    <option value="14 Anos">14 Anos</option>
+                    <option value="16 Anos">16 Anos</option>
+                    <option value="18 Anos">18 Anos</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Duração</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: 75 min"
+                    value={theaterFormData.duration}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, duration: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-900 mb-1">URL do Pôster / Imagem de Divulgação *</label>
+                  <input
+                    type="url"
+                    required
+                    placeholder="https://images.unsplash.com/..."
+                    value={theaterFormData.poster}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, poster: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00] font-mono"
+                  />
+                  {theaterFormData.poster && (
+                    <div className="mt-2 aspect-[16/10] w-48 rounded-xl overflow-hidden border border-slate-200">
+                      <img src={theaterFormData.poster} alt="Preview" className="w-full h-full object-cover" />
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Data da Apresentação *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Ex: 28 de Outubro de 2026"
+                    value={theaterFormData.date}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, date: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Horário *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Ex: 20h30"
+                    value={theaterFormData.time}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, time: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Teatro / Palco *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Ex: Teatro Mauá"
+                    value={theaterFormData.theater}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, theater: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Endereço do Local</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Rua Cristóvão Colombo, 366 - Centro"
+                    value={theaterFormData.address}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, address: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Valor dos Ingressos</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: A partir de R$ 50,00"
+                    value={theaterFormData.ticketPrice}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, ticketPrice: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Link de Compra de Ingressos</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: https://www.sympla.com.br/..."
+                    value={theaterFormData.ticketUrl}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, ticketUrl: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Elenco / Artistas</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Artistas Convidados, Comediantes e Convidados Especiais"
+                    value={theaterFormData.cast}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, cast: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Sinopse / Descrição da Peça *</label>
+                  <textarea
+                    rows={3}
+                    required
+                    placeholder="Conte a proposta da apresentação, piadas ou enredo..."
+                    value={theaterFormData.synopsis}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, synopsis: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+              </div>
+
+              {/* Slot Comercial de Patrocínio Vendável */}
+              <div className="p-4 rounded-2xl bg-orange-50/80 border border-orange-200 space-y-3">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#FF6D00]" />
+                  <span className="text-xs font-bold text-slate-900">
+                    Slot Comercial de Patrocínio do Espetáculo (Vendável a Produtores)
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      Nome do Patrocinador Oficial
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Ex: Cervejaria Heilige / Sicredi"
+                      value={theaterFormData.sponsor}
+                      onChange={(e) => setTheaterFormData({ ...theaterFormData, sponsor: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      Etiqueta do Patrocínio (ex: Apresenta, Patrocínio Master)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Ex: Apresenta"
+                      value={theaterFormData.sponsorTag}
+                      onChange={(e) => setTheaterFormData({ ...theaterFormData, sponsorTag: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      WhatsApp do Produtor para Venda de Cotas
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Ex: 5551999998888"
+                      value={theaterFormData.whatsappSponsor}
+                      onChange={(e) => setTheaterFormData({ ...theaterFormData, whatsappSponsor: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+
+                  <div className="flex items-center pt-5">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={theaterFormData.featured}
+                        onChange={(e) => setTheaterFormData({ ...theaterFormData, featured: e.target.checked })}
+                        className="rounded border-slate-300 text-[#FF6D00] focus:ring-[#FF6D00] h-4 w-4"
+                      />
+                      <span className="text-xs font-bold text-slate-800">
+                        Destacar como Cartaz Principal
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              {/* Botões do Modal */}
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3 sticky bottom-0 bg-white py-3">
+                <button
+                  type="button"
+                  onClick={() => setIsTheaterModalOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-bold shadow-md transition-all"
+                >
+                  {editingTheaterId ? 'Salvar Alterações do Espetáculo' : 'Publicar Espetáculo'}
                 </button>
               </div>
             </form>

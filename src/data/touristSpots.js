@@ -12,7 +12,10 @@ export const TOURIST_SPOTS = [
     description: 'Com uma pista asfaltada e sinalizada de 6 km ao redor da monumental represa de águas calmas, o Lago Dourado é o ponto de encontro favorito de famílias, ciclistas, corredores e amantes do chimarrão. Possui mirantes panorâmicos, academias ao ar livre, banheiros e segurança permanente.',
     highlights: ['Pista de 6 km para bike, corrida e caminhada', 'Espetacular reflexo do pôr do sol nas águas', 'Chimarródromo e área de piquenique pet friendly', 'Estacionamento amplo e gratuito'],
     isFeaturedRoteiro: true,
-    routeTip: 'Dica de visitação: Chegue a partir das 16h30 para caminhar, pedalar e contemplar o pôr do sol dourado.'
+    routeTip: 'Dica de visitação: Chegue a partir das 16h30 para caminhar, pedalar e contemplar o pôr do sol dourado.',
+    hasEstablishments: true,
+    establishmentsNote: 'Quiosques de chopes artesanais, lanches rápidos, aluguel de bicicletas e chimarródromo.',
+    amenities: ['Quiosques & Lanches', 'Aluguel de Bikes', 'Banheiros Públicos', 'Estacionamento Gratuito', 'Pet Friendly']
   },
   {
     id: 'cascata-da-ferraz',
@@ -27,7 +30,10 @@ export const TOURIST_SPOTS = [
     description: 'Um refúgio verdejante encravado entre os vales de Vera Cruz. Apresenta cachoeiras formadas por riachos cristalinos, poços para banho no verão, trilhas ecológicas para caminhadas e rotas para grupos de mountain bike.',
     highlights: ['Piscina natural e cachoeira', 'Trilhas de trekking e mountain bike', 'Ambiente de ar puro e mata nativa preservada'],
     isFeaturedRoteiro: true,
-    routeTip: 'Dica do roteiro: Leve água e calçado aderente para caminhada nas trilhas de pedra.'
+    routeTip: 'Dica do roteiro: Leve água e calçado aderente para caminhada nas trilhas de pedra.',
+    hasEstablishments: false,
+    establishmentsNote: 'Área natural preservada sem comércio interno; recomendamos levar água e lanches.',
+    amenities: ['Trilhas Ecológicas', 'Piscina Natural', 'Área de Mata Nativa', 'Estacionamento Rústico']
   },
   {
     id: 'praca-jose-bonifacio-vera-cruz',
@@ -38,11 +44,14 @@ export const TOURIST_SPOTS = [
     address: 'Praça José Bonifácio, Centro, Vera Cruz - RS',
     hours: 'Aberto 24 horas',
     admission: 'Espaço Público Gratuito',
-    image: 'https://images.unsplash.com/photo-1477959858617-67f30bc75b82?q=80&w=1200&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?q=80&w=1200&auto=format&fit=crop',
     description: 'A praça central de Vera Cruz é o ponto de encontro comunitário, com árvores frondosas, coreto histórico, quiosques com lanches e sorvetes artesanais. É palco dos maiores eventos da cidade, incluindo o Festival do Balonismo e encontros culturais.',
     highlights: ['Espaço arborizado para famílias e crianças', 'Polo das feiras gastronômicas e cucas locais', 'Proximidade com o comércio e cafés do centro'],
     isFeaturedRoteiro: false,
-    routeTip: 'Dica do roteiro: Aproveite para degustar as tradicionais cucas e doces coloniais das padarias ao redor.'
+    routeTip: 'Dica do roteiro: Aproveite para degustar as tradicionais cucas e doces coloniais das padarias ao redor.',
+    hasEstablishments: true,
+    establishmentsNote: 'Cercada por confeitarias típicas, cafés coloniais, sorveterias e comércio local.',
+    amenities: ['Padarias & Cafés', 'Sorveterias Artesanais', 'Área Infantil / Playground', 'Acesso PCD']
   },
   {
     id: 'catedral-sao-joao-batista',
@@ -53,10 +62,13 @@ export const TOURIST_SPOTS = [
     address: 'Rua Ramiro Barcelos, Centro - Em frente à Praça Getúlio Vargas, Santa Cruz do Sul',
     hours: 'Terça a Domingo das 08h às 18h30 (Missas diárias)',
     admission: 'Entrada Gratuita',
-    image: 'https://images.unsplash.com/photo-1548625361-195fe8686161?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=800&auto=format&fit=crop',
     description: 'Com torres gêmeas pontiagudas que ultrapassam 80 metros de altura e vitrais importados da Europa, a Catedral é o principal cartão-postal e ponto de encontro da cidade.',
     highlights: ['Vitrais alemães', 'Visitas guiadas', 'Praça Getúlio Vargas ao lado'],
-    isFeaturedRoteiro: false
+    isFeaturedRoteiro: false,
+    hasEstablishments: true,
+    establishmentsNote: 'Em pleno centro histórico, cercada por restaurantes, choperias e cafeterias premiadas.',
+    amenities: ['Visitas Guiadas', 'Polo Gastronômico no Entorno', 'Acesso PCD', 'Praça com Sombra']
   },
   {
     id: 'parque-da-cruz',
@@ -70,7 +82,10 @@ export const TOURIST_SPOTS = [
     image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=800&auto=format&fit=crop',
     description: 'Ponto culminante da área urbana com uma cruz monumental iluminada à noite. É o local favorito dos moradores e turistas para tomar chimarrão e assistir ao pôr do sol.',
     highlights: ['Mirante com lunetas', 'Trilhas pavimentadas', 'Quiosque e banheiros'],
-    isFeaturedRoteiro: false
+    isFeaturedRoteiro: false,
+    hasEstablishments: true,
+    establishmentsNote: 'Quiosque panorâmico com água quente para chimarrão, lanches, bebidas e banheiros.',
+    amenities: ['Quiosque de Lanches', 'Água Quente para Chimarrão', 'Mirante 360°', 'Estacionamento']
   },
   {
     id: 'parque-da-gruta',
@@ -84,7 +99,10 @@ export const TOURIST_SPOTS = [
     image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=800&auto=format&fit=crop',
     description: 'Reserva florestal com mais de 17 hectares, com formações rochosas milenares, caverna natural, quedas d’água, pedalinhos no lago e restaurante panorâmico.',
     highlights: ['Caverna natural', 'Lago com pedalinhos', 'Restaurante panorâmico'],
-    isFeaturedRoteiro: false
+    isFeaturedRoteiro: false,
+    hasEstablishments: true,
+    establishmentsNote: 'Restaurante Panorâmico da Gruta com buffet típico, lanchonete e passeios de pedalinho.',
+    amenities: ['Restaurante Panorâmico no Local', 'Pedalinhos no Lago', 'Trilhas na Mata', 'Estacionamento Gratuito']
   },
   {
     id: 'tunel-verde',
@@ -98,7 +116,10 @@ export const TOURIST_SPOTS = [
     image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?q=80&w=800&auto=format&fit=crop',
     description: 'Corredor natural formado por mais de 300 tipuanas centenárias cujas copas se entrelaçam sobre a rua principal, margeada por lojas, cafés charmosos e choperias.',
     highlights: ['Caminhada sob sombra natural', 'Polo de compras e cafeterias', 'Palco dos desfiles da Oktoberfest'],
-    isFeaturedRoteiro: false
+    isFeaturedRoteiro: false,
+    hasEstablishments: true,
+    establishmentsNote: 'A via mais charmosa da cidade, com cervejarias artesanais, confeitarias e pubs renomados.',
+    amenities: ['Choperias Artesanais', 'Cafés & Confeitarias', 'Lojas & Boutiques', 'Wi-Fi Aberto']
   },
   {
     id: 'rota-germanica',
@@ -112,6 +133,9 @@ export const TOURIST_SPOTS = [
     image: 'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?q=80&w=800&auto=format&fit=crop',
     description: 'Roteiro de turismo rural que preserva igrejas históricas dos mártires, cemitérios coloniais, moinhos antigos, floriculturas e restaurantes de comida alemã autêntica.',
     highlights: ['Casas em estilo enxaimel', 'Cucas coloniais quentinhas', 'Artesanato local em palha e madeira'],
-    isFeaturedRoteiro: false
+    isFeaturedRoteiro: false,
+    hasEstablishments: true,
+    establishmentsNote: 'Abriga o tradicional Restaurante Centenário, cervejarias rurais, café colonial e feiras.',
+    amenities: ['Restaurantes Coloniais', 'Cafés Típicos', 'Venda de Cucas & Doces', 'Estacionamento Amplo']
   }
 ];

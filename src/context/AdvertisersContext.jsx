@@ -47,7 +47,16 @@ export const AdvertisersProvider = ({ children }) => {
   useEffect(() => {
     fetchPortalData().then(serverData => {
       if (serverData?.advertisers && Array.isArray(serverData.advertisers) && serverData.advertisers.length > 0) {
-        setAdvertisers(serverData.advertisers);
+        const merged = serverData.advertisers.map(adv => {
+          if (!adv.coupon) {
+            const defaultAdv = DEFAULT_ADVERTISERS.find(d => d.id === adv.id);
+            if (defaultAdv?.coupon) {
+              return { ...adv, coupon: defaultAdv.coupon };
+            }
+          }
+          return adv;
+        });
+        setAdvertisers(merged);
       }
       if (serverData?.advStats && typeof serverData.advStats === 'object') {
         setStats(serverData.advStats);
@@ -134,6 +143,7 @@ export const AdvertisersProvider = ({ children }) => {
             { name: 'Prato Assinatura da Casa', desc: 'Receita autoral harmonizada com produtos coloniais e temperos frescos.' },
             { name: 'Menu Degustação & Chopes', desc: 'Seleção especial com rótulos premiados da rota cervejeira da região.' }
           ],
+      coupon: data.coupon || null,
       isCustom: true,
       createdAt: new Date().toISOString()
     };

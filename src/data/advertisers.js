@@ -38,7 +38,15 @@ export const ADVERTISERS = [
       { name: 'Chopp Red Ale Heilige', desc: 'Medalha de ouro internacional, notas de caramelo e toffe com lúpulos nobres.' },
       { name: 'Burger do Mestre', desc: 'Blend bovino 180g na brasa, queijo colonial derretido e maionese de lúpulo.' },
       { name: 'Tábua de Salsichas Germânicas', desc: 'Bock e Weisswurst servidas com mostarda escura artesanal e pão de centeio.' }
-    ]
+    ],
+    coupon: {
+      active: true,
+      code: 'HEILIGE10',
+      discount: '10% OFF no Chopp Artesanal & Petiscos',
+      description: 'Apresente este código no balcão do Pocket Pub ou mencione no WhatsApp para ganhar 10% de desconto na sua régua de chopes ou no primeiro chopp.',
+      rules: 'Válido de terça a sexta-feira para consumo no local. Não cumulativo com outras promoções.',
+      expiryText: 'Exclusivo Portal Hoje Eu Vou'
+    }
   },
   {
     id: 'hotel-aguas-claras',
@@ -79,7 +87,15 @@ export const ADVERTISERS = [
       { name: 'Suíte Premium Luxo', desc: 'Cama king-size, banheira de hidromassagem e vista panorâmica para o centro histórico.' },
       { name: 'Café da Manhã Colonial', desc: 'Cucas frescas recheadas com uva e doce de leite, queijo colonial e pães artesanais.' },
       { name: 'Espaço Spa & Bem-Estar', desc: 'Tratamentos de massagem terapêutica e relaxamento com agendamento privativo.' }
-    ]
+    ],
+    coupon: {
+      active: true,
+      code: 'AGUAS15',
+      discount: '15% OFF em Diárias com Café Colonial',
+      description: 'Garanta 15% de desconto em diárias reservando diretamente pelo WhatsApp com o código Hoje Eu Vou.',
+      rules: 'Válido para reservas antecipadas com café colonial incluído. Sujeito à disponibilidade.',
+      expiryText: 'Exclusivo Portal Hoje Eu Vou'
+    }
   },
   {
     id: 'restaurante-centenario',
@@ -120,7 +136,15 @@ export const ADVERTISERS = [
       { name: 'Eisbein à Moda Antiga', desc: 'Joelho de porco defumado e dourado na brasa, servido com chucrute e purê de batata.' },
       { name: 'Kassler Grelhado', desc: 'Bisteca de porco tenra e marinada em ervas do jardim com mostarda colonial.' },
       { name: 'Apfelstrudel com Nata Fresca', desc: 'Torta folhada de maçã com canela, passas ao rum e bola de sorvete de baunilha.' }
-    ]
+    ],
+    coupon: {
+      active: true,
+      code: 'CENTENARIOTORTE',
+      discount: 'Sobremesa Colonial de Cortesia',
+      description: 'Ganhe um Apfelstrudel artesanal com nata fresca ou Torta Alemã ao pedir 2 pratos principais no restaurante.',
+      rules: 'Apresente este cupom ao garçom no momento do pedido. Válido para consumo no salão.',
+      expiryText: 'Cortesia Especial'
+    }
   },
   {
     id: 'hunsruck-taproom',
@@ -160,7 +184,15 @@ export const ADVERTISERS = [
       { name: 'Chopp Hunsrück Weissbier', desc: 'Cerveja de trigo turva com aromas de banana e cravo, refrescante e aromática.' },
       { name: 'Bretzel Gigante com Sal Grosso', desc: 'Pão tradicional alemão macio por dentro e com casca dourada e crocante.' },
       { name: 'Schnitzel à Vienense', desc: 'Filé de lombo finamente empanado e crocante com molho de páprica e limão siciliano.' }
-    ]
+    ],
+    coupon: {
+      active: true,
+      code: 'HUNSRUCK2X1',
+      discount: 'Double Chopp no Happy Hour',
+      description: 'Na compra de 1 caneco de Chopp Artesanal Hunsrück, ganhe o segundo por conta da casa até as 20h.',
+      rules: 'Válido de quarta a sexta-feira das 18h às 20h. Apresente o código na hora do pedido.',
+      expiryText: 'Happy Hour Exclusivo'
+    }
   },
   {
     id: 'sicredi-vale',
@@ -199,6 +231,14 @@ export const ADVERTISERS = [
       { name: 'Conta Corrente Cooperativa', desc: 'Sem tarifas abusivas com cartão de crédito internacional e cashback.' },
       { name: 'Crédito para Negócios Locais', desc: 'Apoio especializado para empresas do setor de gastronomia e eventos.' },
       { name: 'Investimentos com Propósito', desc: 'Aplicações financeiras que fomentam o crescimento do Vale do Rio Pardo.' }
-    ]
+    ],
+    coupon: {
+      active: true,
+      code: 'SICREDICULTURA',
+      discount: 'Isenção de Tarifas + Vantagens em Shows',
+      description: 'Abra sua conta pelo app ou agência informando o código Hoje Eu Vou e ganhe 6 meses de isenção e descontos em ingressos da região.',
+      rules: 'Válido para novos associados pessoa física ou jurídica no Vale do Rio Pardo.',
+      expiryText: 'Parceria Oficial'
+    }
   }
 ];

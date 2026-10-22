@@ -1,18 +1,22 @@
 import React, { useState } from 'react';
-import { TOURIST_SPOTS } from '../data/touristSpots';
-import { MapPin, Clock, ExternalLink, Sparkles, Compass, Bike, Sun } from 'lucide-react';
+import { useTouristSpots } from '../context/TouristSpotsContext';
+import { MapPin, Clock, ExternalLink, Sparkles, Compass, Bike, Sun, Utensils, Store, Trees, CheckCircle2 } from 'lucide-react';
 
 export const TouristGuidePage = () => {
+  const { touristSpots } = useTouristSpots();
   const [selectedCity, setSelectedCity] = useState('todos');
 
-  const filteredSpots = TOURIST_SPOTS.filter(spot => {
+  const filteredSpots = (touristSpots || []).filter(spot => {
     if (selectedCity === 'todos') return true;
     if (selectedCity === 'santa-cruz') return spot.city === 'Santa Cruz do Sul';
     if (selectedCity === 'vera-cruz') return spot.city === 'Vera Cruz';
     return true;
   });
 
-  const featuredSpot = TOURIST_SPOTS.find(s => s.id === 'lago-dourado');
+  const featuredSpot = (touristSpots || []).find(s => s.id === 'lago-dourado') || (touristSpots && touristSpots[0]);
+
+  const santaCruzCount = (touristSpots || []).filter(s => s.city === 'Santa Cruz do Sul').length;
+  const veraCruzCount = (touristSpots || []).filter(s => s.city === 'Vera Cruz').length;
 
   return (
     <div className="w-full bg-[#FAF7F2] min-h-screen py-12 text-stone-800">
@@ -43,7 +47,7 @@ export const TouristGuidePage = () => {
                   : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
               }`}
             >
-              Todos os Pontos Turísticos ({TOURIST_SPOTS.length})
+              Todos os Pontos Turísticos ({(touristSpots || []).length})
             </button>
             <button
               onClick={() => setSelectedCity('santa-cruz')}
@@ -54,7 +58,7 @@ export const TouristGuidePage = () => {
               }`}
             >
               <span>Santa Cruz do Sul</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/10">6</span>
+              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/10">{santaCruzCount}</span>
             </button>
             <button
               onClick={() => setSelectedCity('vera-cruz')}
@@ -65,7 +69,7 @@ export const TouristGuidePage = () => {
               }`}
             >
               <span>Vera Cruz &amp; Natureza</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/10">2</span>
+              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/10">{veraCruzCount}</span>
             </button>
           </div>
         </div>
@@ -197,6 +201,51 @@ export const TouristGuidePage = () => {
                           className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium"
                         >
                           ✓ {h}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Informação sobre Estabelecimentos no Local */}
+                  <div className={`mt-3 p-3 rounded-2xl border text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+                    spot.hasEstablishments
+                      ? 'bg-amber-50/80 border-amber-200 text-amber-950'
+                      : 'bg-slate-50 border-slate-200 text-slate-700'
+                  }`}>
+                    <div className="flex items-center gap-2">
+                      {spot.hasEstablishments ? (
+                        <Utensils className="w-4 h-4 text-[#FF6D00] shrink-0" />
+                      ) : (
+                        <Trees className="w-4 h-4 text-emerald-600 shrink-0" />
+                      )}
+                      <div>
+                        <strong className="font-bold">
+                          {spot.hasEstablishments ? 'Possui estabelecimentos no local:' : 'Área de contemplação:'}
+                        </strong>{' '}
+                        <span>{spot.establishmentsNote || (spot.hasEstablishments ? 'Restaurantes, quiosques ou atrações disponíveis.' : 'Lugar para contemplação natural sem comércio fixo.')}</span>
+                      </div>
+                    </div>
+                    {spot.hasEstablishments ? (
+                      <span className="px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900 text-[10px] font-extrabold uppercase tracking-wide self-start sm:self-auto shrink-0">
+                        Comércio Ativo
+                      </span>
+                    ) : (
+                      <span className="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold uppercase tracking-wide self-start sm:self-auto shrink-0">
+                        Natureza &amp; Paz
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Amenities Tags */}
+                  {Array.isArray(spot.amenities) && spot.amenities.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1">Estrutura:</span>
+                      {spot.amenities.map((item, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[11px] font-medium border border-stone-200/70"
+                        >
+                          {item}
                         </span>
                       ))}
                     </div>

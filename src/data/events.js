@@ -413,7 +413,7 @@ export const EVENTS = [
     coverImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop',
     gallery: [
       'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?q=80&w=800&auto=format&fit=crop'
+      'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=800&auto=format&fit=crop'
     ],
     description: `O maior encontro ao ar livre do Vale do Rio Pardo! O circuito convida ciclistas, corredores, famílias e grupos de amigos a completarem a pista sinalizada de 6 km ao redor do Lago Dourado, finalizando com uma confraternização ao pôr do sol com água fresca, frutas e roda de chimarrão.`,
     lineup: [

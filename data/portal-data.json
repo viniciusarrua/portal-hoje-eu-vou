@@ -51,7 +51,8 @@
       },
       "sponsorTag": null,
       "active": true,
-      "durationSeconds": 30
+      "durationSeconds": 30,
+      "videoStartSeconds": 0
     },
     {
       "id": "oktoberfest-2026",
@@ -1112,7 +1113,7 @@
       "coverImage": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
       "gallery": [
         "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?q=80&w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=800&auto=format&fit=crop"
       ],
       "description": "O maior encontro ao ar livre do Vale do Rio Pardo! O circuito convida ciclistas, corredores, famílias e grupos de amigos a completarem a pista sinalizada de 6 km ao redor do Lago Dourado, finalizando com uma confraternização ao pôr do sol com água fresca, frutas e roda de chimarrão.",
       "lineup": [
@@ -1298,7 +1299,7 @@
         "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=800&auto=format&fit=crop"
       ],
-      "about": "Fundado com a paixão pela autenticidade e pelo convívio social de Santa Cruz do Sul, nosso espaço une o requinte da culinária contemporânea com o calor das tradições locais. Um destino obrigatório para moradores e visitantes.",
+      "about": "Fundado com a paixão pela autenticidade e pelo convívio social de Santa Cruz do Sul, nosso espaço une o requinte da culinária contemporânea com o calor das tradi����ões locais. Um destino obrigatório para moradores e visitantes.",
       "highlights": [
         "Ambiente climatizado e deck panorâmico ao ar livre",
         "Carta de chopes artesanais da Rota Germânica",
@@ -1355,7 +1356,7 @@
       "specialties": [
         {
           "name": "Prato Principal Assinatura",
-          "desc": "Cortes nobres selecionados preparados na brasa com guarnições coloniais."
+          "desc": "Cortes nobres selecionados preparados na brasa com guarniç��es coloniais."
         },
         {
           "name": "Menu Degustação Germânico",
@@ -1413,7 +1414,15 @@
           "name": "Tábua de Salsichas Germânicas",
           "desc": "Bock e Weisswurst servidas com mostarda escura artesanal e pão de centeio."
         }
-      ]
+      ],
+      "coupon": {
+        "active": true,
+        "code": "HEILIGE10",
+        "discount": "10% OFF",
+        "description": "10% de desconto em todo o cardápio de chopes artesanais e petiscos da casa.",
+        "rules": "Válido de terça a quinta-feira para consumo no local mediante apresentação do voucher.",
+        "expiry": "Válido até 31/12/2026"
+      }
     },
     {
       "id": "hotel-aguas-claras",
@@ -1463,7 +1472,15 @@
           "name": "Espaço Spa & Bem-Estar",
           "desc": "Tratamentos de massagem terapêutica e relaxamento com agendamento privativo."
         }
-      ]
+      ],
+      "coupon": {
+        "active": true,
+        "code": "AGUAS15",
+        "discount": "15% OFF",
+        "description": "15% de desconto especial em diárias de fim de semana com café colonial incluído.",
+        "rules": "Reserva antecipada pelo WhatsApp informando o código do voucher.",
+        "expiry": "Válido até 31/12/2026"
+      }
     },
     {
       "id": "restaurante-centenario",
@@ -1513,7 +1530,15 @@
           "name": "Apfelstrudel com Nata Fresca",
           "desc": "Torta folhada de maçã com canela, passas ao rum e bola de sorvete de baunilha."
         }
-      ]
+      ],
+      "coupon": {
+        "active": true,
+        "code": "CENTENARIOTORTE",
+        "discount": "Sobremesa Cortesia",
+        "description": "Ganhe 1 fatia da autêntica Torta Alemã Centenário ao pedir almoço ou café colonial.",
+        "rules": "1 cortesia por mesa ou comanda mediante apresentação do voucher.",
+        "expiry": "Válido até 31/12/2026"
+      }
     },
     {
       "id": "hunsruck-taproom",
@@ -1562,7 +1587,15 @@
           "name": "Schnitzel à Vienense",
           "desc": "Filé de lombo finamente empanado e crocante com molho de páprica e limão siciliano."
         }
-      ]
+      ],
+      "coupon": {
+        "active": true,
+        "code": "HUNSRUCK2X1",
+        "discount": "Chopp Duplo",
+        "description": "Compre 1 pint de Chopp Pilsen ou IPA e ganhe o segundo no Happy Hour.",
+        "rules": "Válido de quarta a sexta-feira das 18h às 20h.",
+        "expiry": "Válido até 31/12/2026"
+      }
     },
     {
       "id": "sicredi-vale",
@@ -1610,12 +1643,20 @@
           "name": "Investimentos com Propósito",
           "desc": "Aplicações financeiras que fomentam o crescimento do Vale do Rio Pardo."
         }
-      ]
+      ],
+      "coupon": {
+        "active": true,
+        "code": "SICREDIVALE",
+        "discount": "Isenção de Tarifas",
+        "description": "Isenção de 3 meses na taxa de manutenção de conta e consultoria financeira para empreendedores locais.",
+        "rules": "Exclusivo para novas contas abertas na agência Santa Cruz do Sul.",
+        "expiry": "Válido até 31/12/2026"
+      }
     }
   ],
   "advStats": {
     "heilige-pocket": {
-      "views": 4218,
+      "views": 4220,
       "whatsappClicks": 284
     },
     "hotel-aguas-claras": {
@@ -1655,5 +1696,326 @@
     "theaterSubtitle": "Espetáculos teatrais, comédias stand-up e montagens culturais em exibição nos palcos de Santa Cruz e região.",
     "podcastTitle": "Hoje Eu Vou Pod: histórias, eventos e os acontecimentos das nossas cidades",
     "podcastSubtitle": "Ouça entrevistas exclusivas com produtores de shows, bastidores da 39ª Oktoberfest e turismo regional."
-  }
+  },
+  "touristSpots": [
+    {
+      "id": "lago-dourado",
+      "title": "Lago Dourado - Complexo Turístico & Esportivo",
+      "city": "Santa Cruz do Sul",
+      "tagline": "O Maior Espelho D’água e o Pôr do Sol Mais Lindo do Vale do Rio Pardo",
+      "category": "Ponto Turístico ao Ar Livre, Ciclismo & Lazer",
+      "address": "Acesso pela Rodovia BR-471 / Estrada do Lago, Santa Cruz do Sul - RS",
+      "hours": "Aberto diariamente das 06h às 20h",
+      "admission": "Entrada e Estacionamento Gratuitos",
+      "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
+      "description": "Com uma pista asfaltada e sinalizada de 6 km ao redor da monumental represa de águas calmas, o Lago Dourado é o ponto de encontro favorito de famílias, ciclistas, corredores e amantes do chimarrão. Possui mirantes panorâmicos, academias ao ar livre, banheiros e segurança permanente.",
+      "highlights": [
+        "Pista de 6 km para bike, corrida e caminhada",
+        "Espetacular reflexo do pôr do sol nas águas",
+        "Chimarródromo e área de piquenique pet friendly",
+        "Estacionamento amplo e gratuito"
+      ],
+      "isFeaturedRoteiro": true,
+      "routeTip": "Dica de visitação: Chegue a partir das 16h30 para caminhar, pedalar e contemplar o pôr do sol dourado.",
+      "hasEstablishments": true,
+      "establishmentsNote": "Quiosques de chopes artesanais, lanches rápidos, aluguel de bicicletas e chimarródromo.",
+      "amenities": [
+        "Quiosques & Lanches",
+        "Aluguel de Bikes",
+        "Banheiros Públicos",
+        "Estacionamento Gratuito",
+        "Pet Friendly"
+      ]
+    },
+    {
+      "id": "cascata-da-ferraz",
+      "title": "Cascata da Ferraz & Trilhas de Vera Cruz",
+      "city": "Vera Cruz",
+      "tagline": "Paredões de Pedra Basáltica, Quedas D’água e Piscinas Naturais",
+      "category": "Ecoturismo & Aventura Regional",
+      "address": "Localidade de Ferraz, Interior de Vera Cruz - RS (a 15 min de Santa Cruz)",
+      "hours": "Diariamente com luz natural (08h às 18h)",
+      "admission": "Acesso Livre / Propriedades ecológicas da região",
+      "image": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?q=80&w=1200&auto=format&fit=crop",
+      "description": "Um refúgio verdejante encravado entre os vales de Vera Cruz. Apresenta cachoeiras formadas por riachos cristalinos, poços para banho no verão, trilhas ecológicas para caminhadas e rotas para grupos de mountain bike.",
+      "highlights": [
+        "Piscina natural e cachoeira",
+        "Trilhas de trekking e mountain bike",
+        "Ambiente de ar puro e mata nativa preservada"
+      ],
+      "isFeaturedRoteiro": true,
+      "routeTip": "Dica do roteiro: Leve água e calçado aderente para caminhada nas trilhas de pedra.",
+      "hasEstablishments": false,
+      "establishmentsNote": "Área natural preservada sem comércio interno; recomendamos levar água e lanches.",
+      "amenities": [
+        "Trilhas Ecológicas",
+        "Piscina Natural",
+        "Área de Mata Nativa",
+        "Estacionamento Rústico"
+      ]
+    },
+    {
+      "id": "praca-jose-bonifacio-vera-cruz",
+      "title": "Praça José Bonifácio & Centro de Vera Cruz",
+      "city": "Vera Cruz",
+      "tagline": "Coração da Cidade das Águas Doces, Palco da Feira da Produção",
+      "category": "Passeio Urbano & Gastronomia Familiar",
+      "address": "Praça José Bonifácio, Centro, Vera Cruz - RS",
+      "hours": "Aberto 24 horas",
+      "admission": "Espaço Público Gratuito",
+      "image": "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?q=80&w=1200&auto=format&fit=crop",
+      "description": "A praça central de Vera Cruz é o ponto de encontro comunitário, com árvores frondosas, coreto histórico, quiosques com lanches e sorvetes artesanais. É palco dos maiores eventos da cidade, incluindo o Festival do Balonismo e encontros culturais.",
+      "highlights": [
+        "Espaço arborizado para famílias e crianças",
+        "Polo das feiras gastronômicas e cucas locais",
+        "Proximidade com o comércio e cafés do centro"
+      ],
+      "isFeaturedRoteiro": false,
+      "routeTip": "Dica do roteiro: Aproveite para degustar as tradicionais cucas e doces coloniais das padarias ao redor.",
+      "hasEstablishments": true,
+      "establishmentsNote": "Cercada por confeitarias típicas, cafés coloniais, sorveterias e comércio local.",
+      "amenities": [
+        "Padarias & Cafés",
+        "Sorveterias Artesanais",
+        "Área Infantil / Playground",
+        "Acesso PCD"
+      ]
+    },
+    {
+      "id": "catedral-sao-joao-batista",
+      "title": "Catedral São João Batista",
+      "city": "Santa Cruz do Sul",
+      "tagline": "O Maior Templo Neogótico do Interior do Estado",
+      "category": "Monumento Histórico & Religioso",
+      "address": "Rua Ramiro Barcelos, Centro - Em frente à Praça Getúlio Vargas, Santa Cruz do Sul",
+      "hours": "Terça a Domingo das 08h às 18h30 (Missas diárias)",
+      "admission": "Entrada Gratuita",
+      "image": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=800&auto=format&fit=crop",
+      "description": "Com torres gêmeas pontiagudas que ultrapassam 80 metros de altura e vitrais importados da Europa, a Catedral é o principal cartão-postal e ponto de encontro da cidade.",
+      "highlights": [
+        "Vitrais alemães",
+        "Visitas guiadas",
+        "Praça Getúlio Vargas ao lado"
+      ],
+      "isFeaturedRoteiro": false,
+      "hasEstablishments": true,
+      "establishmentsNote": "Em pleno centro histórico, cercada por restaurantes, choperias e cafeterias premiadas.",
+      "amenities": [
+        "Visitas Guiadas",
+        "Polo Gastronômico no Entorno",
+        "Acesso PCD",
+        "Praça com Sombra"
+      ]
+    },
+    {
+      "id": "parque-da-cruz",
+      "title": "Parque da Cruz & Mirante Panorâmico",
+      "city": "Santa Cruz do Sul",
+      "tagline": "A Melhor Vista em 360 Graus do Vale do Rio Pardo",
+      "category": "Ecoturismo & Pôr do Sol",
+      "address": "Bairro Santo Inácio (Acesso pela Rua São José), Santa Cruz do Sul",
+      "hours": "Aberto diariamente das 07h às 22h",
+      "admission": "Entrada Franca",
+      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=800&auto=format&fit=crop",
+      "description": "Ponto culminante da área urbana com uma cruz monumental iluminada à noite. É o local favorito dos moradores e turistas para tomar chimarrão e assistir ao pôr do sol.",
+      "highlights": [
+        "Mirante com lunetas",
+        "Trilhas pavimentadas",
+        "Quiosque e banheiros"
+      ],
+      "isFeaturedRoteiro": false,
+      "hasEstablishments": true,
+      "establishmentsNote": "Quiosque panorâmico com água quente para chimarrão, lanches, bebidas e banheiros.",
+      "amenities": [
+        "Quiosque de Lanches",
+        "Água Quente para Chimarrão",
+        "Mirante 360°",
+        "Estacionamento"
+      ]
+    },
+    {
+      "id": "parque-da-gruta",
+      "title": "Parque da Gruta dos Índios",
+      "city": "Santa Cruz do Sul",
+      "tagline": "Natureza Exuberante, Trilhas e Cachoeiras no Coração da Cidade",
+      "category": "Natureza & Lazer",
+      "address": "Rua Capitão Fernando Tatsch, s/n - Bairro Goiás, Santa Cruz do Sul",
+      "hours": "Diariamente das 08h às 18h",
+      "admission": "Entrada Gratuita (Restaurante no local)",
+      "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=800&auto=format&fit=crop",
+      "description": "Reserva florestal com mais de 17 hectares, com formações rochosas milenares, caverna natural, quedas d’água, pedalinhos no lago e restaurante panorâmico.",
+      "highlights": [
+        "Caverna natural",
+        "Lago com pedalinhos",
+        "Restaurante panorâmico"
+      ],
+      "isFeaturedRoteiro": false,
+      "hasEstablishments": true,
+      "establishmentsNote": "Restaurante Panorâmico da Gruta com buffet típico, lanchonete e passeios de pedalinho.",
+      "amenities": [
+        "Restaurante Panorâmico no Local",
+        "Pedalinhos no Lago",
+        "Trilhas na Mata",
+        "Estacionamento Gratuito"
+      ]
+    },
+    {
+      "id": "tunel-verde",
+      "title": "Túnel Verde da Marechal Floriano",
+      "city": "Santa Cruz do Sul",
+      "tagline": "Patrimônio Natural e Caminho dos Desfiles Festivos",
+      "category": "Patrimônio Urbano & Gastronomia",
+      "address": "Rua Marechal Floriano Peixoto, Centro Histórico, Santa Cruz do Sul",
+      "hours": "Acesso Livre 24 horas",
+      "admission": "Passeio Público",
+      "image": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?q=80&w=800&auto=format&fit=crop",
+      "description": "Corredor natural formado por mais de 300 tipuanas centenárias cujas copas se entrelaçam sobre a rua principal, margeada por lojas, cafés charmosos e choperias.",
+      "highlights": [
+        "Caminhada sob sombra natural",
+        "Polo de compras e cafeterias",
+        "Palco dos desfiles da Oktoberfest"
+      ],
+      "isFeaturedRoteiro": false,
+      "hasEstablishments": true,
+      "establishmentsNote": "A via mais charmosa da cidade, com cervejarias artesanais, confeitarias e pubs renomados.",
+      "amenities": [
+        "Choperias Artesanais",
+        "Cafés & Confeitarias",
+        "Lojas & Boutiques",
+        "Wi-Fi Aberto"
+      ]
+    },
+    {
+      "id": "rota-germanica",
+      "title": "Rota Germânica de Linha Santa Cruz",
+      "city": "Santa Cruz do Sul",
+      "tagline": "Onde Nasceu a Colônia Alemã em 1849",
+      "category": "Cultura Colonial & Gastronomia",
+      "address": "Linha Santa Cruz (A 10 min do centro pela RSC-287), Santa Cruz do Sul",
+      "hours": "Finais de semana e feriados",
+      "admission": "Acesso às rotas livre",
+      "image": "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?q=80&w=800&auto=format&fit=crop",
+      "description": "Roteiro de turismo rural que preserva igrejas históricas dos mártires, cemitérios coloniais, moinhos antigos, floriculturas e restaurantes de comida alemã autêntica.",
+      "highlights": [
+        "Casas em estilo enxaimel",
+        "Cucas coloniais quentinhas",
+        "Artesanato local em palha e madeira"
+      ],
+      "isFeaturedRoteiro": false,
+      "hasEstablishments": true,
+      "establishmentsNote": "Abriga o tradicional Restaurante Centenário, cervejarias rurais, café colonial e feiras.",
+      "amenities": [
+        "Restaurantes Coloniais",
+        "Cafés Típicos",
+        "Venda de Cucas & Doces",
+        "Estacionamento Amplo"
+      ]
+    }
+  ],
+  "theaterShows": [
+    {
+      "id": "standup-cris-pereira",
+      "title": "Cris Pereira em \"De Borracha à Bombacha\": O Maior Stand-Up Gaúcho",
+      "shortTitle": "Cris Pereira: Stand-Up Comedy",
+      "category": "Comédia Stand-Up",
+      "genre": "Comédia / Humor",
+      "theater": "Teatro Mauá",
+      "city": "Santa Cruz do Sul",
+      "address": "Rua Cristóvão Colombo, 367 - Centro",
+      "date": "Sábado, 28 de Novembro de 2026",
+      "time": "20:30",
+      "duration": "80 min",
+      "rating": "14 anos",
+      "featured": true,
+      "badge": "Destaque em Cartaz",
+      "sponsor": "Patrocínio Cultural: Sicredi Vale do Rio Pardo",
+      "sponsorTag": "Apresentador Oficial",
+      "sponsorBadgeColor": "bg-emerald-50 text-emerald-800 border-emerald-200",
+      "poster": "https://images.unsplash.com/photo-1585699324551-f6c309eedeca?q=80&w=800&auto=format&fit=crop",
+      "synopsis": "Cris Pereira apresenta seus personagens mais consagrados como Gaudêncio e Jorge da Borracharia em uma noite imperdível de gargalhadas no Teatro Mauá.",
+      "cast": "Cris Pereira",
+      "ticketPrice": "R$ 45 (Meia) • R$ 90 (Inteira)",
+      "ticketUrl": "https://minhaentrada.com.br",
+      "whatsappSponsor": "5551999998888",
+      "whatsappSponsorMessage": "Olá! Gostaria de informações sobre cotas de patrocínio para o espetáculo do Cris Pereira no Teatro Mauá."
+    },
+    {
+      "id": "teatro-memorias-colonia",
+      "title": "As Memórias da Colônia: O Casamento da Cuca & Histórias do Vale",
+      "shortTitle": "As Memórias da Colônia",
+      "category": "Peça Teatral",
+      "genre": "Comédia Dramática & Folclore",
+      "theater": "Teatro Mauá",
+      "city": "Santa Cruz do Sul",
+      "address": "Rua Cristóvão Colombo, 367 - Centro",
+      "date": "Domingo, 29 de Novembro de 2026",
+      "time": "19:00",
+      "duration": "75 min",
+      "rating": "Livre",
+      "featured": true,
+      "badge": "Produção Local em Cartaz",
+      "sponsor": "Patrocínio Oficial: Cervejaria Heilige & Respira",
+      "sponsorTag": "Fomento Cultural",
+      "sponsorBadgeColor": "bg-amber-50 text-amber-800 border-amber-200",
+      "poster": "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800&auto=format&fit=crop",
+      "synopsis": "Montagem teatral com atores regionais que resgata os causos, o dialeto alemão e a alegria dos imigrantes na formação de Santa Cruz e Vera Cruz com música ao vivo.",
+      "cast": "Cia Teatral Santa Cruz • Direção: Hans Becker",
+      "ticketPrice": "R$ 30 (Meia) • R$ 60 (Inteira)",
+      "ticketUrl": "https://sympla.com.br",
+      "whatsappSponsor": "5551999998888",
+      "whatsappSponsorMessage": "Olá! Gostaria de apoiar ou patrocinar a peça teatral As Memórias da Colônia."
+    },
+    {
+      "id": "standup-santa-cruz-comedy",
+      "title": "Santa Cruz Comedy Club: Noite de Comédia, Improviso & Convidados",
+      "shortTitle": "Santa Cruz Comedy Club",
+      "category": "Comédia Stand-Up",
+      "genre": "Stand-Up / Improviso",
+      "theater": "Auditório Central da UNISC",
+      "city": "Santa Cruz do Sul",
+      "address": "Av. Independência, 2293 - Bairro Universitário",
+      "date": "Sexta-feira, 04 de Dezembro de 2026",
+      "time": "21:00",
+      "duration": "90 min",
+      "rating": "16 anos",
+      "featured": false,
+      "badge": "Em Cartaz",
+      "sponsor": "Cota de Patrocínio Master Disponível",
+      "sponsorTag": "Seja Patrocinador",
+      "sponsorBadgeColor": "bg-indigo-50 text-indigo-800 border-indigo-200",
+      "poster": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop",
+      "synopsis": "O melhor do stand-up comedy gaúcho com elenco rotativo trazendo piadas inéditas sobre a vida na serra, relacionamentos e o cotidiano do Vale do Rio Pardo.",
+      "cast": "4 Comediantes do Circuito RS + Músico Convidado",
+      "ticketPrice": "R$ 35 (Promocional)",
+      "ticketUrl": "https://sympla.com.br",
+      "whatsappSponsor": "5551999998888",
+      "whatsappSponsorMessage": "Olá! Quero associar minha marca como patrocinadora do Santa Cruz Comedy Club."
+    },
+    {
+      "id": "teatro-infantil-magico-de-oz",
+      "title": "O Mágico de Oz: A Aventura Musical no Vale dos Sonhos",
+      "shortTitle": "O Mágico de Oz Musical",
+      "category": "Teatro Infantil & Musical",
+      "genre": "Musical Infantil / Família",
+      "theater": "Teatro Mauá",
+      "city": "Santa Cruz do Sul",
+      "address": "Rua Cristóvão Colombo, 367 - Centro",
+      "date": "Domingo, 06 de Dezembro de 2026",
+      "time": "16:00",
+      "duration": "60 min",
+      "rating": "Livre para todas as idades",
+      "featured": false,
+      "badge": "Em Cartaz",
+      "sponsor": "Patrocínio Cultural: Unimed VTRP",
+      "sponsorTag": "Apoio Saúde & Cultura",
+      "sponsorBadgeColor": "bg-emerald-50 text-emerald-800 border-emerald-200",
+      "poster": "https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?q=80&w=800&auto=format&fit=crop",
+      "synopsis": "Com figurinos encantadores e cenografia iluminada, Dorothy e seus amigos viajam pelo caminho de tijolos amarelos em uma história de amizade e coragem.",
+      "cast": "Cia Encantada de Teatro Musical",
+      "ticketPrice": "R$ 25 (Crianças/Meia) • R$ 50 (Adultos)",
+      "ticketUrl": "https://minhaentrada.com.br",
+      "whatsappSponsor": "5551999998888",
+      "whatsappSponsorMessage": "Olá! Gostaria de informações de apoio para a peça infantil O Mágico de Oz."
+    }
+  ]
 }

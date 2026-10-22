@@ -20,7 +20,10 @@ import {
   Wifi,
   Car,
   UtensilsCrossed,
-  Check
+  Check,
+  Ticket,
+  Copy,
+  Tag
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/SocialIcons';
 
@@ -34,6 +37,7 @@ export const AdvertiserDetailPage = ({ onPlayVideo }) => {
 
   const [activePhoto, setActivePhoto] = useState(advertiser.heroImage);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedCoupon, setCopiedCoupon] = useState(false);
 
   useEffect(() => {
     if (advertiser?.id) {
@@ -212,6 +216,94 @@ export const AdvertiserDetailPage = ({ onPlayVideo }) => {
           {/* Left Column (8 cols): Video Tour, Presentation, Specialties, Gallery */}
           <div className="lg:col-span-8 space-y-10">
             
+            {/* 4.0 Cupom Promocional Exclusivo do Cliente */}
+            {advertiser.coupon && advertiser.coupon.active && (
+              <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500 via-[#FF6D00] to-[#E65100] p-1 shadow-xl">
+                <div className="rounded-[22px] bg-slate-950 p-6 sm:p-8 text-white relative overflow-hidden">
+                  <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#FF6D00]/20 blur-3xl pointer-events-none" />
+                  
+                  <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div className="space-y-2 max-w-xl">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-3 py-1 rounded-full bg-[#FF6D00] text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 shadow-xs">
+                          <Ticket className="w-3.5 h-3.5" />
+                          Cupom Exclusivo Hoje Eu Vou
+                        </span>
+                        {advertiser.coupon.expiryText && (
+                          <span className="text-[11px] text-amber-300 font-medium">
+                            • {advertiser.coupon.expiryText}
+                          </span>
+                        )}
+                      </div>
+                      
+                      <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                        {advertiser.coupon.discount || 'Desconto Especial'}
+                      </h3>
+                      
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                        {advertiser.coupon.description || 'Apresente este cupom oficial do portal para garantir sua condição exclusiva.'}
+                      </p>
+
+                      {advertiser.coupon.rules && (
+                        <p className="text-[11px] text-slate-400 italic pt-1">
+                          * Regras: {advertiser.coupon.rules}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Voucher Action Box */}
+                    <div className="w-full md:w-auto shrink-0 bg-slate-900/90 border border-white/10 rounded-2xl p-4 sm:p-5 flex flex-col items-center gap-3 shadow-lg">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">
+                        Código do Cupom
+                      </span>
+                      
+                      <div className="px-4 py-2.5 rounded-xl bg-black/60 border-2 border-dashed border-[#FF6D00] text-center w-full">
+                        <span className="font-mono text-lg sm:text-xl font-black tracking-widest text-amber-400 select-all">
+                          {advertiser.coupon.code}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2 w-full">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard.writeText(advertiser.coupon.code);
+                            setCopiedCoupon(true);
+                            setTimeout(() => setCopiedCoupon(false), 3000);
+                          }}
+                          className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          {copiedCoupon ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-emerald-400" />
+                              <span className="text-emerald-400 font-bold">Copiado!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" />
+                              <span>Copiar Código</span>
+                            </>
+                          )}
+                        </button>
+
+                        <a
+                          href={`https://api.whatsapp.com/send?phone=${advertiser.whatsapp}&text=${encodeURIComponent(`Olá! Peguei o cupom exclusivo *${advertiser.coupon.code}* no Portal Hoje Eu Vou (${advertiser.coupon.discount}). Gostaria de aproveitá-lo!`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => trackWhatsAppClick(advertiser.id)}
+                          className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 shadow-md hover:scale-105"
+                          title="Resgatar cupom diretamente no WhatsApp"
+                        >
+                          <WhatsAppIcon className="w-3.5 h-3.5 fill-current" />
+                          <span>Resgatar no WhatsApp</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
+
             {/* 4.1 Internal Video Presentation Tour */}
             {advertiser.internalVideo && (
               <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4 shadow-xs">
