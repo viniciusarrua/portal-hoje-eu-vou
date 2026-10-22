@@ -155,11 +155,13 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
   const safeIndex = currentSlideIndex < slides.length ? currentSlideIndex : 0;
   const currentSlide = slides[safeIndex] || HERO_SLIDES[0];
 
+  const isOnlyImage = currentSlide.mediaType === 'image' || currentSlide.mediaType === 'static' || !currentSlide.videoUrl;
+
   const slideDurationSeconds = Math.max(3, Number(currentSlide.durationSeconds) || 12);
   const slideDurationMs = slideDurationSeconds * 1000;
 
-  const youtubeId = currentSlide.videoUrl ? getYouTubeId(currentSlide.videoUrl) : null;
-  const isYouTube = Boolean(youtubeId);
+  const youtubeId = !isOnlyImage && currentSlide.videoUrl ? getYouTubeId(currentSlide.videoUrl) : null;
+  const isYouTube = !isOnlyImage && Boolean(youtubeId);
   const videoStartSeconds = Math.max(
     0,
     Number(currentSlide.videoStartSeconds) || getYouTubeStartTime(currentSlide.videoUrl) || 0
@@ -258,7 +260,7 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
       <div className="relative min-h-[580px] sm:min-h-[640px] lg:min-h-[680px] flex items-center">
         {/* Background Looping Video or Static Graphic Banner */}
         <div className="absolute inset-0 w-full h-full overflow-hidden">
-          {currentSlide.mediaType === 'static' || !currentSlide.videoUrl ? (
+          {isOnlyImage ? (
             <div className="w-full h-full relative">
               <img
                 src={currentSlide.poster}
@@ -328,8 +330,8 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
           />
         </div>
 
-        {/* Top Floating Controls - Minimalist sound/pause only */}
-        {currentSlide.mediaType !== 'static' && currentSlide.videoUrl && (
+        {/* Top Floating Controls - Minimalist sound/pause only for video slides */}
+        {!isOnlyImage && (
           <div className="absolute top-6 right-4 sm:right-8 z-30 flex items-center gap-2">
             <button
               onClick={togglePlay}

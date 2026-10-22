@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { ADVERTISEMENTS } from '../data/advertisements';
 import { fetchPortalData, savePortalData } from '../utils/apiSync';
 
@@ -279,31 +279,35 @@ export const BannersProvider = ({ children }) => {
     }
   });
 
+  const isLoadedFromServer = useRef(false);
+
   // Initial fetch from disk API to ensure 100% persistence across browsers and Cloudflare tunnels
   useEffect(() => {
     fetchPortalData().then(serverData => {
-      if (!serverData) return;
-      if (Array.isArray(serverData.heroSlides) && serverData.heroSlides.length > 0) {
-        setHeroSlides(serverData.heroSlides);
+      if (serverData) {
+        if (Array.isArray(serverData.heroSlides) && serverData.heroSlides.length > 0) {
+          setHeroSlides(serverData.heroSlides);
+        }
+        if (Array.isArray(serverData.inFeedAds) && serverData.inFeedAds.length > 0) {
+          setInFeedAds(serverData.inFeedAds);
+        }
+        if (Array.isArray(serverData.boxAds) && serverData.boxAds.length > 0) {
+          setBoxAds(serverData.boxAds);
+        }
+        if (serverData.topBillboard) {
+          setTopBillboard(serverData.topBillboard);
+        }
+        if (serverData.midBanner) {
+          setMidBanner(serverData.midBanner);
+        }
+        if (serverData.siteTexts) {
+          setSiteTexts(serverData.siteTexts);
+        }
+        if (serverData.agendaTopBanner) {
+          setAgendaTopBanner(serverData.agendaTopBanner);
+        }
       }
-      if (Array.isArray(serverData.inFeedAds) && serverData.inFeedAds.length > 0) {
-        setInFeedAds(serverData.inFeedAds);
-      }
-      if (Array.isArray(serverData.boxAds) && serverData.boxAds.length > 0) {
-        setBoxAds(serverData.boxAds);
-      }
-      if (serverData.topBillboard) {
-        setTopBillboard(serverData.topBillboard);
-      }
-      if (serverData.midBanner) {
-        setMidBanner(serverData.midBanner);
-      }
-      if (serverData.siteTexts) {
-        setSiteTexts(serverData.siteTexts);
-      }
-      if (serverData.agendaTopBanner) {
-        setAgendaTopBanner(serverData.agendaTopBanner);
-      }
+      isLoadedFromServer.current = true;
     });
   }, []);
 
@@ -338,8 +342,9 @@ export const BannersProvider = ({ children }) => {
     return () => window.removeEventListener('storage', handleStorageEvent);
   }, []);
 
-  // Save to localStorage AND disk API whenever state changes
+  // Save to localStorage AND disk API whenever state changes (only AFTER initial load from server)
   useEffect(() => {
+    if (!isLoadedFromServer.current) return;
     try {
       localStorage.setItem(`${STORAGE_KEY}_hero`, JSON.stringify(heroSlides));
       savePortalData('heroSlides', heroSlides);
@@ -347,6 +352,7 @@ export const BannersProvider = ({ children }) => {
   }, [heroSlides]);
 
   useEffect(() => {
+    if (!isLoadedFromServer.current) return;
     try {
       localStorage.setItem(`${STORAGE_KEY}_infeed`, JSON.stringify(inFeedAds));
       savePortalData('inFeedAds', inFeedAds);
@@ -354,6 +360,7 @@ export const BannersProvider = ({ children }) => {
   }, [inFeedAds]);
 
   useEffect(() => {
+    if (!isLoadedFromServer.current) return;
     try {
       localStorage.setItem(`${STORAGE_KEY}_box`, JSON.stringify(boxAds));
       savePortalData('boxAds', boxAds);
@@ -361,6 +368,7 @@ export const BannersProvider = ({ children }) => {
   }, [boxAds]);
 
   useEffect(() => {
+    if (!isLoadedFromServer.current) return;
     try {
       localStorage.setItem(`${STORAGE_KEY}_top`, JSON.stringify(topBillboard));
       savePortalData('topBillboard', topBillboard);
@@ -368,6 +376,7 @@ export const BannersProvider = ({ children }) => {
   }, [topBillboard]);
 
   useEffect(() => {
+    if (!isLoadedFromServer.current) return;
     try {
       localStorage.setItem(`${STORAGE_KEY}_mid`, JSON.stringify(midBanner));
       savePortalData('midBanner', midBanner);
@@ -375,6 +384,7 @@ export const BannersProvider = ({ children }) => {
   }, [midBanner]);
 
   useEffect(() => {
+    if (!isLoadedFromServer.current) return;
     try {
       localStorage.setItem(`${STORAGE_KEY}_texts`, JSON.stringify(siteTexts));
       savePortalData('siteTexts', siteTexts);
@@ -382,6 +392,7 @@ export const BannersProvider = ({ children }) => {
   }, [siteTexts]);
 
   useEffect(() => {
+    if (!isLoadedFromServer.current) return;
     try {
       localStorage.setItem(`${STORAGE_KEY}_agenda_top`, JSON.stringify(agendaTopBanner));
       savePortalData('agendaTopBanner', agendaTopBanner);

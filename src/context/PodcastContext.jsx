@@ -27,12 +27,13 @@ export const PodcastProvider = ({ children }) => {
   const [volume, setVolume] = useState(1);
   const [isMuted, setIsMuted] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
-  const [isPlayerVisible, setIsPlayerVisible] = useState(false);
+  const [isPlayerVisible, setIsPlayerVisible] = useState(true);
   const [isPlayerExpanded, setIsPlayerExpanded] = useState(false);
   const [showVideoModal, setShowVideoModal] = useState(false);
   const [videoModalEpisode, setVideoModalEpisode] = useState(null);
 
   const audioRef = useRef(null);
+  const isLoadedFromServer = useRef(false);
 
   // Sync from disk API on mount
   useEffect(() => {
@@ -40,11 +41,13 @@ export const PodcastProvider = ({ children }) => {
       if (serverData?.episodes && Array.isArray(serverData.episodes) && serverData.episodes.length > 0) {
         setEpisodes(serverData.episodes);
       }
+      isLoadedFromServer.current = true;
     });
   }, []);
 
   // Save episodes to localStorage AND disk API
   useEffect(() => {
+    if (!isLoadedFromServer.current) return;
     try {
       localStorage.setItem(`${STORAGE_KEY}_episodes`, JSON.stringify(episodes));
       savePortalData('episodes', episodes);
@@ -265,6 +268,7 @@ export const PodcastProvider = ({ children }) => {
         isMuted,
         playbackRate,
         isPlayerVisible,
+        setIsPlayerVisible,
         isPlayerExpanded,
         showVideoModal,
         videoModalEpisode,

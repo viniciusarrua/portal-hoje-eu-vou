@@ -29,6 +29,7 @@ export const PodcastGlobalPlayer = () => {
     isMuted,
     playbackRate,
     isPlayerVisible,
+    setIsPlayerVisible,
     isPlayerExpanded,
     togglePlay,
     seekTo,
@@ -44,7 +45,37 @@ export const PodcastGlobalPlayer = () => {
     formatTime
   } = usePodcast();
 
-  if (!isPlayerVisible || !currentEpisode) return null;
+  if (!currentEpisode) return null;
+
+  if (!isPlayerVisible) {
+    return (
+      <div className="fixed bottom-4 right-4 z-40 animate-fade-in pointer-events-auto">
+        <button
+          onClick={() => {
+            setIsPlayerVisible(true);
+            togglePlay(currentEpisode);
+          }}
+          className="flex items-center gap-3 px-4 py-2.5 rounded-full bg-slate-950/95 hover:bg-slate-900 text-white border border-[#FF6D00]/50 shadow-2xl backdrop-blur-md transition-all hover:scale-105 group cursor-pointer"
+          title="Ouvir Podcast Hoje Eu Vou"
+        >
+          <div className="w-8 h-8 rounded-full bg-[#FF6D00] flex items-center justify-center text-white shadow-xs group-hover:scale-110 transition-transform shrink-0">
+            <Radio className="w-4 h-4 animate-pulse" />
+          </div>
+          <div className="text-left pr-1 min-w-0">
+            <span className="text-[10px] text-[#FF6D00] font-black uppercase tracking-wider block">
+              Podcast Hoje Eu Vou
+            </span>
+            <span className="text-xs font-bold text-white block truncate max-w-[150px] sm:max-w-[220px]">
+              {currentEpisode.title}
+            </span>
+          </div>
+          <div className="p-1.5 rounded-full bg-white/10 group-hover:bg-[#FF6D00] text-white transition-colors">
+            <Play className="w-3.5 h-3.5 fill-current" />
+          </div>
+        </button>
+      </div>
+    );
+  }
 
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
 

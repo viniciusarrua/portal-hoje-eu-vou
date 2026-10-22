@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { STAYS as DEFAULT_STAYS } from '../data/stays';
 import { fetchPortalData, savePortalData } from '../utils/apiSync';
 
@@ -21,17 +21,21 @@ export const StaysProvider = ({ children }) => {
     return DEFAULT_STAYS;
   });
 
+  const isLoadedFromServer = useRef(false);
+
   // Sync from disk API on mount
   useEffect(() => {
     fetchPortalData().then(serverData => {
       if (serverData?.stays && Array.isArray(serverData.stays) && serverData.stays.length > 0) {
         setStays(serverData.stays);
       }
+      isLoadedFromServer.current = true;
     });
   }, []);
 
   // Save to localStorage AND disk API
   useEffect(() => {
+    if (!isLoadedFromServer.current) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(stays));
       savePortalData('stays', stays);

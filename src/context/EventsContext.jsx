@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { EVENTS as DEFAULT_EVENTS } from '../data/events';
 import { fetchPortalData, savePortalData } from '../utils/apiSync';
 
@@ -21,17 +21,21 @@ export const EventsProvider = ({ children }) => {
     return DEFAULT_EVENTS;
   });
 
+  const isLoadedFromServer = useRef(false);
+
   // Sync from disk API on mount
   useEffect(() => {
     fetchPortalData().then(serverData => {
       if (serverData?.events && Array.isArray(serverData.events) && serverData.events.length > 0) {
         setEvents(serverData.events);
       }
+      isLoadedFromServer.current = true;
     });
   }, []);
 
   // Save to localStorage AND disk API
   useEffect(() => {
+    if (!isLoadedFromServer.current) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
       savePortalData('events', events);

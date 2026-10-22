@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { ADVERTISERS as DEFAULT_ADVERTISERS } from '../data/advertisers';
 import { fetchPortalData, savePortalData } from '../utils/apiSync';
 
@@ -41,6 +41,8 @@ export const AdvertisersProvider = ({ children }) => {
     };
   });
 
+  const isLoadedFromServer = useRef(false);
+
   // Sync from disk API on mount
   useEffect(() => {
     fetchPortalData().then(serverData => {
@@ -50,11 +52,13 @@ export const AdvertisersProvider = ({ children }) => {
       if (serverData?.advStats && typeof serverData.advStats === 'object') {
         setStats(serverData.advStats);
       }
+      isLoadedFromServer.current = true;
     });
   }, []);
 
   // Save to localStorage AND disk API when advertisers change
   useEffect(() => {
+    if (!isLoadedFromServer.current) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(advertisers));
       savePortalData('advertisers', advertisers);
@@ -65,6 +69,7 @@ export const AdvertisersProvider = ({ children }) => {
 
   // Save stats to localStorage AND disk API
   useEffect(() => {
+    if (!isLoadedFromServer.current) return;
     try {
       localStorage.setItem(STATS_KEY, JSON.stringify(stats));
       savePortalData('advStats', stats);

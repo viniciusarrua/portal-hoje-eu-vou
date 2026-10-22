@@ -9,6 +9,7 @@ import { TheaterSection } from '../components/TheaterSection';
 import { TodayEventsSection } from '../components/TodayEventsSection';
 import { HomeWeatherWidget } from '../components/WeatherWidget';
 import { useBanners } from '../context/BannersContext';
+import { usePodcast } from '../context/PodcastContext';
 import { EVENTS } from '../data/events';
 import { CATEGORIES } from '../data/categories';
 import { ADVERTISEMENTS } from '../data/advertisements';
@@ -37,6 +38,10 @@ import {
 export const HomePage = ({ onPlayVideo }) => {
   const { advertisers, trackWhatsAppClick } = useAdvertisers();
   const { inFeedAds, boxAds, midBanner, siteTexts } = useBanners();
+  const { playEpisode, isPlaying, currentEpisode, episodes } = usePodcast();
+  const featuredEpisode = episodes?.[0] || null;
+  const isFeaturedPlaying = isPlaying && currentEpisode?.id === featuredEpisode?.id;
+
   const [activeCategoryFilter, setActiveCategoryFilter] = useState('todos');
   const [homeCityFilter, setHomeCityFilter] = useState('todos');
   const [homeSearchQuery, setHomeSearchQuery] = useState('');
@@ -761,13 +766,27 @@ export const HomePage = ({ onPlayVideo }) => {
               </p>
 
               <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                <Link
-                  to="/podcast"
-                  className="px-6 py-3.5 rounded-2xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-md transition-all hover:scale-102"
+                <button
+                  type="button"
+                  onClick={() => featuredEpisode && playEpisode(featuredEpisode)}
+                  className="px-6 py-3.5 rounded-2xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-md transition-all hover:scale-102 cursor-pointer"
                 >
-                  <Headphones className="w-4 h-4 text-white" />
-                  <span>Ouvir Episódios Gratuitos</span>
-                </Link>
+                  {isFeaturedPlaying ? (
+                    <>
+                      <div className="flex items-end gap-0.5 h-3">
+                        <span className="w-0.5 bg-white h-3 animate-pulse" />
+                        <span className="w-0.5 bg-white h-2 animate-pulse delay-75" />
+                        <span className="w-0.5 bg-white h-3.5 animate-pulse delay-150" />
+                      </div>
+                      <span>Tocando Agora • Ouvir</span>
+                    </>
+                  ) : (
+                    <>
+                      <Headphones className="w-4 h-4 text-white" />
+                      <span>Ouvir Episódio Agora</span>
+                    </>
+                  )}
+                </button>
                 <Link
                   to="/podcast"
                   className="px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold border border-slate-700 transition-colors"
@@ -791,17 +810,25 @@ export const HomePage = ({ onPlayVideo }) => {
                 />
               </div>
               <h4 className="text-base sm:text-lg font-bold text-white leading-snug">
-                Ep. 05: Bastidores da 39ª Oktoberfest e Shows Nacionais
+                {featuredEpisode ? `Ep. ${featuredEpisode.number}: ${featuredEpisode.title}` : 'Ep. 05: Bastidores da 39ª Oktoberfest e Shows Nacionais'}
               </h4>
               <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">
-                Descubra os detalhes da arena de shows, mais de 40 estilos de chopp artesanal e as soberanas.
+                {featuredEpisode?.summary || 'Descubra os detalhes da arena de shows, mais de 40 estilos de chopp artesanal e as soberanas.'}
               </p>
               <div className="pt-3 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800">
-                <span className="font-mono">Duração: 48 min</span>
-                <Link to="/podcast" className="px-3.5 py-1.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white font-bold transition-colors flex items-center gap-1 shadow-xs">
-                  <span>Dar Play</span>
-                  <Play className="w-3 h-3 fill-current ml-0.5" />
-                </Link>
+                <span className="font-mono">Duração: {featuredEpisode?.duration || '48 min'}</span>
+                <button
+                  type="button"
+                  onClick={() => featuredEpisode && playEpisode(featuredEpisode)}
+                  className="px-4 py-2 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white font-bold transition-all flex items-center gap-1.5 shadow-md hover:scale-105 cursor-pointer"
+                >
+                  <span>{isFeaturedPlaying ? 'Pausar' : 'Dar Play'}</span>
+                  {isFeaturedPlaying ? (
+                    <span className="w-2.5 h-2.5 bg-white rounded-xs" />
+                  ) : (
+                    <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                  )}
+                </button>
               </div>
             </div>
           </div>
