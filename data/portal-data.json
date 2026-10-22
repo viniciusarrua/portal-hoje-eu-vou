@@ -1,0 +1,112 @@
+{
+  "heroSlides": [
+    {
+      "id": "oktoberfest-2026",
+      "type": "event",
+      "mediaType": "video",
+      "category": "TRADIÇÃO GERMÂNICA",
+      "title": "39ª Oktoberfest: 12 dias de celebração e",
+      "titleAccent": "grandes shows nacionais",
+      "subtitle": "A maior festa alemã do Rio Grande do Sul transforma Santa Cruz. Desfiles típicos, danças folclóricas, 40 estilos de chopp artesanal e os maiores nomes da música na arena principal.",
+      "videoUrl": "https://www.youtube.com/watch?v=fJ9rUzIMcZQ",
+      "poster": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1600&auto=format&fit=crop",
+      "tagCity": "Parque da Oktoberfest",
+      "badge": "DE 08 A 19 DE OUTUBRO",
+      "primaryCta": {
+        "text": "Programação da Festa",
+        "url": "/evento/oktoberfest-santa-cruz",
+        "isInternal": true
+      },
+      "secondaryCta": {
+        "text": "Assistir Teaser Oficial",
+        "action": "videoTeaser",
+        "videoId": "fJ9rUzIMcZQ"
+      },
+      "sponsorTag": "Apoio: Sicredi Vale do Rio Pardo",
+      "active": true,
+      "durationSeconds": 15,
+      "videoStartSeconds": 10
+    },
+    {
+      "id": "cidade-cultura",
+      "type": "editorial",
+      "mediaType": "video",
+      "category": "VIVER BEM & EXPERIÊNCIAS",
+      "title": "O lado autêntico e vibrante de",
+      "titleAccent": "Santa Cruz do Sul e região.",
+      "subtitle": "Fique por dentro dos melhores eventos, experiências gastronômicas e acontecimentos da cidade. Se tem rolê imperdível, você encontra aqui: Hoje Eu Vou.",
+      "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-sun-rays-through-the-trees-of-a-green-forest-41539-large.mp4",
+      "poster": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1600&auto=format&fit=crop",
+      "tagCity": "Santa Cruz do Sul • Vera Cruz • Região",
+      "badge": "GUIA OFICIAL DE EXPERIÊNCIAS",
+      "primaryCta": {
+        "text": "Explorar Agenda de Shows",
+        "url": "/agenda",
+        "isInternal": true
+      },
+      "secondaryCta": {
+        "text": "Pontos Turísticos",
+        "url": "/pontos-turisticos",
+        "isInternal": true
+      },
+      "sponsorTag": null,
+      "active": true,
+      "durationSeconds": 12,
+      "videoStartSeconds": 0
+    },
+    {
+      "id": "lago-dourado-roteiro",
+      "type": "editorial",
+      "mediaType": "video",
+      "category": "PONTOS TURÍSTICOS & NATUREZA",
+      "title": "Lago Dourado: 6 km de pista, ciclovia e",
+      "titleAccent": "o pôr do sol mais espetacular da região",
+      "subtitle": "O complexo de lazer favorito das famílias de Santa Cruz, Vera Cruz e região. Caminhadas, pedaladas, patins e a clássica roda de chimarrão ao reflexo das águas.",
+      "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-reflection-of-trees-in-a-lake-at-sunset-42990-large.mp4",
+      "poster": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop",
+      "tagCity": "Santa Cruz do Sul • Vera Cruz • Região",
+      "badge": "ENTRADA FRANCA",
+      "primaryCta": {
+        "text": "Conhecer o Lago Dourado",
+        "url": "/pontos-turisticos",
+        "isInternal": true
+      },
+      "secondaryCta": {
+        "text": "Circuito Esportivo",
+        "url": "/agenda",
+        "isInternal": true
+      },
+      "sponsorTag": null,
+      "active": true,
+      "durationSeconds": 12,
+      "videoStartSeconds": 0
+    },
+    {
+      "id": "espaco-patrocinado-heilige",
+      "type": "commercial",
+      "mediaType": "video",
+      "category": "ESPAÇO PATROCINADOR MASTER",
+      "title": "Cervejaria Heilige Pocket Pub:",
+      "titleAccent": "O sabor da cerveja mais premiada",
+      "subtitle": "No centro de Santa Cruz, 16 torneiras de chopp artesanal conectadas direto da câmara fria, hambúrgueres no pão de malte e o autêntico convívio germânico.",
+      "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-pouring-beer-into-a-glass-at-a-bar-42994-large.mp4",
+      "poster": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1600&auto=format&fit=crop",
+      "tagCity": "Rua Marechal Floriano, 500 • Centro",
+      "badge": "PARCEIRO MASTER OFICIAL",
+      "primaryCta": {
+        "text": "Conhecer o Pocket Pub",
+        "url": "/anunciante/heilige-pocket",
+        "isInternal": true
+      },
+      "secondaryCta": {
+        "text": "Reservar via WhatsApp",
+        "action": "whatsapp",
+        "whatsapp": "5551999154422"
+      },
+      "sponsorTag": "Espaço Publicitário Respira",
+      "active": true,
+      "durationSeconds": 12,
+      "videoStartSeconds": 0
+    }
+  ]
+}

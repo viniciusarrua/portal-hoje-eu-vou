@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { STAYS as DEFAULT_STAYS } from '../data/stays';
+import { fetchPortalData, savePortalData } from '../utils/apiSync';
 
 const StaysContext = createContext(null);
 const STORAGE_KEY = 'portal_santacruz_stays_v1';
@@ -20,9 +21,20 @@ export const StaysProvider = ({ children }) => {
     return DEFAULT_STAYS;
   });
 
+  // Sync from disk API on mount
+  useEffect(() => {
+    fetchPortalData().then(serverData => {
+      if (serverData?.stays && Array.isArray(serverData.stays) && serverData.stays.length > 0) {
+        setStays(serverData.stays);
+      }
+    });
+  }, []);
+
+  // Save to localStorage AND disk API
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(stays));
+      savePortalData('stays', stays);
     } catch (e) {
       console.error('Error saving stays to localStorage', e);
     }

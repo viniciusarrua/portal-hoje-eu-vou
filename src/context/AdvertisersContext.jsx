@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { ADVERTISERS as DEFAULT_ADVERTISERS } from '../data/advertisers';
+import { fetchPortalData, savePortalData } from '../utils/apiSync';
 
 const AdvertisersContext = createContext(null);
 
@@ -40,19 +41,33 @@ export const AdvertisersProvider = ({ children }) => {
     };
   });
 
-  // Save to localStorage when advertisers change
+  // Sync from disk API on mount
+  useEffect(() => {
+    fetchPortalData().then(serverData => {
+      if (serverData?.advertisers && Array.isArray(serverData.advertisers) && serverData.advertisers.length > 0) {
+        setAdvertisers(serverData.advertisers);
+      }
+      if (serverData?.advStats && typeof serverData.advStats === 'object') {
+        setStats(serverData.advStats);
+      }
+    });
+  }, []);
+
+  // Save to localStorage AND disk API when advertisers change
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(advertisers));
+      savePortalData('advertisers', advertisers);
     } catch (e) {
       console.error('Error saving advertisers to localStorage', e);
     }
   }, [advertisers]);
 
-  // Save stats to localStorage
+  // Save stats to localStorage AND disk API
   useEffect(() => {
     try {
       localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+      savePortalData('advStats', stats);
     } catch (e) {
       console.error('Error saving stats to localStorage', e);
     }

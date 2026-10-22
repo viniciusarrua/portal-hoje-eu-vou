@@ -11,5 +11,5 @@ echo.
 node compartilhar.cjs
 
 echo.
-echo Compartilhamento finalizado. Pressione qualquer tecla para sair.
+echo Compartilhamento finalizado. Pressione qualquer tecla para fechar esta janela.
 pause >nul

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { ADVERTISEMENTS } from '../data/advertisements';
+import { fetchPortalData, savePortalData } from '../utils/apiSync';
 
 // Initial default hero slides
 const DEFAULT_HERO_SLIDES = [
@@ -63,7 +64,7 @@ const DEFAULT_HERO_SLIDES = [
     title: '39ª Oktoberfest: 12 dias de celebração e',
     titleAccent: 'grandes shows nacionais',
     subtitle: 'A maior festa alemã do Rio Grande do Sul transforma Santa Cruz. Desfiles típicos, danças folclóricas, 40 estilos de chopp artesanal e os maiores nomes da música na arena principal.',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-cheering-crowd-at-a-concert-4024-large.mp4',
+    videoUrl: 'https://www.youtube.com/watch?v=fJ9rUzIMcZQ',
     poster: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1600&auto=format&fit=crop',
     tagCity: 'Parque da Oktoberfest',
     badge: 'DE 08 A 19 DE OUTUBRO',
@@ -79,7 +80,8 @@ const DEFAULT_HERO_SLIDES = [
     },
     sponsorTag: 'Apoio: Sicredi Vale do Rio Pardo',
     active: true,
-    durationSeconds: 14
+    durationSeconds: 15,
+    videoStartSeconds: 10
   },
   {
     id: 'espaco-patrocinado-heilige',
@@ -277,6 +279,34 @@ export const BannersProvider = ({ children }) => {
     }
   });
 
+  // Initial fetch from disk API to ensure 100% persistence across browsers and Cloudflare tunnels
+  useEffect(() => {
+    fetchPortalData().then(serverData => {
+      if (!serverData) return;
+      if (Array.isArray(serverData.heroSlides) && serverData.heroSlides.length > 0) {
+        setHeroSlides(serverData.heroSlides);
+      }
+      if (Array.isArray(serverData.inFeedAds) && serverData.inFeedAds.length > 0) {
+        setInFeedAds(serverData.inFeedAds);
+      }
+      if (Array.isArray(serverData.boxAds) && serverData.boxAds.length > 0) {
+        setBoxAds(serverData.boxAds);
+      }
+      if (serverData.topBillboard) {
+        setTopBillboard(serverData.topBillboard);
+      }
+      if (serverData.midBanner) {
+        setMidBanner(serverData.midBanner);
+      }
+      if (serverData.siteTexts) {
+        setSiteTexts(serverData.siteTexts);
+      }
+      if (serverData.agendaTopBanner) {
+        setAgendaTopBanner(serverData.agendaTopBanner);
+      }
+    });
+  }, []);
+
   // Cross-tab synchronization
   useEffect(() => {
     const handleStorageEvent = (e) => {
@@ -308,46 +338,53 @@ export const BannersProvider = ({ children }) => {
     return () => window.removeEventListener('storage', handleStorageEvent);
   }, []);
 
-  // Save to localStorage whenever state changes
+  // Save to localStorage AND disk API whenever state changes
   useEffect(() => {
     try {
       localStorage.setItem(`${STORAGE_KEY}_hero`, JSON.stringify(heroSlides));
+      savePortalData('heroSlides', heroSlides);
     } catch (e) { console.error(e); }
   }, [heroSlides]);
 
   useEffect(() => {
     try {
       localStorage.setItem(`${STORAGE_KEY}_infeed`, JSON.stringify(inFeedAds));
+      savePortalData('inFeedAds', inFeedAds);
     } catch (e) { console.error(e); }
   }, [inFeedAds]);
 
   useEffect(() => {
     try {
       localStorage.setItem(`${STORAGE_KEY}_box`, JSON.stringify(boxAds));
+      savePortalData('boxAds', boxAds);
     } catch (e) { console.error(e); }
   }, [boxAds]);
 
   useEffect(() => {
     try {
       localStorage.setItem(`${STORAGE_KEY}_top`, JSON.stringify(topBillboard));
+      savePortalData('topBillboard', topBillboard);
     } catch (e) { console.error(e); }
   }, [topBillboard]);
 
   useEffect(() => {
     try {
       localStorage.setItem(`${STORAGE_KEY}_mid`, JSON.stringify(midBanner));
+      savePortalData('midBanner', midBanner);
     } catch (e) { console.error(e); }
   }, [midBanner]);
 
   useEffect(() => {
     try {
       localStorage.setItem(`${STORAGE_KEY}_texts`, JSON.stringify(siteTexts));
+      savePortalData('siteTexts', siteTexts);
     } catch (e) { console.error(e); }
   }, [siteTexts]);
 
   useEffect(() => {
     try {
       localStorage.setItem(`${STORAGE_KEY}_agenda_top`, JSON.stringify(agendaTopBanner));
+      savePortalData('agendaTopBanner', agendaTopBanner);
     } catch (e) { console.error(e); }
   }, [agendaTopBanner]);
 

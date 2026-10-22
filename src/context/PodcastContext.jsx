@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useRef, useEffect } from 'react';
 import { PODCAST_EPISODES, PODCAST_SHOW } from '../data/podcasts';
+import { fetchPortalData, savePortalData } from '../utils/apiSync';
 
 const PodcastContext = createContext(null);
 
@@ -33,10 +34,20 @@ export const PodcastProvider = ({ children }) => {
 
   const audioRef = useRef(null);
 
-  // Save episodes to localStorage
+  // Sync from disk API on mount
+  useEffect(() => {
+    fetchPortalData().then(serverData => {
+      if (serverData?.episodes && Array.isArray(serverData.episodes) && serverData.episodes.length > 0) {
+        setEpisodes(serverData.episodes);
+      }
+    });
+  }, []);
+
+  // Save episodes to localStorage AND disk API
   useEffect(() => {
     try {
       localStorage.setItem(`${STORAGE_KEY}_episodes`, JSON.stringify(episodes));
+      savePortalData('episodes', episodes);
     } catch (e) {
       console.error(e);
     }

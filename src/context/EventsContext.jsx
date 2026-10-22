@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { EVENTS as DEFAULT_EVENTS } from '../data/events';
+import { fetchPortalData, savePortalData } from '../utils/apiSync';
 
 const EventsContext = createContext(null);
 const STORAGE_KEY = 'portal_santacruz_events_v2';
@@ -20,9 +21,20 @@ export const EventsProvider = ({ children }) => {
     return DEFAULT_EVENTS;
   });
 
+  // Sync from disk API on mount
+  useEffect(() => {
+    fetchPortalData().then(serverData => {
+      if (serverData?.events && Array.isArray(serverData.events) && serverData.events.length > 0) {
+        setEvents(serverData.events);
+      }
+    });
+  }, []);
+
+  // Save to localStorage AND disk API
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+      savePortalData('events', events);
     } catch (e) {
       console.error('Error saving events to localStorage', e);
     }
