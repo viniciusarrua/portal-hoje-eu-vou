@@ -1299,7 +1299,7 @@
         "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=800&auto=format&fit=crop"
       ],
-      "about": "Fundado com a paixão pela autenticidade e pelo convívio social de Santa Cruz do Sul, nosso espaço une o requinte da culinária contemporânea com o calor das tradi����ões locais. Um destino obrigatório para moradores e visitantes.",
+      "about": "Fundado com a paixão pela autenticidade e pelo convívio social de Santa Cruz do Sul, nosso espaço une o requinte da culinária contemporânea com o calor das tradi������ões locais. Um destino obrigatório para moradores e visitantes.",
       "highlights": [
         "Ambiente climatizado e deck panorâmico ao ar livre",
         "Carta de chopes artesanais da Rota Germânica",
@@ -1317,7 +1317,15 @@
         }
       ],
       "isCustom": true,
-      "createdAt": "2026-10-21T19:04:26.175Z"
+      "createdAt": "2026-10-21T19:04:26.175Z",
+      "coupon": {
+        "active": true,
+        "code": "EUVOUHEILEGE",
+        "discount": "10",
+        "description": "10% em todas as torneiras",
+        "rules": "pagamento no pix",
+        "expiry": "Válido por tempo limitado"
+      }
     },
     {
       "id": "chef-davi-6434",
@@ -1356,7 +1364,7 @@
       "specialties": [
         {
           "name": "Prato Principal Assinatura",
-          "desc": "Cortes nobres selecionados preparados na brasa com guarniç��es coloniais."
+          "desc": "Cortes nobres selecionados preparados na brasa com guarnições coloniais."
         },
         {
           "name": "Menu Degustação Germânico",
@@ -1414,15 +1422,7 @@
           "name": "Tábua de Salsichas Germânicas",
           "desc": "Bock e Weisswurst servidas com mostarda escura artesanal e pão de centeio."
         }
-      ],
-      "coupon": {
-        "active": true,
-        "code": "HEILIGE10",
-        "discount": "10% OFF",
-        "description": "10% de desconto em todo o cardápio de chopes artesanais e petiscos da casa.",
-        "rules": "Válido de terça a quinta-feira para consumo no local mediante apresentação do voucher.",
-        "expiry": "Válido até 31/12/2026"
-      }
+      ]
     },
     {
       "id": "hotel-aguas-claras",
@@ -1472,15 +1472,7 @@
           "name": "Espaço Spa & Bem-Estar",
           "desc": "Tratamentos de massagem terapêutica e relaxamento com agendamento privativo."
         }
-      ],
-      "coupon": {
-        "active": true,
-        "code": "AGUAS15",
-        "discount": "15% OFF",
-        "description": "15% de desconto especial em diárias de fim de semana com café colonial incluído.",
-        "rules": "Reserva antecipada pelo WhatsApp informando o código do voucher.",
-        "expiry": "Válido até 31/12/2026"
-      }
+      ]
     },
     {
       "id": "restaurante-centenario",
@@ -1530,15 +1522,7 @@
           "name": "Apfelstrudel com Nata Fresca",
           "desc": "Torta folhada de maçã com canela, passas ao rum e bola de sorvete de baunilha."
         }
-      ],
-      "coupon": {
-        "active": true,
-        "code": "CENTENARIOTORTE",
-        "discount": "Sobremesa Cortesia",
-        "description": "Ganhe 1 fatia da autêntica Torta Alemã Centenário ao pedir almoço ou café colonial.",
-        "rules": "1 cortesia por mesa ou comanda mediante apresentação do voucher.",
-        "expiry": "Válido até 31/12/2026"
-      }
+      ]
     },
     {
       "id": "hunsruck-taproom",
@@ -1587,15 +1571,7 @@
           "name": "Schnitzel à Vienense",
           "desc": "Filé de lombo finamente empanado e crocante com molho de páprica e limão siciliano."
         }
-      ],
-      "coupon": {
-        "active": true,
-        "code": "HUNSRUCK2X1",
-        "discount": "Chopp Duplo",
-        "description": "Compre 1 pint de Chopp Pilsen ou IPA e ganhe o segundo no Happy Hour.",
-        "rules": "Válido de quarta a sexta-feira das 18h às 20h.",
-        "expiry": "Válido até 31/12/2026"
-      }
+      ]
     },
     {
       "id": "sicredi-vale",
@@ -1643,20 +1619,12 @@
           "name": "Investimentos com Propósito",
           "desc": "Aplicações financeiras que fomentam o crescimento do Vale do Rio Pardo."
         }
-      ],
-      "coupon": {
-        "active": true,
-        "code": "SICREDIVALE",
-        "discount": "Isenção de Tarifas",
-        "description": "Isenção de 3 meses na taxa de manutenção de conta e consultoria financeira para empreendedores locais.",
-        "rules": "Exclusivo para novas contas abertas na agência Santa Cruz do Sul.",
-        "expiry": "Válido até 31/12/2026"
-      }
+      ]
     }
   ],
   "advStats": {
     "heilige-pocket": {
-      "views": 4220,
+      "views": 4222,
       "whatsappClicks": 284
     },
     "hotel-aguas-claras": {
@@ -1680,7 +1648,7 @@
       "whatsappClicks": 0
     },
     "eugen-roblox-6175": {
-      "views": 3,
+      "views": 5,
       "whatsappClicks": 0
     }
   },
@@ -1928,16 +1896,12 @@
       "rating": "14 anos",
       "featured": true,
       "badge": "Destaque em Cartaz",
-      "sponsor": "Patrocínio Cultural: Sicredi Vale do Rio Pardo",
-      "sponsorTag": "Apresentador Oficial",
-      "sponsorBadgeColor": "bg-emerald-50 text-emerald-800 border-emerald-200",
+      "sponsor": "Sicredi Vale do Rio Pardo",
       "poster": "https://images.unsplash.com/photo-1585699324551-f6c309eedeca?q=80&w=800&auto=format&fit=crop",
       "synopsis": "Cris Pereira apresenta seus personagens mais consagrados como Gaudêncio e Jorge da Borracharia em uma noite imperdível de gargalhadas no Teatro Mauá.",
       "cast": "Cris Pereira",
       "ticketPrice": "R$ 45 (Meia) • R$ 90 (Inteira)",
-      "ticketUrl": "https://minhaentrada.com.br",
-      "whatsappSponsor": "5551999998888",
-      "whatsappSponsorMessage": "Olá! Gostaria de informações sobre cotas de patrocínio para o espetáculo do Cris Pereira no Teatro Mauá."
+      "ticketUrl": "https://minhaentrada.com.br"
     },
     {
       "id": "teatro-memorias-colonia",
@@ -1954,16 +1918,12 @@
       "rating": "Livre",
       "featured": true,
       "badge": "Produção Local em Cartaz",
-      "sponsor": "Patrocínio Oficial: Cervejaria Heilige & Respira",
-      "sponsorTag": "Fomento Cultural",
-      "sponsorBadgeColor": "bg-amber-50 text-amber-800 border-amber-200",
+      "sponsor": "Cervejaria Heilige",
       "poster": "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800&auto=format&fit=crop",
       "synopsis": "Montagem teatral com atores regionais que resgata os causos, o dialeto alemão e a alegria dos imigrantes na formação de Santa Cruz e Vera Cruz com música ao vivo.",
       "cast": "Cia Teatral Santa Cruz • Direção: Hans Becker",
       "ticketPrice": "R$ 30 (Meia) • R$ 60 (Inteira)",
-      "ticketUrl": "https://sympla.com.br",
-      "whatsappSponsor": "5551999998888",
-      "whatsappSponsorMessage": "Olá! Gostaria de apoiar ou patrocinar a peça teatral As Memórias da Colônia."
+      "ticketUrl": "https://sympla.com.br"
     },
     {
       "id": "standup-santa-cruz-comedy",
@@ -1980,16 +1940,12 @@
       "rating": "16 anos",
       "featured": false,
       "badge": "Em Cartaz",
-      "sponsor": "Cota de Patrocínio Master Disponível",
-      "sponsorTag": "Seja Patrocinador",
-      "sponsorBadgeColor": "bg-indigo-50 text-indigo-800 border-indigo-200",
+      "sponsor": "",
       "poster": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop",
       "synopsis": "O melhor do stand-up comedy gaúcho com elenco rotativo trazendo piadas inéditas sobre a vida na serra, relacionamentos e o cotidiano do Vale do Rio Pardo.",
       "cast": "4 Comediantes do Circuito RS + Músico Convidado",
       "ticketPrice": "R$ 35 (Promocional)",
-      "ticketUrl": "https://sympla.com.br",
-      "whatsappSponsor": "5551999998888",
-      "whatsappSponsorMessage": "Olá! Quero associar minha marca como patrocinadora do Santa Cruz Comedy Club."
+      "ticketUrl": "https://sympla.com.br"
     },
     {
       "id": "teatro-infantil-magico-de-oz",
@@ -2006,16 +1962,12 @@
       "rating": "Livre para todas as idades",
       "featured": false,
       "badge": "Em Cartaz",
-      "sponsor": "Patrocínio Cultural: Unimed VTRP",
-      "sponsorTag": "Apoio Saúde & Cultura",
-      "sponsorBadgeColor": "bg-emerald-50 text-emerald-800 border-emerald-200",
+      "sponsor": "Unimed VTRP",
       "poster": "https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?q=80&w=800&auto=format&fit=crop",
       "synopsis": "Com figurinos encantadores e cenografia iluminada, Dorothy e seus amigos viajam pelo caminho de tijolos amarelos em uma história de amizade e coragem.",
       "cast": "Cia Encantada de Teatro Musical",
       "ticketPrice": "R$ 25 (Crianças/Meia) • R$ 50 (Adultos)",
-      "ticketUrl": "https://minhaentrada.com.br",
-      "whatsappSponsor": "5551999998888",
-      "whatsappSponsorMessage": "Olá! Gostaria de informações de apoio para a peça infantil O Mágico de Oz."
+      "ticketUrl": "https://minhaentrada.com.br"
     }
   ]
 }

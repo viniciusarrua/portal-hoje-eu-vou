@@ -58,7 +58,7 @@ export const TheaterDetailPage = () => {
     }
   };
 
-  const whatsappProducerUrl = `https://api.whatsapp.com/send?phone=${show.whatsappSponsor}&text=${encodeURIComponent(show.whatsappSponsorMessage || `Olá! Gostaria de informações sobre o espetáculo ${show.title} no ${show.theater}.`)}`;
+  const whatsappProducerUrl = `https://api.whatsapp.com/send?phone=${(show.producerWhatsapp || show.whatsappSponsor || '5551999998888').replace(/\D/g, '')}&text=${encodeURIComponent(`Olá! Gostaria de informações sobre o espetáculo ${show.title} no ${show.theater}.`)}`;
 
   const otherShows = theaterShows.filter(s => s.id !== show.id).slice(0, 3);
 
@@ -142,6 +142,14 @@ export const TheaterDetailPage = () => {
                 <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
                   {show.title}
                 </h1>
+
+                {show.sponsor && (
+                  <div className="flex items-center gap-2 pt-1">
+                    <span className="text-xs text-slate-400 font-medium">
+                      Apoio Cultural: <strong className="text-white font-semibold">{show.sponsor}</strong>
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Date & Location Highlights */}
@@ -219,42 +227,10 @@ export const TheaterDetailPage = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
-          {/* Left Column (8 cols): Sponsor Box, Synopsis, Cast, Rehearsal Gallery */}
+          {/* Left Column (8 cols): Synopsis, Cast, Rehearsal Gallery */}
           <div className="lg:col-span-8 space-y-8">
             
-            {/* 3.1 Commercial Sponsor Banner Slot (Espaço Vendável para Empresas) */}
-            {show.sponsor && (
-              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-500/10 border border-amber-400/40 p-6 sm:p-7 shadow-xl">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider">
-                        {show.sponsorTag || 'Cota Comercial Vendida'}
-                      </span>
-                      <span className="text-xs text-amber-300 font-semibold">Parceiro Oficial da Cultura</span>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-white">
-                      {show.sponsor}
-                    </h3>
-                    <p className="text-xs text-slate-300 leading-relaxed max-w-xl">
-                      Iniciativa que incentiva a realização de grandes espetáculos, atores e produções artísticas em Santa Cruz do Sul e região.
-                    </p>
-                  </div>
-
-                  <a
-                    href={whatsappProducerUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition-all shrink-0 flex items-center gap-1.5"
-                  >
-                    <span>Quero Patrocinar Espetáculos</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            )}
-
-            {/* 3.2 Sinopse Oficial */}
+            {/* Sinopse Oficial */}
             <div className="bg-[#111827] rounded-3xl border border-slate-800 p-6 sm:p-8 space-y-4 shadow-xl">
               <span className="text-[11px] font-bold uppercase tracking-widest text-[#FF6D00] block">
                 Sobre a Obra

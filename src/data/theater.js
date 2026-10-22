@@ -14,16 +14,12 @@ export const THEATER_SHOWS = [
     rating: '14 anos',
     featured: true,
     badge: 'Destaque em Cartaz',
-    sponsor: 'Patrocínio Cultural: Sicredi Vale do Rio Pardo',
-    sponsorTag: 'Apresentador Oficial',
-    sponsorBadgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    sponsor: 'Sicredi Vale do Rio Pardo',
     poster: 'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?q=80&w=800&auto=format&fit=crop',
     synopsis: 'Cris Pereira apresenta seus personagens mais consagrados como Gaudêncio e Jorge da Borracharia em uma noite imperdível de gargalhadas no Teatro Mauá.',
     cast: 'Cris Pereira',
     ticketPrice: 'R$ 45 (Meia) • R$ 90 (Inteira)',
-    ticketUrl: 'https://minhaentrada.com.br',
-    whatsappSponsor: '5551999998888',
-    whatsappSponsorMessage: 'Olá! Gostaria de informações sobre cotas de patrocínio para o espetáculo do Cris Pereira no Teatro Mauá.'
+    ticketUrl: 'https://minhaentrada.com.br'
   },
   {
     id: 'teatro-memorias-colonia',
@@ -40,16 +36,12 @@ export const THEATER_SHOWS = [
     rating: 'Livre',
     featured: true,
     badge: 'Produção Local em Cartaz',
-    sponsor: 'Patrocínio Oficial: Cervejaria Heilige & Respira',
-    sponsorTag: 'Fomento Cultural',
-    sponsorBadgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
+    sponsor: 'Cervejaria Heilige',
     poster: 'https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800&auto=format&fit=crop',
     synopsis: 'Montagem teatral com atores regionais que resgata os causos, o dialeto alemão e a alegria dos imigrantes na formação de Santa Cruz e Vera Cruz com música ao vivo.',
     cast: 'Cia Teatral Santa Cruz • Direção: Hans Becker',
     ticketPrice: 'R$ 30 (Meia) • R$ 60 (Inteira)',
-    ticketUrl: 'https://sympla.com.br',
-    whatsappSponsor: '5551999998888',
-    whatsappSponsorMessage: 'Olá! Gostaria de apoiar ou patrocinar a peça teatral As Memórias da Colônia.'
+    ticketUrl: 'https://sympla.com.br'
   },
   {
     id: 'standup-santa-cruz-comedy',
@@ -66,16 +58,12 @@ export const THEATER_SHOWS = [
     rating: '16 anos',
     featured: false,
     badge: 'Em Cartaz',
-    sponsor: 'Cota de Patrocínio Master Disponível',
-    sponsorTag: 'Seja Patrocinador',
-    sponsorBadgeColor: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+    sponsor: '',
     poster: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop',
     synopsis: 'O melhor do stand-up comedy gaúcho com elenco rotativo trazendo piadas inéditas sobre a vida na serra, relacionamentos e o cotidiano do Vale do Rio Pardo.',
     cast: '4 Comediantes do Circuito RS + Músico Convidado',
     ticketPrice: 'R$ 35 (Promocional)',
-    ticketUrl: 'https://sympla.com.br',
-    whatsappSponsor: '5551999998888',
-    whatsappSponsorMessage: 'Olá! Quero associar minha marca como patrocinadora do Santa Cruz Comedy Club.'
+    ticketUrl: 'https://sympla.com.br'
   },
   {
     id: 'teatro-infantil-magico-de-oz',
@@ -92,15 +80,11 @@ export const THEATER_SHOWS = [
     rating: 'Livre para todas as idades',
     featured: false,
     badge: 'Em Cartaz',
-    sponsor: 'Patrocínio Cultural: Unimed VTRP',
-    sponsorTag: 'Apoio Saúde & Cultura',
-    sponsorBadgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    sponsor: 'Unimed VTRP',
     poster: 'https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?q=80&w=800&auto=format&fit=crop',
     synopsis: 'Com figurinos encantadores e cenografia iluminada, Dorothy e seus amigos viajam pelo caminho de tijolos amarelos em uma história de amizade e coragem.',
     cast: 'Cia Encantada de Teatro Musical',
     ticketPrice: 'R$ 25 (Crianças/Meia) • R$ 50 (Adultos)',
-    ticketUrl: 'https://minhaentrada.com.br',
-    whatsappSponsor: '5551999998888',
-    whatsappSponsorMessage: 'Olá! Gostaria de informações de apoio para a peça infantil O Mágico de Oz.'
+    ticketUrl: 'https://minhaentrada.com.br'
   }
 ];

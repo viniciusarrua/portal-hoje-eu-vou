@@ -407,10 +407,7 @@ export const AdminDashboardPage = () => {
     duration: '75 min',
     badge: 'Imperdível',
     featured: false,
-    sponsor: 'Cervejaria Parceira Oficial',
-    sponsorTag: 'Apresenta',
-    whatsappSponsor: '5551999998888',
-    whatsappSponsorMessage: 'Olá! Tenho interesse em ser patrocinador deste espetáculo teatral no portal Hoje Eu Vou.',
+    sponsor: '',
     videoUrl: ''
   };
 
@@ -441,10 +438,7 @@ export const AdminDashboardPage = () => {
       duration: show.duration || '60 min',
       badge: show.badge || 'Destaque',
       featured: Boolean(show.featured),
-      sponsor: show.sponsor || 'Espaço para Patrocinador',
-      sponsorTag: show.sponsorTag || 'Apresenta',
-      whatsappSponsor: show.whatsappSponsor || '5551999998888',
-      whatsappSponsorMessage: show.whatsappSponsorMessage || '',
+      sponsor: show.sponsor || '',
       videoUrl: show.videoUrl || ''
     });
     setIsTheaterModalOpen(true);
@@ -452,12 +446,16 @@ export const AdminDashboardPage = () => {
 
   const handleSaveTheater = (e) => {
     e.preventDefault();
+    const payload = {
+      ...theaterFormData,
+      sponsor: theaterFormData.sponsor ? theaterFormData.sponsor.trim() : ''
+    };
     if (editingTheaterId) {
-      updateTheaterShow(editingTheaterId, theaterFormData);
+      updateTheaterShow(editingTheaterId, payload);
       setSuccessToast(`Espetáculo "${theaterFormData.title}" atualizado com sucesso!`);
     } else {
-      addTheaterShow(theaterFormData);
-      setSuccessToast(`Novo espetáculo "${theaterFormData.title}" publicado com página comercial!`);
+      addTheaterShow(payload);
+      setSuccessToast(`Novo espetáculo "${theaterFormData.title}" publicado com sucesso!`);
     }
     setIsTheaterModalOpen(false);
     setTimeout(() => setSuccessToast(''), 3500);
@@ -3172,7 +3170,7 @@ export const AdminDashboardPage = () => {
                     Gestão de Peças Teatrais &amp; Espetáculos
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Cadastre peças de teatro e noites de stand-up com páginas exclusivas, venda de ingressos e espaço de patrocínio comercial vendável para produtores.
+                    Cadastre peças de teatro e noites de stand-up com páginas exclusivas, venda de ingressos e apoiadores culturais mapeados.
                   </p>
                 </div>
 
@@ -3272,20 +3270,16 @@ export const AdminDashboardPage = () => {
                             {show.synopsis}
                           </p>
 
-                          {/* Slot de Patrocínio do Espetáculo */}
-                          <div className="p-2.5 rounded-xl bg-orange-50/80 border border-orange-200 text-xs space-y-1">
-                            <div className="flex items-center justify-between">
-                              <span className="text-[10px] font-bold text-orange-950 uppercase tracking-wider flex items-center gap-1">
-                                <Sparkles className="w-3 h-3 text-[#FF6D00]" />
-                                Patrocínio Comercial
+                          {/* Patrocinador Mapeado */}
+                          <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-100">
+                            <span className="text-slate-400 text-[11px]">Patrocinador:</span>
+                            {show.sponsor ? (
+                              <span className="font-semibold text-slate-800 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 text-[11px]">
+                                {show.sponsor}
                               </span>
-                              <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.5 bg-orange-200 text-orange-950 rounded">
-                                {show.sponsorTag || 'Apresenta'}
-                              </span>
-                            </div>
-                            <strong className="text-xs font-bold text-slate-900 block truncate">
-                              {show.sponsor || 'Espaço Disponível'}
-                            </strong>
+                            ) : (
+                              <span className="text-slate-400 italic text-[11px]">Nenhum</span>
+                            )}
                           </div>
 
                           <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
@@ -5913,68 +5907,42 @@ export const AdminDashboardPage = () => {
                 </div>
               </div>
 
-              {/* Slot Comercial de Patrocínio Vendável */}
-              <div className="p-4 rounded-2xl bg-orange-50/80 border border-orange-200 space-y-3">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#FF6D00]" />
-                  <span className="text-xs font-bold text-slate-900">
-                    Slot Comercial de Patrocínio do Espetáculo (Vendável a Produtores)
-                  </span>
+              {/* Patrocinador / Apoiador Cultural (Enxuto e Mapeado) */}
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-[#FF6D00]" />
+                    <span className="text-xs font-bold text-slate-900">
+                      Patrocinador / Apoiador Cultural (Opcional)
+                    </span>
+                  </div>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={theaterFormData.featured}
+                      onChange={(e) => setTheaterFormData({ ...theaterFormData, featured: e.target.checked })}
+                      className="rounded border-slate-300 text-[#FF6D00] focus:ring-[#FF6D00] h-4 w-4"
+                    />
+                    <span className="text-xs font-bold text-slate-800">
+                      Destacar como Cartaz Principal
+                    </span>
+                  </label>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Nome do Patrocinador Oficial
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Ex: Cervejaria Heilige / Sicredi"
-                      value={theaterFormData.sponsor}
-                      onChange={(e) => setTheaterFormData({ ...theaterFormData, sponsor: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Etiqueta do Patrocínio (ex: Apresenta, Patrocínio Master)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Ex: Apresenta"
-                      value={theaterFormData.sponsorTag}
-                      onChange={(e) => setTheaterFormData({ ...theaterFormData, sponsorTag: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      WhatsApp do Produtor para Venda de Cotas
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Ex: 5551999998888"
-                      value={theaterFormData.whatsappSponsor}
-                      onChange={(e) => setTheaterFormData({ ...theaterFormData, whatsappSponsor: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
-                    />
-                  </div>
-
-                  <div className="flex items-center pt-5">
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={theaterFormData.featured}
-                        onChange={(e) => setTheaterFormData({ ...theaterFormData, featured: e.target.checked })}
-                        className="rounded border-slate-300 text-[#FF6D00] focus:ring-[#FF6D00] h-4 w-4"
-                      />
-                      <span className="text-xs font-bold text-slate-800">
-                        Destacar como Cartaz Principal
-                      </span>
-                    </label>
-                  </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Nome do Patrocinador / Marca
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Sicredi Vale do Rio Pardo (ou deixe em branco se não houver)"
+                    value={theaterFormData.sponsor}
+                    onChange={(e) => setTheaterFormData({ ...theaterFormData, sponsor: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                  />
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Exibido de forma discreta e elegante no espetáculo (sem banners ou botões invasivos).
+                  </p>
                 </div>
               </div>
 

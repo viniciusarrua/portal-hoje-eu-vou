@@ -27,7 +27,7 @@ export const TheaterSection = ({ title, subtitle }) => {
               {title ? title : <>Teatro, Comédia &amp; <span className="font-sans font-light tracking-wide text-slate-600">Peças em Cartaz</span></>}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl font-normal leading-relaxed">
-              {subtitle || 'Espetáculos teatrais, noites de stand-up comedy e montagens em cartaz no Teatro Mauá e na UNISC com espaço para patrocínio e incentivo cultural.'}
+              {subtitle || 'Espetáculos teatrais, noites de stand-up comedy e montagens em cartaz no Teatro Mauá e na UNISC.'}
             </p>
           </div>
 
@@ -71,18 +71,12 @@ export const TheaterSection = ({ title, subtitle }) => {
               {/* Details Column (7 cols) */}
               <div className="lg:col-span-7 p-6 sm:p-10 space-y-5">
                 
-                {/* Espaço de Patrocínio Oficial de Destaque */}
-                <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                    <span className="text-xs font-extrabold text-amber-300 uppercase tracking-wide">
-                      {featuredShow.sponsor}
-                    </span>
+                {featuredShow.sponsor && (
+                  <div className="flex items-center gap-2 text-xs text-slate-400 font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF6D00]" />
+                    <span>Apoio Cultural: <strong className="text-white font-semibold">{featuredShow.sponsor}</strong></span>
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300 bg-black/40 px-2.5 py-0.5 rounded-full self-start sm:self-auto">
-                    {featuredShow.sponsorTag}
-                  </span>
-                </div>
+                )}
 
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-xs text-slate-400 font-bold uppercase tracking-wider">
@@ -138,19 +132,6 @@ export const TheaterSection = ({ title, subtitle }) => {
                     <span>Garantir Ingressos</span>
                     <ExternalLink className="w-3.5 h-3.5 ml-1" />
                   </a>
-
-                  {featuredShow.whatsappSponsor && (
-                    <a
-                      href={`https://api.whatsapp.com/send?phone=${featuredShow.whatsappSponsor}&text=${encodeURIComponent(featuredShow.whatsappSponsorMessage)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold flex items-center gap-2 transition-colors"
-                      title="Quero patrocinar esta peça"
-                    >
-                      <WhatsAppIcon className="w-3.5 h-3.5 fill-current text-emerald-400" />
-                      <span>Seja Patrocinador da Peça</span>
-                    </a>
-                  )}
                 </div>
 
               </div>
@@ -192,13 +173,11 @@ export const TheaterSection = ({ title, subtitle }) => {
                 {/* Content */}
                 <div className="p-6 space-y-3">
                   
-                  {/* Espaço de Patrocínio do Card */}
-                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-800 font-bold flex items-center justify-between">
-                    <span className="truncate">{show.sponsor}</span>
-                    <span className="text-[9px] uppercase px-1.5 py-0.5 bg-slate-200 rounded text-slate-900 shrink-0 ml-1">
-                      {show.sponsorTag}
-                    </span>
-                  </div>
+                  {show.sponsor && (
+                    <div className="text-[11px] text-slate-500 font-medium">
+                      Apoio: <strong className="text-slate-800 font-semibold">{show.sponsor}</strong>
+                    </div>
+                  )}
 
                   <h4 className="text-lg font-bold text-slate-900 hover:text-[#FF6D00] transition-colors leading-snug line-clamp-2">
                     <Link to={`/teatro/${show.id}`}>
@@ -243,43 +222,9 @@ export const TheaterSection = ({ title, subtitle }) => {
                   <Ticket className="w-3.5 h-3.5" />
                   <span>Ingressos</span>
                 </a>
-
-                {show.whatsappSponsor && (
-                  <a
-                    href={`https://api.whatsapp.com/send?phone=${show.whatsappSponsor}&text=${encodeURIComponent(show.whatsappSponsorMessage)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-colors shadow-2xs"
-                    title="Patrocinar este espetáculo"
-                  >
-                    <WhatsAppIcon className="w-4 h-4 fill-current text-emerald-700" />
-                  </a>
-                )}
               </div>
             </article>
           ))}
-        </div>
-
-        {/* 3. CHAMADA PARA PATROCÍNIO CULTURAL */}
-        <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-slate-950 text-white border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-          <div className="space-y-1.5 text-center md:text-left">
-            <span className="px-3 py-1 rounded-full bg-[#FF6D00]/20 text-[#FF6D00] border border-[#FF6D00]/30 text-[10px] font-extrabold uppercase tracking-wider inline-block">
-              Incentivo &amp; Marketing Cultural
-            </span>
-            <h4 className="text-xl sm:text-2xl font-bold text-white">
-              Sua empresa associada às grandes comédias e espetáculos da região
-            </h4>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl font-normal">
-              Apoie as produções teatrais e comédias stand-up no Teatro Mauá e UNISC com visibilidade em telão, ingressos de cortesia e inserções no Hoje Eu Vou.
-            </p>
-          </div>
-
-          <Link
-            to="/anuncie"
-            className="px-6 py-3 rounded-xl bg-[#FF6D00] hover:bg-orange-600 text-white text-xs sm:text-sm font-extrabold transition-all shadow-md hover:scale-105 shrink-0"
-          >
-            Quero Patrocinar Espetáculos
-          </Link>
         </div>
 
       </div>

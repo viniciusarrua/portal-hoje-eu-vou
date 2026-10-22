@@ -40,18 +40,8 @@ export const TheaterPage = () => {
               Teatro, Comédia &amp; <span className="font-sans font-light tracking-wide text-slate-400">Peças em Cartaz</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-              Confira os espetáculos de humor, stand-up comedy, peças teatrais e montagens em exibição nos palcos de Santa Cruz do Sul com espaços exclusivos para patrocínio.
+              Confira os espetáculos de humor, stand-up comedy, peças teatrais e montagens em exibição nos palcos de Santa Cruz do Sul.
             </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <Link
-                to="/anuncie"
-                className="px-5 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-orange-600 text-white text-xs font-extrabold transition-all shadow-md inline-flex items-center gap-2"
-              >
-                <Megaphone className="w-3.5 h-3.5" />
-                <span>Patrocinar um Espetáculo</span>
-              </Link>
-            </div>
           </div>
         </div>
 
@@ -127,18 +117,11 @@ export const TheaterPage = () => {
               {/* Details Column */}
               <div className="flex-1 space-y-4">
                 
-                {/* Espaço de Patrocínio Oficial */}
-                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#FF6D00] animate-pulse" />
-                    <span className="text-xs font-extrabold text-slate-900">
-                      {show.sponsor}
-                    </span>
+                {show.sponsor && (
+                  <div className="text-xs text-slate-500 font-medium">
+                    Apoio Cultural: <strong className="text-slate-800 font-semibold">{show.sponsor}</strong>
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-700 bg-slate-200 px-2 py-0.5 rounded-full self-start sm:self-auto">
-                    {show.sponsorTag}
-                  </span>
-                </div>
+                )}
 
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
@@ -198,19 +181,6 @@ export const TheaterPage = () => {
                     <span>Comprar Ingressos</span>
                     <ExternalLink className="w-3.5 h-3.5 ml-1" />
                   </a>
-
-                  {show.whatsappSponsor && (
-                    <a
-                      href={`https://api.whatsapp.com/send?phone=${show.whatsappSponsor}&text=${encodeURIComponent(show.whatsappSponsorMessage)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors"
-                      title="Patrocinar este espetáculo"
-                    >
-                      <WhatsAppIcon className="w-3.5 h-3.5 fill-current text-emerald-700" />
-                      <span>Patrocinar esta Peça</span>
-                    </a>
-                  )}
                 </div>
 
               </div>
