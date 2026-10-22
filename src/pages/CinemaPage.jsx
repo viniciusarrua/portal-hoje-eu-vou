@@ -112,6 +112,48 @@ export const CinemaPage = ({ onPlayVideo }) => {
                     </div>
                   </div>
 
+                  {/* Salas e Horários das Sessões */}
+                  {Array.isArray(movie.cinemas) && movie.cinemas.length > 0 && (
+                    <div className="pt-4 border-t border-slate-800 space-y-3">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                        <Popcorn className="w-3.5 h-3.5 text-[#FF6D00]" />
+                        <span>Salas &amp; Horários em Santa Cruz do Sul</span>
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {movie.cinemas.map((c, cIdx) => (
+                          <div key={cIdx} className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between gap-2.5">
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-xs font-bold text-white">{c.cinemaName}</span>
+                                <span className="text-[10px] text-[#FF6D00] font-mono font-bold bg-orange-500/10 px-2 py-0.5 rounded-md border border-orange-500/20">{c.room}</span>
+                              </div>
+                              <div className="flex flex-wrap gap-1.5 mt-2">
+                                {c.sessions?.map((s, sIdx) => (
+                                  <span key={sIdx} className="px-2 py-1 rounded-lg bg-slate-800/90 text-[11px] font-mono font-semibold text-slate-200 border border-slate-700 flex items-center gap-1" title={`${s.format} • ${s.price}`}>
+                                    <Clock className="w-3 h-3 text-[#FF6D00]" />
+                                    <span>{s.time}</span>
+                                    <span className="text-[9px] text-slate-400">({s.format})</span>
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                            {c.bookingUrl && (
+                              <a
+                                href={c.bookingUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[11px] font-bold text-[#FF6D00] hover:text-amber-300 flex items-center gap-1 self-end transition-colors"
+                              >
+                                <span>Ver ingressos no cinema</span>
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {/* Informações de Exibição */}
                   <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div className="flex items-center gap-2 text-amber-300">
