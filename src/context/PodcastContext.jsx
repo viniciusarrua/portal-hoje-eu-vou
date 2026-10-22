@@ -27,7 +27,7 @@ export const PodcastProvider = ({ children }) => {
   const [volume, setVolume] = useState(1);
   const [isMuted, setIsMuted] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
-  const [isPlayerVisible, setIsPlayerVisible] = useState(true);
+  const [isPlayerVisible, setIsPlayerVisible] = useState(false);
   const [isPlayerExpanded, setIsPlayerExpanded] = useState(false);
   const [showVideoModal, setShowVideoModal] = useState(false);
   const [videoModalEpisode, setVideoModalEpisode] = useState(null);
@@ -78,11 +78,13 @@ export const PodcastProvider = ({ children }) => {
   };
 
   // Play / Pause / Switch Episode
-  const playEpisode = (episode) => {
+  const playEpisode = (episode, autoExpand = true) => {
     if (!episode) return;
     const isNew = currentEpisode?.id !== episode.id;
     setCurrentEpisode(episode);
-    setIsPlayerVisible(true);
+    if (autoExpand) {
+      setIsPlayerVisible(true);
+    }
 
     setTimeout(() => {
       if (audioRef.current) {
@@ -106,15 +108,18 @@ export const PodcastProvider = ({ children }) => {
     setIsPlaying(false);
   };
 
-  const togglePlay = (episode) => {
+  const togglePlay = (episode, autoExpand = false) => {
     const targetEpisode = episode || currentEpisode;
     if (!targetEpisode) return;
+
+    if (autoExpand) {
+      setIsPlayerVisible(true);
+    }
 
     if (currentEpisode?.id === targetEpisode.id) {
       if (isPlaying) {
         pauseEpisode();
       } else {
-        if (!isPlayerVisible) setIsPlayerVisible(true);
         if (audioRef.current) {
           audioRef.current.play().then(() => {
             setIsPlaying(true);
@@ -124,7 +129,7 @@ export const PodcastProvider = ({ children }) => {
         }
       }
     } else {
-      playEpisode(targetEpisode);
+      playEpisode(targetEpisode, autoExpand);
     }
   };
 

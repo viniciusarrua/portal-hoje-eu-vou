@@ -12,6 +12,7 @@ import {
   X, 
   Maximize2, 
   Minimize2, 
+  ChevronDown,
   Tv, 
   Headphones, 
   Sparkles,
@@ -49,31 +50,64 @@ export const PodcastGlobalPlayer = () => {
 
   if (!isPlayerVisible) {
     return (
-      <div className="fixed bottom-4 right-4 z-40 animate-fade-in pointer-events-auto">
-        <button
-          onClick={() => {
-            setIsPlayerVisible(true);
-            togglePlay(currentEpisode);
-          }}
-          className="flex items-center gap-3 px-4 py-2.5 rounded-full bg-slate-950/95 hover:bg-slate-900 text-white border border-[#FF6D00]/50 shadow-2xl backdrop-blur-md transition-all hover:scale-105 group cursor-pointer"
-          title="Ouvir Podcast Hoje Eu Vou"
-        >
-          <div className="w-8 h-8 rounded-full bg-[#FF6D00] flex items-center justify-center text-white shadow-xs group-hover:scale-110 transition-transform shrink-0">
-            <Radio className="w-4 h-4 animate-pulse" />
-          </div>
-          <div className="text-left pr-1 min-w-0">
-            <span className="text-[10px] text-[#FF6D00] font-black uppercase tracking-wider block">
-              Podcast Hoje Eu Vou
-            </span>
-            <span className="text-xs font-bold text-white block truncate max-w-[150px] sm:max-w-[220px]">
+      <aside 
+        aria-label="Player de Podcast Minimizado" 
+        className="fixed bottom-4 right-4 z-40 animate-fade-in pointer-events-auto select-none"
+      >
+        <div className="flex items-center gap-2.5 p-1.5 pr-3 rounded-full bg-slate-950/95 hover:bg-slate-900 text-white border border-slate-800 hover:border-[#FF6D00]/50 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:scale-102 group">
+          {/* Quick Round Play/Pause Button */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              togglePlay(currentEpisode, false);
+            }}
+            className="w-9 h-9 rounded-full bg-[#FF6D00] hover:bg-[#E65100] text-white flex items-center justify-center shadow-md transition-all hover:scale-105 shrink-0 cursor-pointer"
+            title={isPlaying ? "Pausar podcast" : "Tocar podcast"}
+          >
+            {isPlaying ? (
+              <Pause className="w-4 h-4 fill-current" />
+            ) : (
+              <Play className="w-4 h-4 fill-current ml-0.5" />
+            )}
+          </button>
+
+          {/* Episode Info / Click to Expand */}
+          <button
+            type="button"
+            onClick={() => setIsPlayerVisible(true)}
+            className="text-left min-w-0 max-w-[140px] sm:max-w-[220px] cursor-pointer"
+            title="Clique para expandir player completo"
+          >
+            <div className="flex items-center gap-1.5">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#FF6D00] flex items-center gap-1">
+                <Radio className="w-3 h-3 text-[#FF6D00] animate-pulse" />
+                Podcast
+              </span>
+              {isPlaying && (
+                <span className="flex items-end gap-0.5 h-2">
+                  <span className="w-0.5 bg-[#FF6D00] h-2 animate-pulse" />
+                  <span className="w-0.5 bg-[#FF6D00] h-1.5 animate-pulse delay-75" />
+                  <span className="w-0.5 bg-[#FF6D00] h-2.5 animate-pulse delay-150" />
+                </span>
+              )}
+            </div>
+            <span className="text-xs font-bold text-slate-100 block truncate group-hover:text-white transition-colors">
               {currentEpisode.title}
             </span>
-          </div>
-          <div className="p-1.5 rounded-full bg-white/10 group-hover:bg-[#FF6D00] text-white transition-colors">
-            <Play className="w-3.5 h-3.5 fill-current" />
-          </div>
-        </button>
-      </div>
+          </button>
+
+          {/* Expand Button */}
+          <button
+            type="button"
+            onClick={() => setIsPlayerVisible(true)}
+            className="p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            title="Expandir player completo"
+          >
+            <Maximize2 className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </aside>
     );
   }
 
@@ -335,7 +369,7 @@ export const PodcastGlobalPlayer = () => {
             <button
               onClick={togglePlayerExpanded}
               className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-              title={isPlayerExpanded ? 'Minimizar' : 'Expandir player'}
+              title={isPlayerExpanded ? 'Recolher estúdio' : 'Expandir estúdio'}
             >
               {isPlayerExpanded ? (
                 <Minimize2 className="w-4 h-4" />
@@ -344,11 +378,21 @@ export const PodcastGlobalPlayer = () => {
               )}
             </button>
 
+            {/* Minimize to Floating Pill */}
+            <button
+              onClick={() => setIsPlayerVisible(false)}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors flex items-center gap-1 cursor-pointer"
+              title="Minimizar player para o canto da tela"
+            >
+              <ChevronDown className="w-4 h-4" />
+              <span className="text-[10px] hidden xl:inline text-slate-400 font-medium">Minimizar</span>
+            </button>
+
             {/* Close Button */}
             <button
               onClick={closePlayer}
               className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors"
-              title="Fechar player"
+              title="Parar e fechar player"
             >
               <X className="w-4 h-4" />
             </button>
