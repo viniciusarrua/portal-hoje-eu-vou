@@ -46,10 +46,15 @@ import {
   Home,
   Star,
   Tag,
-  Ticket
+  Ticket,
+  Radio,
+  Mic,
+  Headphones,
+  Disc3
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { getYouTubeId, getYouTubeThumbnail, getYouTubeStartTime } from '../utils/youtube';
+import { usePodcast } from '../context/PodcastContext';
 
 export const AdminDashboardPage = () => {
   const { activeBrand, setIsBrandModalOpen } = useBranding();
@@ -108,6 +113,112 @@ export const AdminDashboardPage = () => {
     deleteStay,
     togglePaidStay
   } = useStays();
+
+  // Podcast Management State
+  const {
+    episodes,
+    addEpisode,
+    updateEpisode,
+    deleteEpisode,
+    playEpisode,
+    isPlaying,
+    currentEpisode,
+    resetToDefaults: resetPodcastToDefaults
+  } = usePodcast();
+
+  const [isEpisodeModalOpen, setIsEpisodeModalOpen] = useState(false);
+  const [editingEpisodeId, setEditingEpisodeId] = useState(null);
+
+  const emptyEpisode = {
+    number: '',
+    title: '',
+    summary: '',
+    date: '',
+    duration: '45 min',
+    guests: '',
+    city: 'Santa Cruz do Sul',
+    category: 'Oktoberfest & Shows',
+    coverImage: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    youtubeUrl: '',
+    spotifyUrl: 'https://open.spotify.com',
+    topics: '',
+    isFeatured: false
+  };
+
+  const [episodeFormData, setEpisodeFormData] = useState(emptyEpisode);
+
+  const handleOpenCreateEpisode = () => {
+    setEditingEpisodeId(null);
+    setEpisodeFormData({
+      ...emptyEpisode,
+      number: String(episodes.length + 1).padStart(2, '0')
+    });
+    setIsEpisodeModalOpen(true);
+  };
+
+  const handleEditEpisode = (ep) => {
+    setEditingEpisodeId(ep.id);
+    setEpisodeFormData({
+      number: ep.number || '',
+      title: ep.title || '',
+      summary: ep.summary || '',
+      date: ep.date || '',
+      duration: ep.duration || '45 min',
+      guests: ep.guests || '',
+      city: ep.city || 'Santa Cruz do Sul',
+      category: ep.category || 'Oktoberfest & Shows',
+      coverImage: ep.coverImage || '',
+      audioUrl: ep.audioUrl || '',
+      youtubeUrl: ep.youtubeUrl || '',
+      spotifyUrl: ep.spotifyUrl || '',
+      topics: Array.isArray(ep.topics) ? ep.topics.join('\n') : (ep.topics || ''),
+      isFeatured: Boolean(ep.isFeatured)
+    });
+    setIsEpisodeModalOpen(true);
+  };
+
+  const handleSaveEpisode = (e) => {
+    e.preventDefault();
+    const topicsArray = typeof episodeFormData.topics === 'string'
+      ? episodeFormData.topics.split(/[\n,]/).map(t => t.trim()).filter(Boolean)
+      : [];
+
+    const payload = {
+      number: episodeFormData.number,
+      title: episodeFormData.title,
+      summary: episodeFormData.summary,
+      date: episodeFormData.date || 'Em breve',
+      duration: episodeFormData.duration || '40 min',
+      guests: episodeFormData.guests || '',
+      city: episodeFormData.city || 'Santa Cruz do Sul',
+      category: episodeFormData.category || 'Oktoberfest & Shows',
+      coverImage: episodeFormData.coverImage || 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop',
+      audioUrl: episodeFormData.audioUrl || 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+      youtubeUrl: episodeFormData.youtubeUrl || '',
+      spotifyUrl: episodeFormData.spotifyUrl || 'https://open.spotify.com',
+      topics: topicsArray,
+      isFeatured: episodeFormData.isFeatured
+    };
+
+    if (editingEpisodeId) {
+      updateEpisode(editingEpisodeId, payload);
+      setSuccessToast(`Episódio "${payload.title}" atualizado com sucesso!`);
+    } else {
+      addEpisode(payload);
+      setSuccessToast(`Novo Episódio EP ${payload.number} cadastrado com sucesso!`);
+    }
+    setTimeout(() => setSuccessToast(''), 3000);
+    setIsEpisodeModalOpen(false);
+  };
+
+  const handleDeleteEpisode = (id, title) => {
+    if (window.confirm(`Tem certeza que deseja excluir o episódio "${title}"?`)) {
+      deleteEpisode(id);
+      setSuccessToast(`Episódio "${title}" removido com sucesso.`);
+      setTimeout(() => setSuccessToast(''), 3000);
+    }
+  };
 
   // Events Management State
   const [isEventModalOpen, setIsEventModalOpen] = useState(false);
@@ -827,6 +938,7 @@ export const AdminDashboardPage = () => {
                   if (activeTab === 'events') handleOpenCreateEvent();
                   else if (activeTab === 'stays') handleOpenCreateStay();
                   else if (activeTab === 'banners') handleOpenCreateBanner(bannerSubTab === 'billboard' ? 'hero' : bannerSubTab);
+                  else if (activeTab === 'podcast') handleOpenCreateEpisode();
                   else handleOpenCreateModal();
                 }}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-extrabold shadow-sm hover:shadow-md transition-all active:scale-95"
@@ -836,6 +948,7 @@ export const AdminDashboardPage = () => {
                   {activeTab === 'events' ? '+ Novo Evento Pago' :
                    activeTab === 'stays' ? '+ Nova Estadia' :
                    activeTab === 'banners' ? '+ Novo Banner' :
+                   activeTab === 'podcast' ? '+ Novo Episódio' :
                    '+ Novo Anunciante'}
                 </span>
               </button>
@@ -890,6 +1003,18 @@ export const AdminDashboardPage = () => {
             >
               <Sliders className="w-3.5 h-3.5" />
               <span>Banners &amp; Publicidade</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('podcast')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
+                activeTab === 'podcast'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              <Radio className="w-3.5 h-3.5 text-[#FF6D00]" />
+              <span>Podcast Hoje Eu Vou ({episodes.length})</span>
             </button>
           </div>
         </div>
@@ -2432,7 +2557,361 @@ export const AdminDashboardPage = () => {
             </div>
           </div>
         )}
+
+        {/* TAB 5: GESTÃO DO PODCAST HOJE EU VOU */}
+        {activeTab === 'podcast' && (
+          <div className="space-y-6">
+            <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
+              
+              {/* Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FF6D00] animate-pulse" />
+                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF6D00]">
+                      Estúdio Respira Comunicação
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-black text-slate-900 tracking-tight mt-1">
+                    Gestão dos Episódios do Podcast Hoje Eu Vou
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Cadastre novos episódios, gerencie áudios MP3, links para videocast no YouTube e plataformas de streaming.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    onClick={resetPodcastToDefaults}
+                    className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors"
+                    title="Restaurar episódios padrão"
+                  >
+                    Restaurar Padrões
+                  </button>
+                  <button
+                    onClick={handleOpenCreateEpisode}
+                    className="px-5 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-extrabold shadow-sm transition-all flex items-center gap-2"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>+ Novo Episódio</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Episodes List */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {episodes.map((ep) => {
+                  const isThisPlaying = isPlaying && currentEpisode?.id === ep.id;
+
+                  return (
+                    <div
+                      key={ep.id}
+                      className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                    >
+                      <div>
+                        {/* Thumbnail Header */}
+                        <div className="relative aspect-video w-full bg-slate-900 overflow-hidden group">
+                          <img
+                            src={ep.coverImage}
+                            alt={ep.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/80 text-white font-mono text-xs font-black border border-slate-700">
+                            EP {ep.number}
+                          </span>
+                          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#FF6D00] text-white text-[10px] font-extrabold uppercase">
+                            {ep.category}
+                          </span>
+                          <div className="absolute bottom-3 left-3 right-3 text-white text-xs flex items-center justify-between">
+                            <span className="text-slate-300 font-medium">{ep.date}</span>
+                            <span className="font-mono bg-black/60 px-2 py-0.5 rounded text-[11px] font-bold">
+                              ⏱️ {ep.duration}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Episode Info */}
+                        <div className="p-5 space-y-2.5">
+                          <h4 className="text-sm font-bold text-slate-900 leading-snug line-clamp-2">
+                            {ep.title}
+                          </h4>
+                          <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                            {ep.summary}
+                          </p>
+
+                          {ep.guests && (
+                            <div className="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                              <span className="text-slate-400 font-medium block text-[10px] uppercase">Convidados:</span>
+                              <span className="font-semibold text-slate-800 line-clamp-1">{ep.guests}</span>
+                            </div>
+                          )}
+
+                          <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
+                            {ep.youtubeUrl && (
+                              <span className="px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200 font-bold flex items-center gap-1">
+                                <Tv className="w-3 h-3" /> Videocast
+                              </span>
+                            )}
+                            <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">
+                              📍 {ep.city}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Card Footer Actions */}
+                      <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <button
+                          onClick={() => playEpisode(ep)}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+                            isThisPlaying
+                              ? 'bg-[#FF6D00] text-white'
+                              : 'bg-white hover:bg-orange-50 text-[#FF6D00] border border-orange-200'
+                          }`}
+                          title="Tocar este episódio no player global"
+                        >
+                          <Play className="w-3.5 h-3.5 fill-current" />
+                          <span>{isThisPlaying ? 'Tocando' : 'Testar Áudio'}</span>
+                        </button>
+
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            onClick={() => handleEditEpisode(ep)}
+                            className="p-2 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition-colors"
+                            title="Editar episódio"
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={() => handleDeleteEpisode(ep.id, ep.title)}
+                            className="p-2 rounded-xl bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 transition-colors"
+                            title="Excluir episódio"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* MODAL DE CRIAÇÃO / EDIÇÃO DE EPISÓDIO DO PODCAST */}
+      {isEpisodeModalOpen && (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto">
+            
+            {/* Modal Header */}
+            <div className="p-6 border-b border-slate-100 sticky top-0 bg-white z-10 flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-extrabold text-[#FF6D00] uppercase tracking-wider block">
+                  Estúdio Respira • Podcast Hoje Eu Vou
+                </span>
+                <h3 className="text-lg font-black text-slate-900">
+                  {editingEpisodeId ? `Editar Episódio EP ${episodeFormData.number}` : '+ Novo Episódio do Podcast'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsEpisodeModalOpen(false)}
+                className="p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
+              >
+                <XCircle className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Form */}
+            <form onSubmit={handleSaveEpisode} className="p-6 sm:p-8 space-y-5">
+              
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Número do EP *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Ex: 06"
+                    value={episodeFormData.number}
+                    onChange={(e) => setEpisodeFormData({ ...episodeFormData, number: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00] font-mono font-bold"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Categoria do Episódio *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Ex: Oktoberfest & Shows, Gastronomia, Roteiros"
+                    value={episodeFormData.category}
+                    onChange={(e) => setEpisodeFormData({ ...episodeFormData, category: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-900 mb-1">Título do Episódio *</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Ex: Bastidores dos Grandes Shows e a Cultura Cervejeira"
+                  value={episodeFormData.title}
+                  onChange={(e) => setEpisodeFormData({ ...episodeFormData, title: e.target.value })}
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00] font-semibold"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Convidados / Participantes</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Mestres Cervejeiros & Coordenação Assemp"
+                    value={episodeFormData.guests}
+                    onChange={(e) => setEpisodeFormData({ ...episodeFormData, guests: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Cidade / Região</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Santa Cruz do Sul ou Vera Cruz"
+                    value={episodeFormData.city}
+                    onChange={(e) => setEpisodeFormData({ ...episodeFormData, city: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Duração Estimada</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: 48 min"
+                    value={episodeFormData.duration}
+                    onChange={(e) => setEpisodeFormData({ ...episodeFormData, duration: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Data de Lançamento</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: 22 de Outubro de 2026"
+                    value={episodeFormData.date}
+                    onChange={(e) => setEpisodeFormData({ ...episodeFormData, date: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-900 mb-1">Link do Áudio (MP3 / Stream) *</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="https://... ou caminho do arquivo .mp3"
+                  value={episodeFormData.audioUrl}
+                  onChange={(e) => setEpisodeFormData({ ...episodeFormData, audioUrl: e.target.value })}
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                />
+                <span className="text-[11px] text-slate-400 mt-0.5 block">
+                  Arquivo de áudio reproduzido no player global do portal.
+                </span>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-900 mb-1">Link do Videocast no YouTube (Opcional)</label>
+                <input
+                  type="text"
+                  placeholder="Ex: https://www.youtube.com/watch?v=... ou https://youtu.be/..."
+                  value={episodeFormData.youtubeUrl}
+                  onChange={(e) => setEpisodeFormData({ ...episodeFormData, youtubeUrl: e.target.value })}
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                />
+                <span className="text-[11px] text-slate-400 mt-0.5 block">
+                  Permite aos ouvintes assistir à gravação em vídeo via modal de videocast.
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Link no Spotify (Opcional)</label>
+                  <input
+                    type="text"
+                    placeholder="https://open.spotify.com/episode/..."
+                    value={episodeFormData.spotifyUrl}
+                    onChange={(e) => setEpisodeFormData({ ...episodeFormData, spotifyUrl: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Imagem de Capa (URL)</label>
+                  <input
+                    type="text"
+                    placeholder="https://images.unsplash.com/..."
+                    value={episodeFormData.coverImage}
+                    onChange={(e) => setEpisodeFormData({ ...episodeFormData, coverImage: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-900 mb-1">Sinopse / Resumo do Episódio</label>
+                <textarea
+                  rows="3"
+                  placeholder="Descreva sobre o que os apresentadores e convidados conversaram neste episódio..."
+                  value={episodeFormData.summary}
+                  onChange={(e) => setEpisodeFormData({ ...episodeFormData, summary: e.target.value })}
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00] leading-relaxed"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-900 mb-1">Tópicos Abordados (1 por linha)</label>
+                <textarea
+                  rows="3"
+                  placeholder="Pauta 1&#10;Pauta 2&#10;Pauta 3"
+                  value={episodeFormData.topics}
+                  onChange={(e) => setEpisodeFormData({ ...episodeFormData, topics: e.target.value })}
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00] font-mono text-[11px]"
+                />
+              </div>
+
+              {/* Action Buttons */}
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setIsEpisodeModalOpen(false)}
+                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-bold transition-all shadow-md flex items-center gap-2"
+                >
+                  <Check className="w-4 h-4" />
+                  <span>{editingEpisodeId ? 'Salvar Alterações' : 'Cadastrar Episódio'}</span>
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* 3. MODAL DE CRIAÇÃO / EDIÇÃO DE BANNERS & PUBLICIDADE */}
       {isBannerModalOpen && (

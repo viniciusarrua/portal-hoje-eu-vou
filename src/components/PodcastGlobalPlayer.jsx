@@ -1,0 +1,332 @@
+import React from 'react';
+import { usePodcast } from '../context/PodcastContext';
+import { 
+  Play, 
+  Pause, 
+  RotateCcw, 
+  RotateCw, 
+  SkipBack, 
+  SkipForward, 
+  Volume2, 
+  VolumeX, 
+  X, 
+  Maximize2, 
+  Minimize2, 
+  Tv, 
+  Headphones, 
+  Sparkles,
+  ExternalLink,
+  Radio
+} from 'lucide-react';
+
+export const PodcastGlobalPlayer = () => {
+  const {
+    currentEpisode,
+    isPlaying,
+    currentTime,
+    duration,
+    volume,
+    isMuted,
+    playbackRate,
+    isPlayerVisible,
+    isPlayerExpanded,
+    togglePlay,
+    seekTo,
+    skipTime,
+    playNext,
+    playPrev,
+    setVolumeLevel,
+    toggleMute,
+    changeSpeed,
+    closePlayer,
+    togglePlayerExpanded,
+    openVideoModal,
+    formatTime
+  } = usePodcast();
+
+  if (!isPlayerVisible || !currentEpisode) return null;
+
+  const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
+
+  return (
+    <div className="fixed bottom-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out pointer-events-auto">
+      
+      {/* Expanded Studio Drawer View */}
+      {isPlayerExpanded && (
+        <div className="bg-slate-900/98 backdrop-blur-2xl border-t border-slate-800 p-4 sm:p-6 shadow-2xl">
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            
+            {/* Left Cover + Full Details */}
+            <div className="flex items-center gap-4 w-full md:w-auto">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-slate-950 shrink-0 border border-slate-700 shadow-xl">
+                <img
+                  src={currentEpisode.coverImage}
+                  alt={currentEpisode.title}
+                  className="w-full h-full object-cover"
+                />
+                <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-mono font-bold text-[#FF6D00]">
+                  EP {currentEpisode.number}
+                </span>
+              </div>
+              <div className="space-y-1 min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-full bg-[#FF6D00]/20 text-[#FF6D00] text-[10px] font-bold uppercase tracking-wider border border-[#FF6D00]/30">
+                    {currentEpisode.category}
+                  </span>
+                  <span className="text-[11px] text-slate-400">• {currentEpisode.city}</span>
+                </div>
+                <h4 className="text-sm sm:text-base font-bold text-white truncate max-w-md sm:max-w-xl">
+                  {currentEpisode.title}
+                </h4>
+                <p className="text-xs text-slate-400 truncate max-w-sm sm:max-w-lg">
+                  {currentEpisode.guests ? `Com: ${currentEpisode.guests}` : currentEpisode.summary}
+                </p>
+              </div>
+            </div>
+
+            {/* Quick Actions in Expanded View */}
+            <div className="flex items-center gap-2.5 w-full md:w-auto justify-end">
+              {currentEpisode.youtubeUrl && (
+                <button
+                  onClick={() => openVideoModal(currentEpisode)}
+                  className="px-4 py-2 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md hover:scale-105"
+                  title="Assistir gravação do episódio em vídeo"
+                >
+                  <Tv className="w-4 h-4" />
+                  <span>Assistir Videocast</span>
+                </button>
+              )}
+
+              {currentEpisode.spotifyUrl && (
+                <a
+                  href={currentEpisode.spotifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md hover:scale-105"
+                >
+                  <Headphones className="w-3.5 h-3.5" />
+                  <span>Spotify</span>
+                </a>
+              )}
+
+              <button
+                onClick={togglePlayerExpanded}
+                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700 transition-colors"
+                title="Minimizar player"
+              >
+                <Minimize2 className="w-4 h-4" />
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* Main Persistent Bottom Bar */}
+      <div className="bg-slate-950/95 backdrop-blur-2xl border-t border-slate-800 text-white px-3 sm:px-6 py-2.5 sm:py-3 shadow-2xl relative">
+        
+        {/* Subtle Top Glowing Line / Track */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-slate-800 cursor-pointer group">
+          <div
+            className="h-full bg-gradient-to-r from-[#FF5500] via-[#FF6D00] to-[#FFA000] relative group-hover:h-1.5 transition-all shadow-[0_0_8px_rgba(255,109,0,0.8)]"
+            style={{ width: `${Math.min(100, Math.max(0, progressPercent))}%` }}
+          />
+        </div>
+
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6">
+          
+          {/* 1. Left Episode Info */}
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 max-w-[280px] sm:max-w-xs md:max-w-sm shrink-0">
+            <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden bg-slate-900 border border-slate-700/80 shrink-0">
+              <img
+                src={currentEpisode.coverImage}
+                alt={currentEpisode.title}
+                className="w-full h-full object-cover"
+              />
+              {isPlaying && (
+                <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                  <div className="flex items-end gap-0.5 h-3">
+                    <span className="w-0.5 bg-[#FF6D00] h-3 animate-pulse" />
+                    <span className="w-0.5 bg-[#FF6D00] h-2 animate-pulse delay-75" />
+                    <span className="w-0.5 bg-[#FF6D00] h-3.5 animate-pulse delay-150" />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[10px] font-mono font-extrabold text-[#FF6D00] uppercase tracking-wider">
+                  EP {currentEpisode.number}
+                </span>
+                <span className="text-[10px] text-slate-500">•</span>
+                <span className="text-[10px] text-slate-400 font-medium truncate">
+                  {currentEpisode.category}
+                </span>
+              </div>
+              <h4 className="text-xs sm:text-sm font-bold text-white truncate leading-tight">
+                {currentEpisode.title}
+              </h4>
+              <p className="text-[10px] text-slate-400 truncate hidden sm:block">
+                {currentEpisode.guests}
+              </p>
+            </div>
+          </div>
+
+          {/* 2. Middle Controls & Timeline */}
+          <div className="flex-1 max-w-xl flex flex-col items-center gap-1">
+            
+            {/* Buttons Row */}
+            <div className="flex items-center gap-1.5 sm:gap-3">
+              
+              <button
+                onClick={playPrev}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                title="Episódio anterior"
+              >
+                <SkipBack className="w-4 h-4" />
+              </button>
+
+              <button
+                onClick={() => skipTime(-15)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-[#FF6D00] hover:bg-slate-800 transition-colors flex items-center text-[10px] font-mono font-bold"
+                title="Voltar 15 segundos"
+              >
+                <RotateCcw className="w-3.5 h-3.5 mr-0.5" />
+                <span>15s</span>
+              </button>
+
+              <button
+                onClick={() => togglePlay(currentEpisode)}
+                className="p-2 sm:px-4 sm:py-2 rounded-full sm:rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF6D00] hover:from-[#E65100] hover:to-[#FF5500] text-white shadow-lg transition-all hover:scale-105 active:scale-95 flex items-center gap-1.5"
+                title={isPlaying ? 'Pausar episódio' : 'Tocar episódio'}
+              >
+                {isPlaying ? (
+                  <Pause className="w-4 h-4 fill-current" />
+                ) : (
+                  <Play className="w-4 h-4 fill-current ml-0.5" />
+                )}
+                <span className="text-xs font-extrabold hidden md:inline">
+                  {isPlaying ? 'Pausar' : 'Tocar'}
+                </span>
+              </button>
+
+              <button
+                onClick={() => skipTime(15)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-[#FF6D00] hover:bg-slate-800 transition-colors flex items-center text-[10px] font-mono font-bold"
+                title="Avançar 15 segundos"
+              >
+                <span>15s</span>
+                <RotateCw className="w-3.5 h-3.5 ml-0.5" />
+              </button>
+
+              <button
+                onClick={playNext}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                title="Próximo episódio"
+              >
+                <SkipForward className="w-4 h-4" />
+              </button>
+
+            </div>
+
+            {/* Timeline Slider with Timers */}
+            <div className="w-full flex items-center gap-2">
+              <span className="text-[10px] font-mono text-slate-400 w-9 text-right shrink-0">
+                {formatTime(currentTime)}
+              </span>
+
+              <input
+                type="range"
+                min="0"
+                max={duration || 100}
+                value={currentTime}
+                onChange={(e) => seekTo(parseFloat(e.target.value))}
+                className="flex-1 h-1 sm:h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#FF6D00] focus:outline-none"
+              />
+
+              <span className="text-[10px] font-mono text-slate-400 w-9 text-left shrink-0">
+                {duration > 0 ? formatTime(duration) : currentEpisode.duration}
+              </span>
+            </div>
+
+          </div>
+
+          {/* 3. Right Controls: Speed, Volume, Videocast, Close */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            
+            {/* Videocast Button (if YouTube available) */}
+            {currentEpisode.youtubeUrl && (
+              <button
+                onClick={() => openVideoModal(currentEpisode)}
+                className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600/20 hover:bg-red-600/40 text-red-400 hover:text-red-300 border border-red-500/30 text-xs font-bold transition-all shadow-xs"
+                title="Assistir em vídeo"
+              >
+                <Tv className="w-3.5 h-3.5" />
+                <span>Videocast</span>
+              </button>
+            )}
+
+            {/* Playback Speed */}
+            <button
+              onClick={changeSpeed}
+              className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] sm:text-xs font-mono font-bold text-slate-300 border border-slate-700 transition-colors"
+              title="Velocidade"
+            >
+              {playbackRate}x
+            </button>
+
+            {/* Volume Control */}
+            <div className="hidden sm:flex items-center gap-1.5">
+              <button
+                onClick={toggleMute}
+                className="p-1 text-slate-400 hover:text-white transition-colors"
+                title={isMuted ? 'Ativar som' : 'Silenciar'}
+              >
+                {isMuted || volume === 0 ? (
+                  <VolumeX className="w-4 h-4 text-rose-400" />
+                ) : (
+                  <Volume2 className="w-4 h-4" />
+                )}
+              </button>
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value={isMuted ? 0 : volume}
+                onChange={(e) => setVolumeLevel(parseFloat(e.target.value))}
+                className="w-16 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#FF6D00]"
+              />
+            </div>
+
+            {/* Expand / Minimize Drawer */}
+            <button
+              onClick={togglePlayerExpanded}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              title={isPlayerExpanded ? 'Minimizar' : 'Expandir player'}
+            >
+              {isPlayerExpanded ? (
+                <Minimize2 className="w-4 h-4" />
+              ) : (
+                <Maximize2 className="w-4 h-4" />
+              )}
+            </button>
+
+            {/* Close Button */}
+            <button
+              onClick={closePlayer}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors"
+              title="Fechar player"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  );
+};

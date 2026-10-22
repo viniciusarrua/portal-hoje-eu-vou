@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PODCAST_SHOW, PODCAST_EPISODES } from '../data/podcasts';
+import { usePodcast } from '../context/PodcastContext';
 import { 
   Play, 
   Pause, 
@@ -19,114 +19,43 @@ import {
   Disc3,
   SkipBack,
   SkipForward,
+  RotateCcw,
+  RotateCw,
   ChevronRight,
+  Tv,
   Sparkles
 } from 'lucide-react';
 
 export const PodcastPage = () => {
-  const [activeEpisode, setActiveEpisode] = useState(PODCAST_EPISODES[0]);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(1);
-  const [isMuted, setIsMuted] = useState(false);
-  const [playbackSpeed, setPlaybackSpeed] = useState(1);
+  const {
+    episodes,
+    currentEpisode,
+    isPlaying,
+    currentTime,
+    duration,
+    volume,
+    isMuted,
+    playbackRate,
+    showInfo,
+    playEpisode,
+    togglePlay,
+    seekTo,
+    skipTime,
+    playNext,
+    playPrev,
+    setVolumeLevel,
+    toggleMute,
+    changeSpeed,
+    openVideoModal,
+    formatTime
+  } = usePodcast();
+
   const [selectedCategory, setSelectedCategory] = useState('todos');
   const [copiedId, setCopiedId] = useState(null);
 
-  const audioRef = useRef(null);
-
-  // Time formatting helper (e.g. 125s -> "02:05")
-  const formatTime = (timeInSeconds) => {
-    if (isNaN(timeInSeconds) || timeInSeconds === 0) return '00:00';
-    const minutes = Math.floor(timeInSeconds / 60);
-    const seconds = Math.floor(timeInSeconds % 60);
-    return `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-  };
-
-  const togglePlay = (episode = activeEpisode) => {
-    if (activeEpisode.id === episode.id) {
-      if (isPlaying) {
-        if (audioRef.current) audioRef.current.pause();
-        setIsPlaying(false);
-      } else {
-        if (audioRef.current) audioRef.current.play().catch(() => {});
-        setIsPlaying(true);
-      }
-    } else {
-      setActiveEpisode(episode);
-      setIsPlaying(true);
-      setTimeout(() => {
-        if (audioRef.current) {
-          audioRef.current.currentTime = 0;
-          audioRef.current.play().catch(() => {});
-        }
-      }, 100);
-    }
-  };
-
-  const handleTimeUpdate = () => {
-    if (audioRef.current) {
-      setCurrentTime(audioRef.current.currentTime);
-      if (audioRef.current.duration) {
-        setDuration(audioRef.current.duration);
-      }
-    }
-  };
-
-  const handleLoadedMetadata = () => {
-    if (audioRef.current && audioRef.current.duration) {
-      setDuration(audioRef.current.duration);
-    }
-  };
-
-  const handleSeek = (e) => {
-    const newTime = parseFloat(e.target.value);
-    setCurrentTime(newTime);
-    if (audioRef.current) {
-      audioRef.current.currentTime = newTime;
-    }
-  };
-
-  const handleSpeedChange = () => {
-    const speeds = [1, 1.25, 1.5, 2];
-    const nextIdx = (speeds.indexOf(playbackSpeed) + 1) % speeds.length;
-    const newSpeed = speeds[nextIdx];
-    setPlaybackSpeed(newSpeed);
-    if (audioRef.current) {
-      audioRef.current.playbackRate = newSpeed;
-    }
-  };
-
-  const toggleMute = () => {
-    if (audioRef.current) {
-      const nextMuted = !isMuted;
-      audioRef.current.muted = nextMuted;
-      setIsMuted(nextMuted);
-    }
-  };
-
-  const handleVolumeChange = (e) => {
-    const val = parseFloat(e.target.value);
-    setVolume(val);
-    if (audioRef.current) {
-      audioRef.current.volume = val;
-      if (val === 0) setIsMuted(true);
-      else setIsMuted(false);
-    }
-  };
-
-  const handleSkipNext = () => {
-    const currentIndex = PODCAST_EPISODES.findIndex(ep => ep.id === activeEpisode.id);
-    const nextIndex = (currentIndex + 1) % PODCAST_EPISODES.length;
-    togglePlay(PODCAST_EPISODES[nextIndex]);
-  };
-
-  const handleSkipPrev = () => {
-    const currentIndex = PODCAST_EPISODES.findIndex(ep => ep.id === activeEpisode.id);
-    const prevIndex = (currentIndex - 1 + PODCAST_EPISODES.length) % PODCAST_EPISODES.length;
-    togglePlay(PODCAST_EPISODES[prevIndex]);
-  };
+  // Active episode in focus (defaults to currently playing or first episode)
+  const [focusedEpisode, setFocusedEpisode] = useState(null);
+  const activeEpisode = focusedEpisode || currentEpisode || episodes[0];
 
   const handleShare = (episode) => {
     const url = window.location.href;
@@ -146,27 +75,20 @@ export const PodcastPage = () => {
     { id: 'regiao', label: 'Vera Cruz & Região' }
   ];
 
-  const filteredEpisodes = PODCAST_EPISODES.filter((ep) => {
+  const filteredEpisodes = episodes.filter((ep) => {
     if (selectedCategory === 'todos') return true;
-    if (selectedCategory === 'shows') return ep.category.toLowerCase().includes('oktoberfest') || ep.category.toLowerCase().includes('shows');
-    if (selectedCategory === 'roteiros') return ep.category.toLowerCase().includes('roteiro');
-    if (selectedCategory === 'gastronomia') return ep.category.toLowerCase().includes('gastronomia') || ep.category.toLowerCase().includes('cerveja');
-    if (selectedCategory === 'regiao') return ep.city === 'Vera Cruz' || ep.category.toLowerCase().includes('ecoturismo');
+    if (selectedCategory === 'shows') return ep.category?.toLowerCase().includes('oktoberfest') || ep.category?.toLowerCase().includes('shows');
+    if (selectedCategory === 'roteiros') return ep.category?.toLowerCase().includes('roteiro');
+    if (selectedCategory === 'gastronomia') return ep.category?.toLowerCase().includes('gastronomia') || ep.category?.toLowerCase().includes('cerveja');
+    if (selectedCategory === 'regiao') return ep.city === 'Vera Cruz' || ep.category?.toLowerCase().includes('ecoturismo');
     return true;
   });
 
-  return (
-    <div className="w-full bg-[#0B0F19] text-white min-h-screen py-10 selection:bg-[#FF6D00] selection:text-white pb-32">
-      
-      {/* Hidden Audio Player instance */}
-      <audio
-        ref={audioRef}
-        src={activeEpisode?.audioUrl}
-        onTimeUpdate={handleTimeUpdate}
-        onLoadedMetadata={handleLoadedMetadata}
-        onEnded={() => setIsPlaying(false)}
-      />
+  const isCurrentActivePlaying = isPlaying && currentEpisode?.id === activeEpisode?.id;
 
+  return (
+    <div className="w-full bg-[#0B0F19] text-white min-h-screen py-10 selection:bg-[#FF6D00] selection:text-white pb-36">
+      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Breadcrumb */}
@@ -223,10 +145,10 @@ export const PodcastPage = () => {
                   Podcast Oficial
                 </span>
                 <span className="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold border border-slate-700">
-                  {PODCAST_SHOW.stats.episodes} Episódios Disponíveis
+                  {episodes.length} Episódios Disponíveis
                 </span>
                 <span className="px-3 py-1 rounded-full bg-slate-800 text-amber-300 text-xs font-semibold border border-slate-700">
-                  {PODCAST_SHOW.stats.rating}
+                  {showInfo?.stats?.rating || '5.0 ★★★★★'}
                 </span>
               </div>
 
@@ -235,12 +157,12 @@ export const PodcastPage = () => {
               </h1>
 
               <p className="text-sm sm:text-base text-slate-300 max-w-2xl font-normal leading-relaxed">
-                {PODCAST_SHOW.description}
+                {showInfo?.description}
               </p>
 
               <div className="pt-1 text-xs text-slate-400 flex flex-wrap items-center justify-center lg:justify-start gap-4">
                 <span className="font-semibold text-slate-200">
-                  {PODCAST_SHOW.host}
+                  {showInfo?.host}
                 </span>
               </div>
 
@@ -249,7 +171,7 @@ export const PodcastPage = () => {
                 <span className="text-xs text-slate-400 mr-2 font-medium">
                   Ouça também nas plataformas:
                 </span>
-                {PODCAST_SHOW.platforms.map((p) => (
+                {showInfo?.platforms?.map((p) => (
                   <a
                     key={p.name}
                     href={p.url}
@@ -269,166 +191,216 @@ export const PodcastPage = () => {
         </section>
 
         {/* 2. Interactive Studio Player (Active Episode) */}
-        <section className="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 shadow-xl space-y-6 relative overflow-hidden">
-          
-          {/* Active Episode Header */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-800">
-            <div className="space-y-1.5">
-              <span className="text-[11px] font-extrabold text-[#FF6D00] uppercase tracking-widest flex items-center gap-1.5">
-                <Disc3 className={`w-4 h-4 text-[#FF6D00] ${isPlaying ? 'animate-spin' : ''}`} />
-                {isPlaying ? 'Tocando no Player Agora' : 'Pronto para Reproduzir'}
-              </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-white leading-snug">
-                Ep. {activeEpisode.number}: {activeEpisode.title}
-              </h2>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 pt-0.5">
-                <span className="flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-slate-500" />
-                  {activeEpisode.date}
+        {activeEpisode && (
+          <section className="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 shadow-xl space-y-6 relative overflow-hidden">
+            
+            {/* Active Episode Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-extrabold text-[#FF6D00] uppercase tracking-widest flex items-center gap-1.5">
+                  <Disc3 className={`w-4 h-4 text-[#FF6D00] ${isCurrentActivePlaying ? 'animate-spin' : ''}`} />
+                  {isCurrentActivePlaying ? 'Tocando no Player Agora' : 'Pronto para Reproduzir'}
                 </span>
-                <span>•</span>
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-slate-500" />
-                  {activeEpisode.duration}
-                </span>
-                <span>•</span>
-                <span className="flex items-center gap-1 text-slate-300 font-semibold">
-                  <MapPin className="w-3.5 h-3.5 text-[#FF6D00]" />
-                  {activeEpisode.city}
-                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+                  Ep. {activeEpisode.number}: {activeEpisode.title}
+                </h2>
+                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 pt-0.5">
+                  <span className="flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5 text-slate-500" />
+                    {activeEpisode.date}
+                  </span>
+                  <span>•</span>
+                  <span className="flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-slate-500" />
+                    {activeEpisode.duration}
+                  </span>
+                  <span>•</span>
+                  <span className="flex items-center gap-1 text-slate-300 font-semibold">
+                    <MapPin className="w-3.5 h-3.5 text-[#FF6D00]" />
+                    {activeEpisode.city}
+                  </span>
+                </div>
+              </div>
+
+              {/* Top Quick Actions */}
+              <div className="flex flex-wrap items-center gap-2">
+                {activeEpisode.youtubeUrl && (
+                  <button
+                    onClick={() => openVideoModal(activeEpisode)}
+                    className="px-3.5 py-2 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md hover:scale-105"
+                    title="Assistir em vídeo"
+                  >
+                    <Tv className="w-3.5 h-3.5" />
+                    <span>Assistir Videocast</span>
+                  </button>
+                )}
+
+                {activeEpisode.spotifyUrl && (
+                  <a
+                    href={activeEpisode.spotifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md hover:scale-105"
+                  >
+                    <Headphones className="w-3.5 h-3.5" />
+                    <span>Spotify</span>
+                  </a>
+                )}
+
+                <button
+                  onClick={() => handleShare(activeEpisode)}
+                  className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold border border-slate-700 transition-colors flex items-center gap-1.5"
+                  title="Compartilhar episódio"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>{copiedId === activeEpisode.id ? 'Link Copiado!' : 'Compartilhar'}</span>
+                </button>
               </div>
             </div>
 
-            {/* Top Quick Actions */}
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => handleShare(activeEpisode)}
-                className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold border border-slate-700 transition-colors flex items-center gap-1.5"
-                title="Compartilhar episódio"
-              >
-                <Share2 className="w-3.5 h-3.5" />
-                <span>{copiedId === activeEpisode.id ? 'Link Copiado!' : 'Compartilhar'}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Interactive Timeline Scrub Bar */}
-          <div className="space-y-2">
-            <div className="relative">
-              <input
-                type="range"
-                min="0"
-                max={duration || 100}
-                value={currentTime}
-                onChange={handleSeek}
-                className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#FF6D00] focus:outline-none"
-              />
-            </div>
-            <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>{formatTime(currentTime)}</span>
-              <span>{duration > 0 ? formatTime(duration) : activeEpisode.duration}</span>
-            </div>
-          </div>
-
-          {/* Player Controls Bar */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-            
-            {/* Speed & Volume on Left */}
-            <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
-              <button
-                onClick={handleSpeedChange}
-                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-slate-300 border border-slate-700 transition-colors"
-                title="Velocidade de reprodução"
-              >
-                {playbackSpeed}x
-              </button>
-
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={toggleMute}
-                  className="p-1.5 text-slate-400 hover:text-white transition-colors"
-                  title={isMuted ? 'Desativar mudo' : 'Silenciar'}
-                >
-                  {isMuted || volume === 0 ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4" />}
-                </button>
+            {/* Interactive Timeline Scrub Bar (synced with global context when current) */}
+            <div className="space-y-2">
+              <div className="relative">
                 <input
                   type="range"
                   min="0"
-                  max="1"
-                  step="0.05"
-                  value={isMuted ? 0 : volume}
-                  onChange={handleVolumeChange}
-                  className="w-20 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#FF6D00]"
+                  max={(currentEpisode?.id === activeEpisode.id ? duration : 100) || 100}
+                  value={currentEpisode?.id === activeEpisode.id ? currentTime : 0}
+                  onChange={(e) => {
+                    if (currentEpisode?.id !== activeEpisode.id) {
+                      playEpisode(activeEpisode);
+                    }
+                    seekTo(parseFloat(e.target.value));
+                  }}
+                  className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#FF6D00] focus:outline-none"
                 />
               </div>
-            </div>
-
-            {/* Play, Prev, Next Main Buttons */}
-            <div className="flex items-center gap-3">
-              <button
-                onClick={handleSkipPrev}
-                className="p-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
-                title="Episódio anterior"
-              >
-                <SkipBack className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={() => togglePlay(activeEpisode)}
-                className="px-7 py-3 rounded-2xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-sm font-extrabold flex items-center gap-2 shadow-lg transition-all hover:scale-105 active:scale-95"
-              >
-                {isPlaying ? (
-                  <>
-                    <Pause className="w-4 h-4 fill-current" />
-                    <span>Pausar</span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="w-4 h-4 fill-current ml-0.5" />
-                    <span>Tocar Episódio</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                onClick={handleSkipNext}
-                className="p-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
-                title="Próximo episódio"
-              >
-                <SkipForward className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Guest Pill on Right */}
-            <div className="hidden sm:block text-right">
-              <span className="text-[10px] text-slate-400 block uppercase font-bold tracking-wider">Convidados:</span>
-              <span className="text-xs font-semibold text-slate-200">{activeEpisode.guests}</span>
-            </div>
-
-          </div>
-
-          {/* Episode Summary & Topics */}
-          <div className="pt-4 border-t border-slate-800/80 space-y-3">
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">
-              {activeEpisode.summary}
-            </p>
-
-            <div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
-                Tópicos Abordados:
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                {activeEpisode.topics.map((t, idx) => (
-                  <div key={idx} className="p-2.5 rounded-xl bg-slate-800/50 border border-slate-700/60 text-xs text-slate-300 flex items-start gap-2">
-                    <span className="text-[#FF6D00] font-bold">✓</span>
-                    <span className="leading-snug">{t}</span>
-                  </div>
-                ))}
+              <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span>{currentEpisode?.id === activeEpisode.id ? formatTime(currentTime) : '00:00'}</span>
+                <span>{currentEpisode?.id === activeEpisode.id && duration > 0 ? formatTime(duration) : activeEpisode.duration}</span>
               </div>
             </div>
-          </div>
 
-        </section>
+            {/* Player Controls Bar */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+              
+              {/* Speed & Volume on Left */}
+              <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+                <button
+                  onClick={changeSpeed}
+                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-slate-300 border border-slate-700 transition-colors"
+                  title="Velocidade de reprodução"
+                >
+                  {playbackRate}x
+                </button>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={toggleMute}
+                    className="p-1.5 text-slate-400 hover:text-white transition-colors"
+                    title={isMuted ? 'Desativar mudo' : 'Silenciar'}
+                  >
+                    {isMuted || volume === 0 ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4" />}
+                  </button>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                    value={isMuted ? 0 : volume}
+                    onChange={(e) => setVolumeLevel(parseFloat(e.target.value))}
+                    className="w-20 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#FF6D00]"
+                  />
+                </div>
+              </div>
+
+              {/* Play, Prev, Next Main Buttons */}
+              <div className="flex items-center gap-2 sm:gap-3">
+                <button
+                  onClick={playPrev}
+                  className="p-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+                  title="Episódio anterior"
+                >
+                  <SkipBack className="w-4 h-4" />
+                </button>
+
+                <button
+                  onClick={() => skipTime(-15)}
+                  className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-[#FF6D00] text-xs font-mono font-bold flex items-center gap-1 transition-colors"
+                  title="Voltar 15s"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>15s</span>
+                </button>
+
+                <button
+                  onClick={() => togglePlay(activeEpisode)}
+                  className="px-7 py-3 rounded-2xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-sm font-extrabold flex items-center gap-2 shadow-lg transition-all hover:scale-105 active:scale-95"
+                >
+                  {isCurrentActivePlaying ? (
+                    <>
+                      <Pause className="w-4 h-4 fill-current" />
+                      <span>Pausar</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-4 h-4 fill-current ml-0.5" />
+                      <span>Tocar Episódio</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  onClick={() => skipTime(15)}
+                  className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-[#FF6D00] text-xs font-mono font-bold flex items-center gap-1 transition-colors"
+                  title="Avançar 15s"
+                >
+                  <span>15s</span>
+                  <RotateCw className="w-3.5 h-3.5" />
+                </button>
+
+                <button
+                  onClick={playNext}
+                  className="p-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+                  title="Próximo episódio"
+                >
+                  <SkipForward className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Guest Pill on Right */}
+              <div className="hidden sm:block text-right">
+                <span className="text-[10px] text-slate-400 block uppercase font-bold tracking-wider">Convidados:</span>
+                <span className="text-xs font-semibold text-slate-200">{activeEpisode.guests}</span>
+              </div>
+
+            </div>
+
+            {/* Episode Summary & Topics */}
+            <div className="pt-4 border-t border-slate-800/80 space-y-3">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">
+                {activeEpisode.summary}
+              </p>
+
+              {activeEpisode.topics && activeEpisode.topics.length > 0 && (
+                <div>
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
+                    Tópicos Abordados:
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                    {activeEpisode.topics.map((t, idx) => (
+                      <div key={idx} className="p-2.5 rounded-xl bg-slate-800/50 border border-slate-700/60 text-xs text-slate-300 flex items-start gap-2">
+                        <span className="text-[#FF6D00] font-bold">✓</span>
+                        <span className="leading-snug">{t}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+          </section>
+        )}
 
         {/* 3. Episodes Catalog Header & Category Filters */}
         <section className="space-y-6">
@@ -466,21 +438,27 @@ export const PodcastPage = () => {
           {/* Episode Cards Grid */}
           <div className="space-y-4">
             {filteredEpisodes.map((episode) => {
-              const isCurrentPlaying = activeEpisode.id === episode.id && isPlaying;
-              const isCurrentSelected = activeEpisode.id === episode.id;
+              const isThisPlaying = isPlaying && currentEpisode?.id === episode.id;
+              const isThisFocused = activeEpisode?.id === episode.id;
 
               return (
                 <article
                   key={episode.id}
                   className={`rounded-2xl border transition-all p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 ${
-                    isCurrentSelected
+                    isThisFocused
                       ? 'bg-slate-900 border-[#FF6D00]/60 shadow-lg'
                       : 'bg-slate-900/60 hover:bg-slate-900 border-slate-800 hover:border-slate-700'
                   }`}
                 >
                   {/* Left: Thumbnail & Episode Number */}
                   <div className="flex items-start gap-4">
-                    <div className="relative aspect-square w-20 sm:w-24 rounded-2xl overflow-hidden bg-slate-950 shrink-0 border border-slate-800">
+                    <div 
+                      onClick={() => {
+                        setFocusedEpisode(episode);
+                        togglePlay(episode);
+                      }}
+                      className="relative aspect-square w-20 sm:w-24 rounded-2xl overflow-hidden bg-slate-950 shrink-0 border border-slate-800 cursor-pointer group"
+                    >
                       <img
                         src={episode.coverImage}
                         alt={episode.title}
@@ -490,6 +468,11 @@ export const PodcastPage = () => {
                       <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-slate-950/90 text-white font-mono text-[10px] font-black border border-slate-700">
                         EP {episode.number}
                       </span>
+                      {isThisPlaying && (
+                        <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                          <Disc3 className="w-8 h-8 text-[#FF6D00] animate-spin" />
+                        </div>
+                      )}
                     </div>
 
                     {/* Middle: Details */}
@@ -504,8 +487,12 @@ export const PodcastPage = () => {
                         <span className="text-slate-400 font-mono font-medium">{episode.duration}</span>
                       </div>
 
-                      <h4 className="text-base sm:text-lg font-bold text-white leading-snug hover:text-[#FF6D00] transition-colors cursor-pointer"
-                        onClick={() => togglePlay(episode)}
+                      <h4 
+                        className="text-base sm:text-lg font-bold text-white leading-snug hover:text-[#FF6D00] transition-colors cursor-pointer"
+                        onClick={() => {
+                          setFocusedEpisode(episode);
+                          togglePlay(episode);
+                        }}
                       >
                         {episode.title}
                       </h4>
@@ -514,15 +501,34 @@ export const PodcastPage = () => {
                         {episode.summary}
                       </p>
 
-                      <div className="pt-1 flex items-center gap-2 text-xs text-slate-400">
-                        <span className="text-slate-500 text-[11px]">Convidados:</span>
-                        <strong className="text-slate-300 font-semibold">{episode.guests}</strong>
+                      <div className="pt-1 flex flex-wrap items-center gap-3 text-xs text-slate-400">
+                        {episode.guests && (
+                          <div>
+                            <span className="text-slate-500 text-[11px]">Convidados: </span>
+                            <strong className="text-slate-300 font-semibold">{episode.guests}</strong>
+                          </div>
+                        )}
+                        {episode.youtubeUrl && (
+                          <span className="text-[10px] text-red-400 font-bold bg-red-950/30 px-2 py-0.5 rounded border border-red-900/40 flex items-center gap-1">
+                            <Tv className="w-3 h-3" /> Videocast Disponível
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>
 
-                  {/* Right Actions: Play button & Share */}
-                  <div className="flex items-center gap-2.5 shrink-0 self-end md:self-center">
+                  {/* Right Actions: Play button, Video & Share */}
+                  <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
+                    {episode.youtubeUrl && (
+                      <button
+                        onClick={() => openVideoModal(episode)}
+                        className="p-2.5 rounded-xl bg-slate-800 hover:bg-red-600/20 text-red-400 hover:text-red-300 border border-slate-700 hover:border-red-500/40 transition-colors"
+                        title="Assistir gravação do episódio em vídeo"
+                      >
+                        <Tv className="w-4 h-4" />
+                      </button>
+                    )}
+
                     <button
                       onClick={() => handleShare(episode)}
                       className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700 transition-colors"
@@ -532,14 +538,17 @@ export const PodcastPage = () => {
                     </button>
 
                     <button
-                      onClick={() => togglePlay(episode)}
+                      onClick={() => {
+                        setFocusedEpisode(episode);
+                        togglePlay(episode);
+                      }}
                       className={`px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all shadow-xs ${
-                        isCurrentPlaying
+                        isThisPlaying
                           ? 'bg-slate-800 text-[#FF6D00] border border-[#FF6D00]'
                           : 'bg-[#FF6D00] hover:bg-[#E65100] text-white hover:scale-102'
                       }`}
                     >
-                      {isCurrentPlaying ? (
+                      {isThisPlaying ? (
                         <>
                           <Pause className="w-4 h-4 fill-current" />
                           <span>Pausar</span>

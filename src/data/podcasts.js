@@ -30,6 +30,8 @@ export const PODCAST_EPISODES = [
     category: 'Oktoberfest & Shows',
     coverImage: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop',
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    youtubeUrl: 'https://www.youtube.com/watch?v=fJ9rUzIMcZQ',
+    spotifyUrl: 'https://open.spotify.com',
     topics: [
       'Estrutura inédita da Arena de Shows Nacionais',
       'Mais de 40 estilos de chopp artesanal e industrial',
@@ -50,6 +52,8 @@ export const PODCAST_EPISODES = [
     category: 'Roteiros & Lazer',
     coverImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop',
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+    youtubeUrl: 'https://www.youtube.com/watch?v=fJ9rUzIMcZQ',
+    spotifyUrl: 'https://open.spotify.com',
     topics: [
       'Pista sinalizada de 6 km e sua manutenção',
       'Roda de chimarrão e encontro comunitário nos finais de semana',
@@ -70,6 +74,8 @@ export const PODCAST_EPISODES = [
     category: 'Região & Ecoturismo',
     coverImage: 'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?q=80&w=800&auto=format&fit=crop',
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+    youtubeUrl: 'https://www.youtube.com/watch?v=fJ9rUzIMcZQ',
+    spotifyUrl: 'https://open.spotify.com',
     topics: [
       'Segredos das cucas premiadas de Vera Cruz',
       'As cachoeiras e trilhas ecológicas de Ferraz',
@@ -90,6 +96,8 @@ export const PODCAST_EPISODES = [
     category: 'Gastronomia & Cerveja',
     coverImage: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=800&auto=format&fit=crop',
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+    youtubeUrl: 'https://www.youtube.com/watch?v=fJ9rUzIMcZQ',
+    spotifyUrl: 'https://open.spotify.com',
     topics: [
       'A premiação no World Beer Cup e festivais nacionais',
       'Harmonização de chopp artesanal com queijos e charcutaria colonial',
@@ -110,6 +118,8 @@ export const PODCAST_EPISODES = [
     category: 'Cinema & Cultura',
     coverImage: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=800&auto=format&fit=crop',
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+    youtubeUrl: 'https://www.youtube.com/watch?v=fJ9rUzIMcZQ',
+    spotifyUrl: 'https://open.spotify.com',
     topics: [
       'A evolução do Festival de Cinema de Santa Cruz',
       'Mostra de filmes nacionais e debate com grandes atores',
