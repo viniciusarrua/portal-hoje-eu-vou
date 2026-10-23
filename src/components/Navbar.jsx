@@ -9,6 +9,7 @@ import {
   X, 
   Plus, 
   ChevronDown, 
+  ChevronRight, 
   LayoutDashboard,
   ShoppingBag,
   Sparkles,
@@ -20,103 +21,55 @@ import {
   Trophy,
   Activity,
   HeartHandshake,
-  Presentation,
-  Utensils,
-  Coffee,
-  Ticket,
-  MapPin,
-  Trees,
-  Compass,
-  Info,
-  Radio,
-  Building2,
-  Bed,
-  Heart
+  Presentation
 } from 'lucide-react';
 
 export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openMobileSection, setOpenMobileSection] = useState(null);
-  const [activeDropdown, setActiveDropdown] = useState(null);
+  const [mobileAgendaOpen, setMobileAgendaOpen] = useState(true);
+  const [isAgendaDropdownOpen, setIsAgendaDropdownOpen] = useState(false);
   const [isSearchDropdownOpen, setIsSearchDropdownOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
   const searchInputRef = useRef(null);
   const searchDropdownRef = useRef(null);
-  const dropdownTimeoutRef = useRef(null);
+  const agendaDropdownRef = useRef(null);
+  const agendaTimeoutRef = useRef(null);
 
   const { activeBrandId } = useBranding();
   const location = useLocation();
   const navigate = useNavigate();
 
-  // MODELO 1: VIBE & INTENÇÃO - Estrutura dos Menus de Experiência
-  const vibeNavigation = [
-    {
-      id: 'celebrar',
-      label: 'Celebrar',
-      path: '/agenda?cat=show',
-      desc: 'Shows, Festivais & Rolê',
-      subItems: [
-        { name: 'Música & Shows', path: '/agenda?cat=show', icon: Music, desc: 'Apresentações ao vivo e festivais' },
-        { name: 'Cervejarias & Taprooms', path: '/gastronomia', icon: Beer, desc: 'Rota cervejeira de Santa Cruz' },
-        { name: 'Rolê Free (Gratuitos)', path: '/agenda?cat=gratuitos', icon: Gift, desc: 'Programações 100% abertas ao público' },
-        { name: 'Oktoberfest & Tradição', path: '/categorias/oktoberfest-tradicao', icon: Sparkles, desc: 'A maior festa alemã do RS' }
-      ]
-    },
-    {
-      id: 'saborear',
-      label: 'Saborear',
-      path: '/gastronomia',
-      desc: 'Gastronomia & Cupons',
-      subItems: [
-        { name: 'Restaurantes & Almoço', path: '/gastronomia', icon: Utensils, desc: 'Culinária alemã, bistrôs e parrillas' },
-        { name: 'Cafés do Túnel Verde', path: '/o-que-fazer', icon: Coffee, desc: 'Passeio gastronômico na Marechal' },
-        { name: 'Cupons VIP de Clientes', path: '/estabelecimentos', icon: Ticket, desc: 'Descontos exclusivos em parceiros' }
-      ]
-    },
-    {
-      id: 'movimentar',
-      label: 'Movimentar',
-      path: '/saude',
-      desc: 'Saúde, Fitness & Corridas',
-      subItems: [
-        { name: 'Guia de Saúde & Academias', path: '/saude', icon: Activity, desc: 'Musculação, crossfit e pilates' },
-        { name: 'Corridas de Rua & Rústicas', path: '/agenda?cat=esportes', icon: Trophy, desc: 'Meia Maratona e corridas noturnas' },
-        { name: 'Circuito Lago Dourado', path: '/pontos-turisticos', icon: Compass, desc: 'Pista de caminhada e ciclismo' }
-      ]
-    },
-    {
-      id: 'contemplar',
-      label: 'Contemplar',
-      path: '/pontos-turisticos',
-      desc: 'Teatro, Cultura & Turismo',
-      subItems: [
-        { name: 'Teatro Mauá & Espetáculos', path: '/teatro', icon: Drama, desc: 'Peças teatrais e comédia' },
-        { name: 'Pontos Turísticos', path: '/pontos-turisticos', icon: MapPin, desc: 'Túnel Verde, Catedral e parques' },
-        { name: 'Cinema & Filmes em Cartaz', path: '/cinema', icon: Film, desc: 'Programação de cinema da cidade' },
-        { name: 'Roteiro de Vera Cruz', path: '/turismo', icon: Trees, desc: 'Atrações da cidade vizinha' }
-      ]
-    },
-    {
-      id: 'inspirar',
-      label: 'Inspirar',
-      path: '/agenda?cat=palestras',
-      desc: 'Palestras & Causas Sociais',
-      subItems: [
-        { name: 'Palestras & Workshops (Lúcia Helena Galvão)', path: '/agenda?cat=palestras', icon: Presentation, desc: 'Case Respira Comunicação no Teatro Mauá' },
-        { name: 'Ações Sociais & Solidariedade', path: '/agenda?cat=acoes-sociais', icon: HeartHandshake, desc: 'Doação de sangue, Copame e voluntariado' }
-      ]
-    }
+  // Dropdown items for "Agenda"
+  const agendaSubItems = [
+    { name: 'Todos os Eventos', path: '/agenda', icon: Sparkles, desc: 'Programação completa da região' },
+    { name: 'Música & Shows', path: '/agenda?cat=show', icon: Music, desc: 'Apresentações e bandas ao vivo' },
+    { name: 'Esportes & Corridas', path: '/agenda?cat=esportes', icon: Trophy, desc: 'Corridas de rua, rústicas e maratonas' },
+    { name: 'Palestras & Workshops', path: '/agenda?cat=palestras', icon: Presentation, desc: 'Negócios e desenvolvimento pessoal' },
+    { name: 'Ações Sociais & Doações', path: '/agenda?cat=acoes-sociais', icon: HeartHandshake, desc: 'Doação de sangue e causas solidárias' },
+    { name: 'Cinema & Filmes em Cartaz', path: '/cinema', icon: Film, desc: 'Lançamentos e salas de cinema' },
+    { name: 'Teatro & Stand Up', path: '/teatro', icon: Drama, desc: 'Peças, comédia e palcos' },
+    { name: 'Oktoberfest & Tradição', path: '/categorias/oktoberfest-tradicao', icon: Beer, desc: 'A maior festa alemã do RS' },
+    { name: 'Rolê Free (Gratuitos)', path: '/agenda?cat=gratuitos', icon: Gift, desc: 'Eventos 100% gratuitos' },
+  ];
+
+  // Main navigation items
+  const mainNavItems = [
+    { name: 'Pontos Turísticos', path: '/pontos-turisticos' },
+    { name: 'Gastronomia', path: '/gastronomia' },
+    { name: 'Saúde', path: '/saude' },
+    { name: 'Estadia', path: '/estadia' },
+    { name: 'Podcast', path: '/podcast' },
+    { name: 'Anuncie Aqui', path: '/anuncie' },
   ];
 
   const quickSearchTags = [
-    { label: 'Lúcia Helena Galvão', query: 'lucia' },
     { label: 'Shows', query: 'show' },
-    { label: 'Academias', query: 'academia' },
     { label: 'Oktoberfest', query: 'oktoberfest' },
-    { label: 'Hotéis', query: 'hotel' },
+    { label: 'Hotéis & Airbnb', query: 'hotel' },
+    { label: 'Stand Up', query: 'comedia' },
     { label: 'Lago Dourado', query: 'lago' },
-    { label: 'Teatro', query: 'teatro' },
+    { label: 'Cinema', query: 'cinema' },
     { label: 'Gratuito', query: 'gratuito' }
   ];
 
@@ -126,122 +79,147 @@ export const Navbar = () => {
       return location.pathname === pathname && location.search.includes(search);
     }
     if (path === '/') return location.pathname === '/';
-    return location.pathname === path || location.pathname.startsWith(path + '/');
+    return location.pathname.startsWith(path);
   };
 
-  const handleDropdownEnter = (id) => {
-    if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
-    setActiveDropdown(id);
+  const isAgendaActive = () => {
+    return (
+      location.pathname === '/agenda' ||
+      location.pathname === '/cinema' ||
+      location.pathname === '/teatro' ||
+      location.pathname.startsWith('/categorias/oktoberfest') ||
+      location.pathname.startsWith('/evento/')
+    );
   };
 
-  const handleDropdownLeave = () => {
-    dropdownTimeoutRef.current = setTimeout(() => {
-      setActiveDropdown(null);
-    }, 200);
+  // Agenda Dropdown hover helpers
+  const handleAgendaMouseEnter = () => {
+    if (agendaTimeoutRef.current) clearTimeout(agendaTimeoutRef.current);
+    setIsAgendaDropdownOpen(true);
   };
 
-  const handleToggleSearch = () => {
-    setIsSearchDropdownOpen(!isSearchDropdownOpen);
-    if (!isSearchDropdownOpen) {
-      setTimeout(() => {
-        searchInputRef.current?.focus();
-      }, 100);
-    }
+  const handleAgendaMouseLeave = () => {
+    agendaTimeoutRef.current = setTimeout(() => {
+      setIsAgendaDropdownOpen(false);
+    }, 150);
   };
 
+  // Search submit
   const handleSearchSubmit = (e) => {
-    e.preventDefault();
+    if (e) e.preventDefault();
     if (searchTerm.trim()) {
       navigate(`/agenda?q=${encodeURIComponent(searchTerm.trim())}`);
       setIsSearchDropdownOpen(false);
-      setMobileMenuOpen(false);
       setSearchTerm('');
     }
   };
 
-  const handleTagClick = (tag) => {
-    navigate(`/agenda?q=${encodeURIComponent(tag)}`);
+  const handleTagClick = (tagQuery) => {
+    navigate(`/agenda?q=${encodeURIComponent(tagQuery)}`);
     setIsSearchDropdownOpen(false);
-    setMobileMenuOpen(false);
+    setSearchTerm('');
   };
 
-  // Close search popover on outside click
+  // Toggle search dropdown
+  const handleToggleSearch = () => {
+    setIsSearchDropdownOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setTimeout(() => {
+          if (searchInputRef.current) searchInputRef.current.focus();
+        }, 50);
+      }
+      return next;
+    });
+  };
+
+  // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (searchDropdownRef.current && !searchDropdownRef.current.contains(event.target)) {
         setIsSearchDropdownOpen(false);
       }
+      if (agendaDropdownRef.current && !agendaDropdownRef.current.contains(event.target)) {
+        setIsAgendaDropdownOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, []);
 
-  // Close menus on route change
+  // Close on route change
   useEffect(() => {
     setIsSearchDropdownOpen(false);
-    setActiveDropdown(null);
+    setIsAgendaDropdownOpen(false);
     setMobileMenuOpen(false);
   }, [location.pathname, location.search]);
 
   return (
     <header className="w-full sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs transition-all">
       
-      {/* 1. ANDAR SUPERIOR: BARRA UTILITÁRIA, INSTITUCIONAL & B2B */}
-      <div className="bg-[#0B0F19] text-white py-2 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80 text-xs">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 flex-wrap">
+      {/* 1. Top Ribbon: City Badge, Live Weather & Agência Respira Branding */}
+      <div className="bg-[#0B0F19] text-white py-2.5 sm:py-3 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           
-          {/* Esquerda: Região & Previsão do Tempo */}
-          <div className="flex items-center gap-3">
+          {/* Left: City Badge & Live Weather Pill */}
+          <div className="flex items-center gap-2.5 sm:gap-3 text-xs flex-wrap">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#FF6D00] animate-pulse shrink-0" />
-              <span className="font-extrabold text-white tracking-wider uppercase text-[11px]">
-                Santa Cruz do Sul &amp; Vera Cruz
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FF6D00] animate-pulse shrink-0" />
+              <span className="font-extrabold text-white tracking-wider uppercase text-[11px] sm:text-xs">
+                SANTA CRUZ DO SUL, VERA CRUZ &amp; REGIÃO
               </span>
             </div>
             
             <NavbarWeatherPill />
           </div>
 
-          {/* Direita: Links Utilitários + B2B "Meu Negócio / Anuncie" */}
-          <div className="flex items-center gap-4 sm:gap-5 shrink-0 text-slate-300 font-medium">
+          {/* Right: Utility Links, Agency Signature & Admin Link */}
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             <Link
               to="/sobre"
-              className="hover:text-white transition-colors text-[11.5px] hidden md:inline"
+              className="text-slate-300 hover:text-white transition-colors text-[11px] font-medium hidden md:inline"
             >
               Sobre o Portal
             </Link>
 
             <Link
               to="/informacoes-uteis"
-              className="hover:text-white transition-colors text-[11.5px] hidden sm:inline"
+              className="text-slate-300 hover:text-white transition-colors text-[11px] font-medium hidden sm:inline"
             >
               Informações Úteis
             </Link>
 
-            <Link
-              to="/podcast"
-              className="hover:text-white transition-colors text-[11.5px] hidden sm:inline"
-            >
-              Podcast
-            </Link>
-
             <span className="text-slate-800 hidden sm:inline">|</span>
 
-            {/* B2B Meu Negócio no Portal */}
-            <Link
-              to="/anuncie"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/35 text-orange-400 hover:text-orange-300 text-[11px] font-bold transition-all shadow-xs"
-            >
-              <Building2 className="w-3 h-3 text-[#FF6D00]" />
-              <span>Anuncie Seu Negócio</span>
-            </Link>
+            <div className="flex items-center gap-2 sm:gap-2.5">
+              <span className="text-slate-300 text-[11px] sm:text-xs font-medium tracking-wide">
+                Criação e Gestão:
+              </span>
+              <a
+                href="https://respiracomunicacao.com.br"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center hover:opacity-85 transition-opacity"
+                title="Respira Comunicação - Criação e Gestão Oficial"
+              >
+                <img
+                  src="/respira-logo.svg"
+                  alt="Respira Comunicação"
+                  className="h-6 sm:h-7 w-auto object-contain hover:scale-105 transition-transform"
+                />
+              </a>
+            </div>
+
+            <span className="text-slate-800 hidden xs:inline">|</span>
 
             <Link
               to="/admin"
-              className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors text-[11px] font-semibold"
+              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors text-xs font-semibold"
               title="Acesso Gestão Respira"
             >
-              <LayoutDashboard className="w-3 h-3 text-[#FF6D00]" />
+              <LayoutDashboard className="w-3.5 h-3.5 text-[#FF6D00]" />
               <span className="hidden xs:inline">Painel</span>
             </Link>
           </div>
@@ -249,124 +227,111 @@ export const Navbar = () => {
         </div>
       </div>
 
-      {/* 2. ANDAR PRINCIPAL: MENU DE NAVEGAÇÃO DE EXPERIÊNCIA (MODELO 1) */}
+      {/* 2. Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 sm:h-20 gap-4">
+        <div className="flex items-center justify-between h-20 gap-4">
           
-          {/* Esquerda: Logo Oficial Hoje Eu Vou */}
+          {/* Left: Brand Logo */}
           <Link to="/" className="shrink-0 flex items-center group py-1" title="Ir para o Início">
             <BrandLogo brandId={activeBrandId} variant="compact" />
           </Link>
 
-          {/* Centro: Navegação por Vibe & Intenção */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+          {/* Center: Desktop Nav Links */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             
-            {/* 2.1 AGENDA PRINCIPAL (Acesso direto à grade cronológica) */}
-            <Link
-              to="/agenda"
-              className={`px-3 py-2 rounded-xl text-[13.5px] transition-all font-extrabold flex items-center gap-1.5 ${
-                location.pathname === '/agenda'
-                  ? 'text-white bg-[#FF6D00] shadow-sm'
-                  : 'text-slate-800 hover:text-[#FF6D00] hover:bg-orange-50/70'
-              }`}
+            {/* 2.1 Agenda with Dropdown Menu */}
+            <div 
+              className="relative"
+              ref={agendaDropdownRef}
+              onMouseEnter={handleAgendaMouseEnter}
+              onMouseLeave={handleAgendaMouseLeave}
             >
-              <Sparkles className="w-4 h-4" />
-              <span>Agenda</span>
-            </Link>
+              <button
+                type="button"
+                onClick={() => setIsAgendaDropdownOpen(!isAgendaDropdownOpen)}
+                className={`px-3 py-2 rounded-xl text-[13.5px] transition-all flex items-center gap-1 font-semibold ${
+                  isAgendaActive()
+                    ? 'text-[#FF6D00] font-bold bg-orange-50/80 shadow-2xs'
+                    : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/70'
+                }`}
+              >
+                <span>Agenda</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isAgendaDropdownOpen ? 'rotate-180 text-[#FF6D00]' : 'text-slate-400'}`} />
+              </button>
 
-            {/* 2.2 MENUS DE VIBE (Celebrar, Saborear, Movimentar, Contemplar, Inspirar) */}
-            {vibeNavigation.map((vibe) => {
-              const isOpen = activeDropdown === vibe.id;
-              const isCurrentActive = vibe.subItems.some(sub => isActive(sub.path));
-
-              return (
-                <div
-                  key={vibe.id}
-                  className="relative"
-                  onMouseEnter={() => handleDropdownEnter(vibe.id)}
-                  onMouseLeave={handleDropdownLeave}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setActiveDropdown(isOpen ? null : vibe.id)}
-                    className={`px-3 py-2 rounded-xl text-[13.5px] transition-all flex items-center gap-1 font-bold ${
-                      isCurrentActive
-                        ? 'text-[#FF6D00] bg-orange-50/80 shadow-2xs'
-                        : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/70'
-                    }`}
-                  >
-                    <span>{vibe.label}</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#FF6D00]' : 'text-slate-400'}`} />
-                  </button>
-
-                  {/* Dropdown Card */}
-                  {isOpen && (
-                    <div className="absolute left-0 top-full mt-1.5 w-76 bg-white rounded-2xl border border-slate-200 shadow-xl p-2 z-50 animate-fadeIn space-y-1">
-                      <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 flex items-center justify-between">
-                        <span>{vibe.desc}</span>
-                      </div>
-                      
-                      {vibe.subItems.map((sub) => {
-                        const IconComp = sub.icon;
-                        const active = isActive(sub.path);
-                        return (
-                          <Link
-                            key={sub.name}
-                            to={sub.path}
-                            onClick={() => setActiveDropdown(null)}
-                            className={`flex items-start gap-3 p-2.5 rounded-xl transition-colors group ${
-                              active 
-                                ? 'bg-orange-50/80 text-[#FF6D00]' 
-                                : 'hover:bg-slate-50 text-slate-700'
-                            }`}
-                          >
-                            <div className={`p-2 rounded-lg shrink-0 transition-colors ${
-                              active 
-                                ? 'bg-[#FF6D00] text-white' 
-                                : 'bg-slate-100 group-hover:bg-orange-100/80 text-slate-700 group-hover:text-[#FF6D00]'
-                            }`}>
-                              <IconComp className="w-4 h-4" />
-                            </div>
-                            <div className="min-w-0">
-                              <span className="text-xs font-bold block leading-snug group-hover:text-slate-950">
-                                {sub.name}
-                              </span>
-                              <span className="text-[11px] text-slate-400 block truncate">
-                                {sub.desc}
-                              </span>
-                            </div>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  )}
+              {/* Agenda Floating Dropdown Card */}
+              {isAgendaDropdownOpen && (
+                <div className="absolute left-0 top-full mt-1.5 w-72 bg-white rounded-2xl border border-slate-200 shadow-xl p-2 z-50 animate-fadeIn space-y-1">
+                  <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                    Categorias da Agenda
+                  </div>
+                  {agendaSubItems.map((item) => {
+                    const active = isActive(item.path);
+                    const IconComponent = item.icon;
+                    return (
+                      <Link
+                        key={item.name}
+                        to={item.path}
+                        onClick={() => setIsAgendaDropdownOpen(false)}
+                        className={`flex items-start gap-3 p-2.5 rounded-xl transition-colors group ${
+                          active 
+                            ? 'bg-orange-50/80 text-[#FF6D00]' 
+                            : 'hover:bg-slate-50 text-slate-700'
+                        }`}
+                      >
+                        <div className={`p-2 rounded-lg shrink-0 transition-colors ${
+                          active 
+                            ? 'bg-[#FF6D00] text-white' 
+                            : 'bg-slate-100 group-hover:bg-orange-100/80 text-slate-700 group-hover:text-[#FF6D00]'
+                        }`}>
+                          <IconComponent className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="text-xs font-bold block leading-snug group-hover:text-slate-950">
+                            {item.name}
+                          </span>
+                          <span className="text-[11px] text-slate-400 block truncate">
+                            {item.desc}
+                          </span>
+                        </div>
+                      </Link>
+                    );
+                  })}
                 </div>
+              )}
+            </div>
+
+            {/* 2.2 Other Main Nav Items */}
+            {mainNavItems.map((link) => {
+              const active = isActive(link.path);
+              return (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  className={`px-3 py-2 rounded-xl text-[13.5px] transition-all relative whitespace-nowrap ${
+                    active
+                      ? 'text-[#FF6D00] font-bold bg-orange-50/80 shadow-2xs'
+                      : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/70 font-semibold'
+                  }`}
+                >
+                  <span>{link.name}</span>
+                  {active && (
+                    <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#FF6D00] rounded-full" />
+                  )}
+                </Link>
               );
             })}
-
-            {/* 2.3 ONDE FICAR (Hospedagem & Hotéis) */}
-            <Link
-              to="/hospedagens"
-              className={`px-3 py-2 rounded-xl text-[13.5px] transition-all font-bold ${
-                isActive('/hospedagens') || isActive('/estadia')
-                  ? 'text-[#FF6D00] bg-orange-50/80 shadow-2xs'
-                  : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/70'
-              }`}
-            >
-              Onde Ficar
-            </Link>
-
           </nav>
 
-          {/* Direita: Busca, Loja e Botão Divulgar Evento */}
+          {/* Right Action Icons: Search Dropdown, Store Icon, Divulgar Evento CTA */}
           <div className="flex items-center gap-2 sm:gap-2.5">
             
-            {/* Popover de Busca Rápida */}
+            {/* Search Dropdown Trigger & Popover */}
             <div className="relative" ref={searchDropdownRef}>
               <button
                 type="button"
                 onClick={handleToggleSearch}
-                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border transition-all flex items-center justify-center shadow-2xs ${
+                className={`w-10 h-10 rounded-full border transition-all flex items-center justify-center shadow-2xs ${
                   isSearchDropdownOpen
                     ? 'bg-slate-900 text-white border-slate-900'
                     : 'bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-[#FF6D00] border-slate-200 hover:border-orange-200'
@@ -382,7 +347,7 @@ export const Navbar = () => {
                 <div className="absolute right-0 top-full mt-2 w-72 sm:w-88 bg-white border border-slate-200 rounded-2xl shadow-xl p-4 z-50 animate-fadeIn space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                      O que você quer fazer hoje?
+                      O que você procura hoje?
                     </span>
                     <button
                       type="button"
@@ -401,7 +366,7 @@ export const Navbar = () => {
                       type="text"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      placeholder="Buscar shows, palestras, bares, teatros..."
+                      placeholder="Buscar shows, filmes, bares, locais..."
                       className="w-full pl-9 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6D00] focus:bg-white shadow-inner transition-all"
                       onKeyDown={(e) => {
                         if (e.key === 'Escape') setIsSearchDropdownOpen(false);
@@ -440,7 +405,7 @@ export const Navbar = () => {
               )}
             </div>
 
-            {/* Loja Oficial Hoje Eu Vou */}
+            {/* Official Store Link / Icon */}
             <Link
               to="/loja"
               className={`relative flex items-center gap-1.5 px-3 py-2 rounded-full border transition-all shadow-2xs ${
@@ -452,13 +417,14 @@ export const Navbar = () => {
             >
               <ShoppingBag className="w-4 h-4 shrink-0" />
               <span className="text-xs font-bold hidden sm:inline">Loja</span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6D00] sm:hidden" />
             </Link>
 
-            {/* Botão de Destaque: Divulgar Evento */}
+            {/* CTA Button: Divulgar Evento */}
             <Link
               to="/cadastrar-evento"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-bold tracking-wide shadow-xs shrink-0 transition-all hover:scale-[1.02]"
-              title="Cadastre seu show, evento ou espetáculo no portal"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl btn-flame text-xs font-bold tracking-wide shadow-xs shrink-0"
+              title="Cadastre seu show ou programação gratuitamente"
             >
               <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>Divulgar Evento</span>
@@ -478,136 +444,142 @@ export const Navbar = () => {
         </div>
       </div>
 
-      {/* 3. MENU MOBILE EXPANSÍVEL (RESPONSIVO & COMPLETO) */}
+      {/* 3. Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-t border-slate-200 p-5 space-y-4 shadow-xl animate-fade-in max-h-[85vh] overflow-y-auto">
           
-          {/* Mobile Search Input */}
+          {/* Mobile Search Bar */}
           <form onSubmit={handleSearchSubmit} className="relative flex items-center">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Buscar shows, palestras, bares..."
+              placeholder="Buscar shows, filmes, locais..."
               className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium placeholder:text-slate-400 focus:outline-none focus:border-[#FF6D00]"
             />
           </form>
 
-          {/* Botão Principal Agenda */}
-          <Link
-            to="/agenda"
-            onClick={() => setMobileMenuOpen(false)}
-            className="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#FF6D00] text-white font-extrabold text-sm shadow-sm"
-          >
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4" />
-              <span>Ver Agenda Completa</span>
-            </div>
-            <span className="text-xs uppercase font-mono bg-white/20 px-2 py-0.5 rounded">Todos</span>
-          </Link>
+          {/* Agenda Accordion */}
+          <div className="border border-slate-200 rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setMobileAgendaOpen(!mobileAgendaOpen)}
+              className="w-full flex items-center justify-between p-3.5 bg-slate-50 font-bold text-sm text-slate-900"
+            >
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#FF6D00]" />
+                <span>Agenda de Eventos</span>
+              </div>
+              <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${mobileAgendaOpen ? 'rotate-180' : ''}`} />
+            </button>
 
-          {/* Accordions de Vibe Mobile */}
-          <div className="space-y-2">
-            {vibeNavigation.map((vibe) => {
-              const isOpen = openMobileSection === vibe.id;
-              return (
-                <div key={vibe.id} className="border border-slate-200 rounded-xl overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setOpenMobileSection(isOpen ? null : vibe.id)}
-                    className="w-full flex items-center justify-between p-3 bg-slate-50 text-xs font-bold text-slate-800"
+            {mobileAgendaOpen && (
+              <div className="p-2 space-y-1 bg-white border-t border-slate-100">
+                {agendaSubItems.map((sub) => (
+                  <Link
+                    key={sub.name}
+                    to={sub.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
+                      isActive(sub.path)
+                        ? 'text-[#FF6D00] bg-orange-50 font-bold'
+                        : 'text-slate-700 hover:bg-slate-50'
+                    }`}
                   >
-                    <span>{vibe.label} ({vibe.desc})</span>
-                    <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-                  </button>
-
-                  {isOpen && (
-                    <div className="p-2 bg-white space-y-1 border-t border-slate-100">
-                      {vibe.subItems.map((sub) => {
-                        const IconComp = sub.icon;
-                        return (
-                          <Link
-                            key={sub.name}
-                            to={sub.path}
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="flex items-center gap-2.5 p-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-[#FF6D00] hover:bg-orange-50/60"
-                          >
-                            <IconComp className="w-4 h-4 text-[#FF6D00] shrink-0" />
-                            <span>{sub.name}</span>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                    <span>{sub.name}</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* Links Institucionais Mobile */}
-          <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs font-bold text-slate-700">
-            <Link
-              to="/hospedagens"
-              onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 flex items-center gap-2"
-            >
-              <Bed className="w-4 h-4 text-[#FF6D00]" />
-              <span>Onde Ficar</span>
-            </Link>
+          {/* Direct Nav links */}
+          <div className="space-y-1">
+            {mainNavItems.map((link) => (
+              <Link
+                key={link.name}
+                to={link.path}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm transition-colors ${
+                  isActive(link.path)
+                    ? 'text-[#FF6D00] bg-orange-50 font-bold'
+                    : 'text-slate-800 hover:bg-slate-50 font-semibold'
+                }`}
+              >
+                <span>{link.name}</span>
+                <ChevronRight className="w-4 h-4 text-slate-400" />
+              </Link>
+            ))}
 
+            {/* Sobre e Informações Úteis no Mobile */}
             <Link
               to="/sobre"
               onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 flex items-center gap-2"
+              className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm transition-colors ${
+                location.pathname === '/sobre'
+                  ? 'text-[#FF6D00] bg-orange-50 font-bold'
+                  : 'text-slate-800 hover:bg-slate-50 font-semibold'
+              }`}
             >
-              <Info className="w-4 h-4 text-[#FF6D00]" />
               <span>Sobre o Portal</span>
+              <ChevronRight className="w-4 h-4 text-slate-400" />
             </Link>
 
             <Link
               to="/informacoes-uteis"
               onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 flex items-center gap-2"
+              className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm transition-colors ${
+                location.pathname === '/informacoes-uteis'
+                  ? 'text-[#FF6D00] bg-orange-50 font-bold'
+                  : 'text-slate-800 hover:bg-slate-50 font-semibold'
+              }`}
             >
-              <Compass className="w-4 h-4 text-[#FF6D00]" />
               <span>Informações Úteis</span>
+              <ChevronRight className="w-4 h-4 text-slate-400" />
             </Link>
 
+            {/* Official Store in Mobile */}
             <Link
-              to="/podcast"
+              to="/loja"
               onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 flex items-center gap-2"
+              className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm transition-colors ${
+                location.pathname === '/loja'
+                  ? 'text-[#FF6D00] bg-orange-50 font-bold'
+                  : 'text-slate-800 hover:bg-slate-50 font-semibold'
+              }`}
             >
-              <Radio className="w-4 h-4 text-[#FF6D00]" />
-              <span>Podcast</span>
+              <div className="flex items-center gap-2">
+                <ShoppingBag className="w-4 h-4 text-[#FF6D00]" />
+                <span>Loja Oficial da Marca</span>
+              </div>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-white uppercase">
+                Produtos
+              </span>
             </Link>
           </div>
 
-          {/* CTA Mobile */}
-          <div className="pt-2 space-y-2">
+          {/* Action CTAs in Mobile */}
+          <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
             <Link
               to="/cadastrar-evento"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs"
+              className="w-full py-3 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-center text-xs font-bold uppercase tracking-wider shadow-sm transition-colors flex items-center justify-center gap-1.5"
             >
               <Plus className="w-4 h-4" />
-              <span>Cadastrar Evento Gratuitamente</span>
+              <span>Divulgar Meu Evento Grátis</span>
             </Link>
-
             <Link
               to="/anuncie"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-2.5 rounded-xl bg-orange-50 text-[#FF6D00] border border-orange-200 text-xs font-bold flex items-center justify-center gap-2"
+              className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-center text-xs font-semibold uppercase tracking-wider transition-colors"
             >
-              <Building2 className="w-4 h-4" />
-              <span>Anuncie Seu Negócio no Portal</span>
+              Anuncie Aqui • Mídia Kit
             </Link>
           </div>
-
         </div>
       )}
-
     </header>
   );
 };
