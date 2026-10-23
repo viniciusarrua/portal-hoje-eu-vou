@@ -263,7 +263,7 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
   return (
     <section className="relative w-full bg-slate-950 text-white overflow-hidden">
       {/* Main Hero Container */}
-      <div className="relative min-h-[580px] sm:min-h-[640px] lg:min-h-[680px] flex items-center">
+      <div className="relative min-h-[500px] sm:min-h-[640px] lg:min-h-[680px] flex items-center">
         {/* Background Looping Video or Dynamic Motion Canvas */}
         <div className="absolute inset-0 w-full h-full overflow-hidden bg-slate-950">
           
@@ -337,42 +337,42 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
 
         {/* Top Floating Controls - Minimalist sound/pause only for video slides */}
         {!isOnlyImage && (
-          <div className="absolute top-6 right-4 sm:right-8 z-30 flex items-center gap-2">
+          <div className="absolute top-3.5 right-3.5 sm:top-6 sm:right-8 z-30 flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={togglePlay}
-              className="p-2.5 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white transition-all hover:scale-105"
+              className="p-2 sm:p-2.5 rounded-full bg-black/50 hover:bg-black/80 backdrop-blur-md border border-white/20 text-white transition-all hover:scale-105"
               title={isPlaying ? 'Pausar vídeo' : 'Reproduzir vídeo'}
             >
-              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5 fill-current" />}
+              {isPlaying ? <Pause className="w-3.5 sm:w-4 h-3.5 sm:h-4" /> : <Play className="w-3.5 sm:w-4 h-3.5 sm:h-4 ml-0.5 fill-current" />}
             </button>
 
             <button
               onClick={toggleSound}
-              className="p-2.5 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white transition-all hover:scale-105"
+              className="p-2 sm:p-2.5 rounded-full bg-black/50 hover:bg-black/80 backdrop-blur-md border border-white/20 text-white transition-all hover:scale-105"
               title={isMuted ? 'Ativar som' : 'Silenciar som'}
             >
-              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#FF6D00]" />}
+              {isMuted ? <VolumeX className="w-3.5 sm:w-4 h-3.5 sm:h-4" /> : <Volume2 className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#FF6D00]" />}
             </button>
           </div>
         )}
 
         {/* Content Box */}
-        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
-          <div className="max-w-3xl space-y-5 animate-fade-in">
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-20 lg:py-24 w-full">
+          <div className="max-w-3xl space-y-3 sm:space-y-5 animate-fade-in">
             {/* Category Pill + City */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-white/15 backdrop-blur-md border border-white/20 text-[#FF6D00]">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+              <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-wider uppercase bg-white/15 backdrop-blur-md border border-white/20 text-[#FF6D00]">
                 {currentSlide.category}
               </span>
               <span className="text-white/40">•</span>
-              <span className="text-xs font-semibold text-white/90 flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#FF6D00]" />
+              <span className="text-[11px] sm:text-xs font-semibold text-white/90 flex items-center gap-1">
+                <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FF6D00]" />
                 {currentSlide.tagCity}
               </span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-snug sm:leading-tight">
               {currentSlide.title}{' '}
               <span className="font-sans font-light tracking-wide text-[#FF6D00]">
                 {currentSlide.titleAccent}
@@ -380,16 +380,16 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-sm sm:text-base md:text-lg text-slate-200 font-normal leading-relaxed max-w-2xl font-body">
+            <p className="text-xs sm:text-base text-slate-200/90 font-normal leading-relaxed max-w-2xl font-body line-clamp-3 sm:line-clamp-none">
               {currentSlide.subtitle}
             </p>
 
             {/* CTAs */}
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
               {currentSlide.primaryCta && (
                 <Link
                   to={currentSlide.primaryCta.url}
-                  className="btn-flame px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-lg flex items-center gap-2 group"
+                  className="btn-flame w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all shadow-lg flex items-center justify-center gap-2 group"
                 >
                   <span>{currentSlide.primaryCta.text}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -403,7 +403,7 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
                       href={currentSlide.secondaryCta.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-bold transition-all flex items-center gap-2 hover:border-emerald-400"
+                      className="w-full sm:w-auto px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 hover:border-emerald-400"
                     >
                       <WhatsAppIcon className="w-4 h-4 fill-current text-emerald-400" />
                       <span>{currentSlide.secondaryCta.text}</span>
@@ -411,7 +411,7 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
                   ) : currentSlide.secondaryCta.action === 'videoTeaser' ? (
                     <button
                       onClick={() => onPlayVideo && onPlayVideo(currentSlide.secondaryCta.videoId, currentSlide.title)}
-                      className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-bold transition-all flex items-center gap-2"
+                      className="w-full sm:w-auto px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2"
                     >
                       <Play className="w-3.5 h-3.5 fill-current text-amber-400" />
                       <span>{currentSlide.secondaryCta.text}</span>
@@ -419,7 +419,7 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
                   ) : (
                     <Link
                       to={currentSlide.secondaryCta.url}
-                      className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-bold transition-all"
+                      className="w-full sm:w-auto px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-bold transition-all text-center"
                     >
                       {currentSlide.secondaryCta.text}
                     </Link>
@@ -430,7 +430,7 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
 
             {/* Commercial / Sponsor Signature */}
             {currentSlide.sponsorTag && (
-              <div className="pt-2 text-[11px] text-slate-400 font-medium flex items-center gap-2">
+              <div className="pt-1 text-[10px] sm:text-[11px] text-slate-400 font-medium flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                 <span>{currentSlide.sponsorTag}</span>
               </div>

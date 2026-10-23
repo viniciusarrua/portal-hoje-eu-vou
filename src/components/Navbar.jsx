@@ -162,15 +162,16 @@ export const Navbar = () => {
     <header className="w-full sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs transition-all">
       
       {/* 1. Top Ribbon: City Badge, Live Weather & Agência Respira Branding */}
-      <div className="bg-[#0B0F19] text-white py-2.5 sm:py-3 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div className="bg-[#0B0F19] text-white py-2 sm:py-2.5 px-3 sm:px-6 lg:px-8 border-b border-slate-800/80">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           
           {/* Left: City Badge & Live Weather Pill */}
-          <div className="flex items-center gap-2.5 sm:gap-3 text-xs flex-wrap">
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF6D00] animate-pulse shrink-0" />
-              <span className="font-extrabold text-white tracking-wider uppercase text-[11px] sm:text-xs">
-                SANTA CRUZ DO SUL, VERA CRUZ &amp; REGIÃO
+          <div className="flex items-center gap-2 sm:gap-3 text-xs shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FF6D00] animate-pulse shrink-0" />
+              <span className="font-extrabold text-white tracking-wider uppercase text-[10px] sm:text-xs">
+                <span className="hidden sm:inline">SANTA CRUZ DO SUL, VERA CRUZ &amp; REGIÃO</span>
+                <span className="sm:hidden">SANTA CRUZ DO SUL</span>
               </span>
             </div>
             
@@ -180,7 +181,7 @@ export const Navbar = () => {
           {/* Right: Social Media, Utility Links, Agency Signature & Admin Link */}
           <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             {/* Redes Sociais Oficiais */}
-            <div className="flex items-center gap-1.5 border-r border-slate-800 pr-2 sm:pr-3">
+            <div className="flex items-center gap-1.5 sm:border-r sm:border-slate-800 sm:pr-3">
               <a
                 href="https://instagram.com/respiracomunicacao"
                 target="_blank"
@@ -226,7 +227,8 @@ export const Navbar = () => {
 
             <span className="text-slate-800 hidden sm:inline">|</span>
 
-            <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Criação e Gestão (Oculto no mobile para eliminar poluição visual) */}
+            <div className="hidden sm:flex items-center gap-2 sm:gap-2.5">
               <span className="text-slate-300 text-[11px] sm:text-xs font-medium tracking-wide">
                 Criação e Gestão:
               </span>
@@ -245,15 +247,15 @@ export const Navbar = () => {
               </a>
             </div>
 
-            <span className="text-slate-800 hidden xs:inline">|</span>
+            <span className="text-slate-800 hidden sm:inline">|</span>
 
             <Link
               to="/admin"
-              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors text-xs font-semibold"
+              className="hidden sm:inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors text-xs font-semibold"
               title="Acesso Gestão Respira"
             >
               <LayoutDashboard className="w-3.5 h-3.5 text-[#FF6D00]" />
-              <span className="hidden xs:inline">Painel</span>
+              <span>Painel</span>
             </Link>
           </div>
 
@@ -262,7 +264,7 @@ export const Navbar = () => {
 
       {/* 2. Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-4">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-4">
           
           {/* Left: Brand Logo */}
           <Link to="/" className="shrink-0 flex items-center group py-1" title="Ir para o Início">
