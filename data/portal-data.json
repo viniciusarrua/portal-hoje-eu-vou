@@ -118,7 +118,7 @@
       "city": "Santa Cruz do Sul",
       "category": "Oktoberfest & Shows",
       "coverImage": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop",
-      "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      "audioUrl": "blob:https://forbes-jewel-affects-consumer.trycloudflare.com/22462a96-b46b-4ec8-a465-fd5403d5471b",
       "youtubeUrl": "https://www.youtube.com/watch?v=fJ9rUzIMcZQ",
       "spotifyUrl": "https://open.spotify.com",
       "topics": [
@@ -127,7 +127,10 @@
         "Desfiles alegóricos no Túnel Verde",
         "Segurança e acessibilidade no Parque da Oktoberfest"
       ],
-      "isFeatured": true
+      "isFeatured": true,
+      "videoUrl": "",
+      "mediaType": "audio",
+      "mediaFormat": "mp3"
     },
     {
       "id": "ep-04-lago-dourado-fenomeno",
@@ -591,6 +594,42 @@
     "sponsorTag": "Cota Comercial Vendida • Agência Respira"
   },
   "events": [
+    {
+      "id": "summit-respira-comunicacao-2365",
+      "slug": "summit-respira-comunicacao",
+      "title": "summit respira comunicação",
+      "subtitle": "Programação oficial em Santa Cruz do Sul",
+      "category": "show",
+      "categoryName": "Música & Shows",
+      "badge": "Evento Pago Oficial",
+      "dateLabel": "24 de Outubro de 2026",
+      "dateBadge": "Em Breve",
+      "isoDate": "2026-10-23",
+      "time": "21:00",
+      "location": "Santa Cruz do Sul",
+      "address": "Centro, Santa Cruz do Sul - RS",
+      "city": "Santa Cruz do Sul",
+      "price": "A partir de R$ 40,00",
+      "isFree": false,
+      "isFeatured": false,
+      "isHeroVideo": false,
+      "videoUrl": "",
+      "coverImage": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1200&auto=format&fit=crop",
+      "gallery": [
+        "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1200&auto=format&fit=crop"
+      ],
+      "description": "teste",
+      "lineup": [],
+      "highlights": [],
+      "ticketUrl": "",
+      "whatsapp": "5551999998888",
+      "organizer": "Produção Local",
+      "sponsored": true,
+      "sponsorName": "",
+      "views": "1.240",
+      "interestedCount": 85,
+      "active": true
+    },
     {
       "id": "palestra-lucia-helena-galvao",
       "title": "Palestra Magna: Prof.ª Lúcia Helena Galvão no Teatro Mauá",
@@ -1447,7 +1486,7 @@
         "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=800&auto=format&fit=crop"
       ],
-      "about": "Fundado com a paixão pela autenticidade e pelo convívio social de Santa Cruz do Sul, nosso espaço une o requinte da culinária contemporânea com o calor das tradi����������������ões locais. Um destino obrigatório para moradores e visitantes.",
+      "about": "Fundado com a paixão pela autenticidade e pelo convívio social de Santa Cruz do Sul, nosso espaço une o requinte da culinária contemporânea com o calor das tradi������������������ões locais. Um destino obrigatório para moradores e visitantes.",
       "highlights": [
         "Ambiente climatizado e deck panorâmico ao ar livre",
         "Carta de chopes artesanais da Rota Germânica",
@@ -1466,14 +1505,7 @@
       ],
       "isCustom": true,
       "createdAt": "2026-10-21T19:04:26.175Z",
-      "coupon": {
-        "active": true,
-        "code": "EUVOUNAHBIER10",
-        "discount": "10",
-        "description": "10% em todas as torneiras",
-        "rules": "pagamento no pix",
-        "expiry": "Válido por tempo limitado"
-      }
+      "coupon": null
     },
     {
       "id": "chef-davi-6434",
@@ -1541,7 +1573,7 @@
       "internalVideo": {
         "videoId": "fJ9rUzIMcZQ",
         "title": "Tour Interno pela Cervejaria Heilige: Da Brassagem ao Balcão",
-        "description": "Conheça o ambiente autêntico do Pocket Pub, a câmara fria com 16 torneiras de chopp fresco e a cozinha de petiscos germ��nicos.",
+        "description": "Conheça o ambiente autêntico do Pocket Pub, a câmara fria com 16 torneiras de chopp fresco e a cozinha de petiscos germ����nicos.",
         "thumbnail": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1000&auto=format&fit=crop"
       },
       "gallery": [
@@ -1608,7 +1640,7 @@
         "https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=800&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800&auto=format&fit=crop"
       ],
-      "about": "Com mais de duas décadas de excelência em hospitalidade no Vale do Rio Pardo, o Hotel & Spa Águas Claras oferece o equilíbrio ideal entre descanso sofisticado e praticidade urbana. Localizado estrategicamente no centro de Santa Cruz, o hotel conta com piscina térmica coberta, hidromassagem, centro de eventos para convenções e um farto café da manhã colonial com cucas e queijos da região.",
+      "about": "Com mais de duas décadas de excelência em hospitalidade no Vale do Rio Pardo, o Hotel & Spa ��guas Claras oferece o equilíbrio ideal entre descanso sofisticado e praticidade urbana. Localizado estrategicamente no centro de Santa Cruz, o hotel conta com piscina térmica coberta, hidromassagem, centro de eventos para convenções e um farto café da manhã colonial com cucas e queijos da região.",
       "highlights": [
         "Piscina aquecida coberta e sauna a vapor relaxante",
         "A apenas 500 metros do Parque da Oktoberfest",
@@ -2005,7 +2037,7 @@
       "whatsappClicks": 0
     },
     "eugen-roblox-6175": {
-      "views": 11,
+      "views": 15,
       "whatsappClicks": 0
     }
   },
