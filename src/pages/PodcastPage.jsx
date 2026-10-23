@@ -226,11 +226,11 @@ export const PodcastPage = () => {
 
               {/* Top Quick Actions */}
               <div className="flex flex-wrap items-center gap-2">
-                {activeEpisode.youtubeUrl && (
+                {(activeEpisode.youtubeUrl || activeEpisode.videoUrl || activeEpisode.mediaType === 'video' || (activeEpisode.audioUrl && activeEpisode.audioUrl.endsWith('.mp4'))) && (
                   <button
                     onClick={() => openVideoModal(activeEpisode)}
                     className="px-3.5 py-2 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md hover:scale-105"
-                    title="Assistir em vídeo"
+                    title="Assistir em vídeo (MP4 / YouTube)"
                   >
                     <Tv className="w-3.5 h-3.5" />
                     <span>Assistir Videocast</span>
@@ -510,9 +510,9 @@ export const PodcastPage = () => {
                             <strong className="text-slate-300 font-semibold">{episode.guests}</strong>
                           </div>
                         )}
-                        {episode.youtubeUrl && (
+                        {(episode.youtubeUrl || episode.videoUrl || episode.mediaType === 'video' || (episode.audioUrl && episode.audioUrl.endsWith('.mp4'))) && (
                           <span className="text-[10px] text-red-400 font-bold bg-red-950/30 px-2 py-0.5 rounded border border-red-900/40 flex items-center gap-1">
-                            <Tv className="w-3 h-3" /> Videocast Disponível
+                            <Tv className="w-3 h-3" /> Videocast Disponível ({episode.mediaFormat ? episode.mediaFormat.toUpperCase() : (episode.videoUrl ? 'MP4' : 'YouTube')})
                           </span>
                         )}
                       </div>
@@ -521,11 +521,11 @@ export const PodcastPage = () => {
 
                   {/* Right Actions: Play button, Video & Share */}
                   <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
-                    {episode.youtubeUrl && (
+                    {(episode.youtubeUrl || episode.videoUrl || episode.mediaType === 'video' || (episode.audioUrl && episode.audioUrl.endsWith('.mp4'))) && (
                       <button
                         onClick={() => openVideoModal(episode)}
                         className="p-2.5 rounded-xl bg-slate-800 hover:bg-red-600/20 text-red-400 hover:text-red-300 border border-slate-700 hover:border-red-500/40 transition-colors"
-                        title="Assistir gravação do episódio em vídeo"
+                        title="Assistir gravação do episódio em vídeo (MP4 / YouTube)"
                       >
                         <Tv className="w-4 h-4" />
                       </button>

@@ -145,6 +145,11 @@ export const AdminDashboardPage = () => {
 
   const [isEpisodeModalOpen, setIsEpisodeModalOpen] = useState(false);
   const [editingEpisodeId, setEditingEpisodeId] = useState(null);
+  const [episodeMediaSource, setEpisodeMediaSource] = useState('url'); // 'upload' | 'url'
+  const [episodeMediaType, setEpisodeMediaType] = useState('audio'); // 'audio' | 'video'
+  const [episodeMediaFileName, setEpisodeMediaFileName] = useState('');
+  const [episodeCoverSource, setEpisodeCoverSource] = useState('url'); // 'upload' | 'url'
+  const [episodeCoverFileName, setEpisodeCoverFileName] = useState('');
 
   const emptyEpisode = {
     number: '',
@@ -157,6 +162,9 @@ export const AdminDashboardPage = () => {
     category: 'Oktoberfest & Shows',
     coverImage: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop',
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    videoUrl: '',
+    mediaType: 'audio',
+    mediaFormat: 'mp3',
     youtubeUrl: '',
     spotifyUrl: 'https://open.spotify.com',
     topics: '',
@@ -165,8 +173,70 @@ export const AdminDashboardPage = () => {
 
   const [episodeFormData, setEpisodeFormData] = useState(emptyEpisode);
 
+  const handlePodcastMediaFileUpload = (file) => {
+    if (!file) return;
+    const isVideo = file.name.toLowerCase().endsWith('.mp4') || file.type.startsWith('video/');
+    const isAudio = file.name.toLowerCase().endsWith('.mp3') || file.name.toLowerCase().endsWith('.wav') || file.type.startsWith('audio/');
+
+    if (!isVideo && !isAudio) {
+      alert('Por favor, selecione um arquivo de mídia válido em formato MP3 (.mp3) ou MP4 (.mp4).');
+      return;
+    }
+
+    setEpisodeMediaFileName(file.name);
+    const mediaBlobUrl = URL.createObjectURL(file);
+    const format = isVideo ? 'mp4' : 'mp3';
+    const type = isVideo ? 'video' : 'audio';
+
+    setEpisodeMediaType(type);
+
+    if (file.size < 12 * 1024 * 1024) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setEpisodeFormData(prev => ({
+          ...prev,
+          mediaType: type,
+          mediaFormat: format,
+          audioUrl: isAudio ? e.target.result : (prev.audioUrl || mediaBlobUrl),
+          videoUrl: isVideo ? e.target.result : (prev.videoUrl || ''),
+        }));
+      };
+      reader.readAsDataURL(file);
+    } else {
+      setEpisodeFormData(prev => ({
+        ...prev,
+        mediaType: type,
+        mediaFormat: format,
+        audioUrl: isAudio ? mediaBlobUrl : (prev.audioUrl || mediaBlobUrl),
+        videoUrl: isVideo ? mediaBlobUrl : (prev.videoUrl || ''),
+      }));
+    }
+  };
+
+  const handlePodcastCoverFileUpload = (file) => {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      alert('Por favor, selecione um arquivo de imagem válido (PNG, JPG, WebP).');
+      return;
+    }
+    setEpisodeCoverFileName(file.name);
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      setEpisodeFormData(prev => ({
+        ...prev,
+        coverImage: e.target.result
+      }));
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleOpenCreateEpisode = () => {
     setEditingEpisodeId(null);
+    setEpisodeMediaSource('url');
+    setEpisodeMediaType('audio');
+    setEpisodeMediaFileName('');
+    setEpisodeCoverSource('url');
+    setEpisodeCoverFileName('');
     setEpisodeFormData({
       ...emptyEpisode,
       number: String(episodes.length + 1).padStart(2, '0')
@@ -176,6 +246,17 @@ export const AdminDashboardPage = () => {
 
   const handleEditEpisode = (ep) => {
     setEditingEpisodeId(ep.id);
+    const hasVideo = ep.mediaType === 'video' || ep.videoUrl || (ep.audioUrl && ep.audioUrl.endsWith('.mp4'));
+    setEpisodeMediaType(hasVideo ? 'video' : 'audio');
+    const isBlobOrBase64Media = (ep.audioUrl && (ep.audioUrl.startsWith('blob:') || ep.audioUrl.startsWith('data:'))) ||
+      (ep.videoUrl && (ep.videoUrl.startsWith('blob:') || ep.videoUrl.startsWith('data:')));
+    setEpisodeMediaSource(isBlobOrBase64Media ? 'upload' : 'url');
+    setEpisodeMediaFileName(isBlobOrBase64Media ? 'arquivo-salvo' : '');
+    
+    const isBase64Cover = ep.coverImage && ep.coverImage.startsWith('data:');
+    setEpisodeCoverSource(isBase64Cover ? 'upload' : 'url');
+    setEpisodeCoverFileName(isBase64Cover ? 'capa-salva.png' : '');
+
     setEpisodeFormData({
       number: ep.number || '',
       title: ep.title || '',
@@ -187,6 +268,9 @@ export const AdminDashboardPage = () => {
       category: ep.category || 'Oktoberfest & Shows',
       coverImage: ep.coverImage || '',
       audioUrl: ep.audioUrl || '',
+      videoUrl: ep.videoUrl || '',
+      mediaType: ep.mediaType || (hasVideo ? 'video' : 'audio'),
+      mediaFormat: ep.mediaFormat || (hasVideo ? 'mp4' : 'mp3'),
       youtubeUrl: ep.youtubeUrl || '',
       spotifyUrl: ep.spotifyUrl || '',
       topics: Array.isArray(ep.topics) ? ep.topics.join('\n') : (ep.topics || ''),
@@ -201,6 +285,7 @@ export const AdminDashboardPage = () => {
       ? episodeFormData.topics.split(/[\n,]/).map(t => t.trim()).filter(Boolean)
       : [];
 
+    const isVideo = episodeMediaType === 'video' || episodeFormData.mediaType === 'video';
     const payload = {
       number: episodeFormData.number,
       title: episodeFormData.title,
@@ -211,7 +296,10 @@ export const AdminDashboardPage = () => {
       city: episodeFormData.city || 'Santa Cruz do Sul',
       category: episodeFormData.category || 'Oktoberfest & Shows',
       coverImage: episodeFormData.coverImage || 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop',
-      audioUrl: episodeFormData.audioUrl || 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+      audioUrl: episodeFormData.audioUrl || (isVideo ? episodeFormData.videoUrl : 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'),
+      videoUrl: episodeFormData.videoUrl || (isVideo ? episodeFormData.audioUrl : ''),
+      mediaType: isVideo ? 'video' : 'audio',
+      mediaFormat: isVideo ? 'mp4' : 'mp3',
       youtubeUrl: episodeFormData.youtubeUrl || '',
       spotifyUrl: episodeFormData.spotifyUrl || 'https://open.spotify.com',
       topics: topicsArray,
@@ -4359,36 +4447,272 @@ export const AdminDashboardPage = () => {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-900 mb-1">Link do Áudio (MP3 / Stream) *</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="https://... ou caminho do arquivo .mp3"
-                  value={episodeFormData.audioUrl}
-                  onChange={(e) => setEpisodeFormData({ ...episodeFormData, audioUrl: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
-                />
-                <span className="text-[11px] text-slate-400 mt-0.5 block">
-                  Arquivo de áudio reproduzido no player global do portal.
-                </span>
+              {/* Seletor de Tipo e Origem de Mídia do Podcast (MP3 ou MP4 / PC ou Link) */}
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900">
+                      Mídia do Episódio (Áudio MP3 ou Vídeo MP4) *
+                    </label>
+                    <span className="text-[11px] text-slate-500">
+                      Escolha se deseja subir o arquivo diretamente do seu computador ou informar um link de streaming / web.
+                    </span>
+                  </div>
+
+                  {/* Switch Upload vs Link */}
+                  <div className="inline-flex p-1 rounded-xl bg-white border border-slate-200 text-[11px] shrink-0 self-start sm:self-auto shadow-2xs">
+                    <button
+                      type="button"
+                      onClick={() => setEpisodeMediaSource('upload')}
+                      className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                        episodeMediaSource === 'upload' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      Upload do PC
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEpisodeMediaSource('url')}
+                      className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                        episodeMediaSource === 'url' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      Link URL / Web
+                    </button>
+                  </div>
+                </div>
+
+                {/* Seletor de Formato: Áudio MP3 vs Vídeo MP4 */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEpisodeMediaType('audio');
+                      setEpisodeFormData(prev => ({ ...prev, mediaType: 'audio', mediaFormat: 'mp3' }));
+                    }}
+                    className={`p-3 rounded-xl border text-left transition-all flex items-start gap-2.5 cursor-pointer ${
+                      episodeMediaType === 'audio'
+                        ? 'border-[#FF6D00] bg-orange-50/70 ring-2 ring-orange-500/20 shadow-xs'
+                        : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-600'
+                    }`}
+                  >
+                    <div className={`p-2 rounded-lg shrink-0 ${episodeMediaType === 'audio' ? 'bg-[#FF6D00] text-white shadow-xs' : 'bg-slate-100 text-slate-500'}`}>
+                      <Headphones className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                        Áudio Podcast (.MP3)
+                        {episodeMediaType === 'audio' && <span className="text-[10px] text-[#FF6D00] font-black uppercase">● Ativo</span>}
+                      </div>
+                      <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                        Reproduz no player oficial de áudio do portal com controle de velocidade e scrubber.
+                      </p>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEpisodeMediaType('video');
+                      setEpisodeFormData(prev => ({ ...prev, mediaType: 'video', mediaFormat: 'mp4' }));
+                    }}
+                    className={`p-3 rounded-xl border text-left transition-all flex items-start gap-2.5 cursor-pointer ${
+                      episodeMediaType === 'video'
+                        ? 'border-[#FF6D00] bg-orange-50/70 ring-2 ring-orange-500/20 shadow-xs'
+                        : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-600'
+                    }`}
+                  >
+                    <div className={`p-2 rounded-lg shrink-0 ${episodeMediaType === 'video' ? 'bg-red-600 text-white shadow-xs' : 'bg-slate-100 text-slate-500'}`}>
+                      <Tv className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                        Vídeo / Videocast (.MP4 / YouTube)
+                        {episodeMediaType === 'video' && <span className="text-[10px] text-red-600 font-black uppercase">● Ativo</span>}
+                      </div>
+                      <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                        Exibe o botão de Videocast para assistir à gravação em vídeo (arquivo MP4 ou link YouTube).
+                      </p>
+                    </div>
+                  </button>
+                </div>
+
+                {/* Entrada de Mídia: Upload do PC */}
+                {episodeMediaSource === 'upload' ? (
+                  <div className="space-y-2">
+                    <label className="border-2 border-dashed border-slate-300 hover:border-[#FF6D00] rounded-xl p-4 text-center cursor-pointer bg-white hover:bg-orange-50/30 transition-colors block">
+                      <Upload className="w-5 h-5 mx-auto text-[#FF6D00] mb-1.5" />
+                      <span className="text-xs font-semibold text-slate-800 block">
+                        {episodeMediaFileName || `Clique para escolher arquivo ${episodeMediaType === 'video' ? 'de vídeo (.MP4)' : 'de áudio (.MP3)'} do computador`}
+                      </span>
+                      <span className="text-[10px] text-slate-400 mt-0.5 block">
+                        Formatos aceitos: arquivos de áudio .MP3 e arquivos de vídeo .MP4
+                      </span>
+                      <input
+                        type="file"
+                        accept=".mp3,.mp4,.wav,audio/mp3,audio/mpeg,audio/wav,video/mp4,video/webm"
+                        onChange={(e) => handlePodcastMediaFileUpload(e.target.files[0])}
+                        className="hidden"
+                      />
+                    </label>
+
+                    {/* Previews para arquivos carregados */}
+                    {episodeMediaType === 'audio' && episodeFormData.audioUrl && (
+                      <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-2">
+                        <div className="flex items-center justify-between text-xs font-semibold text-emerald-800">
+                          <span className="flex items-center gap-1.5">
+                            <Headphones className="w-3.5 h-3.5 text-emerald-600" />
+                            Arquivo de Áudio MP3 conectado com sucesso!
+                          </span>
+                          <span className="font-mono text-[11px] text-slate-500 truncate max-w-[200px]">{episodeMediaFileName}</span>
+                        </div>
+                        <audio src={episodeFormData.audioUrl} controls className="w-full h-8" />
+                      </div>
+                    )}
+
+                    {episodeMediaType === 'video' && (episodeFormData.videoUrl || episodeFormData.audioUrl) && (
+                      <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-2">
+                        <div className="flex items-center justify-between text-xs font-semibold text-red-800">
+                          <span className="flex items-center gap-1.5">
+                            <Tv className="w-3.5 h-3.5 text-red-600" />
+                            Arquivo de Vídeo MP4 conectado com sucesso!
+                          </span>
+                          <span className="font-mono text-[11px] text-slate-500 truncate max-w-[200px]">{episodeMediaFileName}</span>
+                        </div>
+                        <video 
+                          src={episodeFormData.videoUrl || episodeFormData.audioUrl} 
+                          controls 
+                          className="w-full max-h-48 rounded-lg bg-black object-contain" 
+                        />
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  /* Entrada de Mídia: Links URL */
+                  <div className="space-y-3 bg-white p-3.5 rounded-xl border border-slate-200">
+                    {episodeMediaType === 'audio' ? (
+                      <div>
+                        <label className="block text-xs font-bold text-slate-900 mb-1">Link do Arquivo de Áudio (.MP3 ou Stream) *</label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="https://.../meu-podcast.mp3"
+                          value={episodeFormData.audioUrl}
+                          onChange={(e) => setEpisodeFormData({ ...episodeFormData, audioUrl: e.target.value })}
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                        />
+                        <span className="text-[11px] text-slate-400 mt-0.5 block">
+                          URL direta de um arquivo .MP3 hospedado na internet ou servidor de áudio.
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="space-y-3">
+                        <div>
+                          <label className="block text-xs font-bold text-slate-900 mb-1">Link do Vídeo (.MP4 direto ou Link do YouTube) *</label>
+                          <input
+                            type="text"
+                            required
+                            placeholder="https://.../episodio.mp4 ou https://www.youtube.com/watch?v=..."
+                            value={episodeFormData.videoUrl || episodeFormData.youtubeUrl}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              const isYt = val.includes('youtube.com') || val.includes('youtu.be');
+                              setEpisodeFormData({
+                                ...episodeFormData,
+                                videoUrl: val,
+                                youtubeUrl: isYt ? val : '',
+                                audioUrl: !isYt ? val : (episodeFormData.audioUrl || val)
+                              });
+                            }}
+                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                          />
+                          <span className="text-[11px] text-slate-400 mt-0.5 block">
+                            Suporta tanto URLs diretas de arquivos .MP4 quanto links de gravação do YouTube.
+                          </span>
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-slate-900 mb-1">Link do Áudio MP3 Alternativo (Opcional)</label>
+                          <input
+                            type="text"
+                            placeholder="https://.../episodio-audio.mp3 (opcional se quiser áudio separado do vídeo)"
+                            value={episodeFormData.audioUrl}
+                            onChange={(e) => setEpisodeFormData({ ...episodeFormData, audioUrl: e.target.value })}
+                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-900 mb-1">Link do Videocast no YouTube (Opcional)</label>
-                <input
-                  type="text"
-                  placeholder="Ex: https://www.youtube.com/watch?v=... ou https://youtu.be/..."
-                  value={episodeFormData.youtubeUrl}
-                  onChange={(e) => setEpisodeFormData({ ...episodeFormData, youtubeUrl: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
-                />
-                <span className="text-[11px] text-slate-400 mt-0.5 block">
-                  Permite aos ouvintes assistir à gravação em vídeo via modal de videocast.
-                </span>
-              </div>
-
+              {/* Imagem de Capa do Episódio (Upload do PC ou Link URL) e Spotify */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-xs font-bold text-slate-900">Imagem de Capa (Poster)</label>
+                    <div className="flex items-center gap-1 text-[11px]">
+                      <button
+                        type="button"
+                        onClick={() => setEpisodeCoverSource('upload')}
+                        className={`px-2 py-0.5 rounded-md font-bold transition-colors ${
+                          episodeCoverSource === 'upload' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'
+                        }`}
+                      >
+                        Upload do PC
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEpisodeCoverSource('url')}
+                        className={`px-2 py-0.5 rounded-md font-bold transition-colors ${
+                          episodeCoverSource === 'url' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'
+                        }`}
+                      >
+                        Link URL
+                      </button>
+                    </div>
+                  </div>
+
+                  {episodeCoverSource === 'upload' ? (
+                    <div className="flex items-center gap-3">
+                      <label className="flex-1 border-2 border-dashed border-slate-300 hover:border-[#FF6D00] rounded-xl p-2.5 text-center cursor-pointer bg-slate-50 hover:bg-orange-50/40 transition-colors">
+                        <Upload className="w-4 h-4 mx-auto text-slate-400 mb-1" />
+                        <span className="text-xs font-semibold text-slate-700 block truncate">
+                          {episodeCoverFileName || 'Escolher imagem do PC'}
+                        </span>
+                        <span className="text-[10px] text-slate-400">PNG, JPG, WebP</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => handlePodcastCoverFileUpload(e.target.files[0])}
+                          className="hidden"
+                        />
+                      </label>
+                      {episodeFormData.coverImage && (
+                        <div className="w-14 h-14 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0">
+                          <img src={episodeFormData.coverImage} alt="Capa" className="w-full h-full object-cover" />
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        placeholder="https://images.unsplash.com/..."
+                        value={episodeFormData.coverImage}
+                        onChange={(e) => setEpisodeFormData({ ...episodeFormData, coverImage: e.target.value })}
+                        className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
+                      />
+                      {episodeFormData.coverImage && (
+                        <div className="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 shrink-0">
+                          <img src={episodeFormData.coverImage} alt="Capa" className="w-full h-full object-cover" />
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
                 <div>
                   <label className="block text-xs font-bold text-slate-900 mb-1">Link no Spotify (Opcional)</label>
                   <input
@@ -4398,17 +4722,9 @@ export const AdminDashboardPage = () => {
                     onChange={(e) => setEpisodeFormData({ ...episodeFormData, spotifyUrl: e.target.value })}
                     className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
                   />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1">Imagem de Capa (URL)</label>
-                  <input
-                    type="text"
-                    placeholder="https://images.unsplash.com/..."
-                    value={episodeFormData.coverImage}
-                    onChange={(e) => setEpisodeFormData({ ...episodeFormData, coverImage: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#FF6D00]"
-                  />
+                  <span className="text-[11px] text-slate-400 mt-0.5 block">
+                    Atalho para os ouvintes abrirem o episódio direto no app do Spotify.
+                  </span>
                 </div>
               </div>
 

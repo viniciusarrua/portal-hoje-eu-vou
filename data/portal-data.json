@@ -109,8 +109,8 @@
   "episodes": [
     {
       "id": "ep-05-oktoberfest-bastidores",
-      "number": "05",
-      "title": "Bastidores da 39ª Oktoberfest: Chopp Artesanal, Soberanas e os Grandes Shows Nacionais",
+      "number": "01",
+      "title": "A reinvenção da Oktoberfest de Santa Cruz",
       "summary": "Mergulhe no planejamento da maior festa alemã do RS! Entrevistamos a coordenação geral dos pavilhões, as soberanas eleitas e mestres cervejeiros para revelar novidades, horários dos shows e o que você não pode perder.",
       "date": "15 de Outubro de 2026",
       "duration": "48 min",
@@ -1447,7 +1447,7 @@
         "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop",
         "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=800&auto=format&fit=crop"
       ],
-      "about": "Fundado com a paixão pela autenticidade e pelo convívio social de Santa Cruz do Sul, nosso espaço une o requinte da culinária contemporânea com o calor das tradi������������ões locais. Um destino obrigatório para moradores e visitantes.",
+      "about": "Fundado com a paixão pela autenticidade e pelo convívio social de Santa Cruz do Sul, nosso espaço une o requinte da culinária contemporânea com o calor das tradi����������������ões locais. Um destino obrigatório para moradores e visitantes.",
       "highlights": [
         "Ambiente climatizado e deck panorâmico ao ar livre",
         "Carta de chopes artesanais da Rota Germânica",
@@ -1541,7 +1541,7 @@
       "internalVideo": {
         "videoId": "fJ9rUzIMcZQ",
         "title": "Tour Interno pela Cervejaria Heilige: Da Brassagem ao Balcão",
-        "description": "Conheça o ambiente autêntico do Pocket Pub, a câmara fria com 16 torneiras de chopp fresco e a cozinha de petiscos germânicos.",
+        "description": "Conheça o ambiente autêntico do Pocket Pub, a câmara fria com 16 torneiras de chopp fresco e a cozinha de petiscos germ��nicos.",
         "thumbnail": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1000&auto=format&fit=crop"
       },
       "gallery": [
@@ -1585,7 +1585,7 @@
       "slug": "hotel-spa-aguas-claras",
       "name": "Hotel & Spa Águas Claras",
       "segment": "Hospedagem & Bem-Estar",
-      "tagline": "O Refúgio Executivo e Turístico no Centro da Cidade",
+      "tagline": "O Refúgio Executivo e Tur��stico no Centro da Cidade",
       "badge": "Hospedagem Recomendada",
       "heroImage": "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1600&auto=format&fit=crop",
       "logo": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=300&auto=format&fit=crop",

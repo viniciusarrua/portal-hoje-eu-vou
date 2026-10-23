@@ -169,11 +169,11 @@ export const PodcastGlobalPlayer = () => {
 
             {/* Quick Actions in Expanded View */}
             <div className="flex items-center gap-2.5 w-full md:w-auto justify-end">
-              {currentEpisode.youtubeUrl && (
+              {(currentEpisode.youtubeUrl || currentEpisode.videoUrl || currentEpisode.mediaType === 'video' || (currentEpisode.audioUrl && currentEpisode.audioUrl.endsWith('.mp4'))) && (
                 <button
                   onClick={() => openVideoModal(currentEpisode)}
                   className="px-4 py-2 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md hover:scale-105"
-                  title="Assistir gravação do episódio em vídeo"
+                  title="Assistir gravação do episódio em vídeo (MP4 / YouTube)"
                 >
                   <Tv className="w-4 h-4" />
                   <span>Assistir Videocast</span>
@@ -426,12 +426,12 @@ export const PodcastGlobalPlayer = () => {
               </span>
             </button>
 
-            {/* Videocast Button (if YouTube available) */}
-            {currentEpisode.youtubeUrl && (
+            {/* Videocast Button (if YouTube or MP4 available) */}
+            {(currentEpisode.youtubeUrl || currentEpisode.videoUrl || currentEpisode.mediaType === 'video' || (currentEpisode.audioUrl && currentEpisode.audioUrl.endsWith('.mp4'))) && (
               <button
                 onClick={() => openVideoModal(currentEpisode)}
                 className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600/20 hover:bg-red-600/40 text-red-400 hover:text-red-300 border border-red-500/30 text-xs font-bold transition-all shadow-xs"
-                title="Assistir em vídeo"
+                title="Assistir em vídeo (MP4 / YouTube)"
               >
                 <Tv className="w-3.5 h-3.5" />
                 <span>Videocast</span>

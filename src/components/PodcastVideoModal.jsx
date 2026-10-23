@@ -51,7 +51,7 @@ export const PodcastVideoModal = () => {
         </div>
 
         {/* Video Player Frame */}
-        <div className="w-full aspect-video bg-black relative">
+        <div className="w-full aspect-video bg-black relative flex items-center justify-center">
           {embedUrl ? (
             <iframe
               src={embedUrl}
@@ -60,6 +60,16 @@ export const PodcastVideoModal = () => {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
+          ) : (videoModalEpisode.videoUrl || (videoModalEpisode.audioUrl && (videoModalEpisode.audioUrl.endsWith('.mp4') || videoModalEpisode.audioUrl.startsWith('data:video/')))) ? (
+            <video
+              src={videoModalEpisode.videoUrl || videoModalEpisode.audioUrl}
+              controls
+              autoPlay
+              playsInline
+              className="w-full h-full object-contain bg-black"
+            >
+              Seu navegador não suporta a reprodução deste arquivo de vídeo MP4.
+            </video>
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 p-6 text-center space-y-2">
               <Tv className="w-12 h-12 text-slate-600" />
