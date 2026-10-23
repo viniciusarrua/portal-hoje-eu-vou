@@ -1334,6 +1334,31 @@ export const AdminDashboardPage = () => {
     setTimeout(() => setSuccessToast(''), 3000);
   };
 
+  const getActiveModule = () => {
+    if (['events', 'theater', 'lectures', 'socialActions'].includes(activeTab)) return 'agenda';
+    if (['advertisers', 'banners', 'stays'].includes(activeTab)) return 'comercial';
+    if (['touristSpots', 'podcast'].includes(activeTab)) return 'guia';
+    return 'agenda';
+  };
+
+  const activeModule = getActiveModule();
+
+  const handleSelectModule = (modId) => {
+    if (modId === 'agenda') {
+      if (!['events', 'theater', 'lectures', 'socialActions'].includes(activeTab)) {
+        setActiveTab('events');
+      }
+    } else if (modId === 'comercial') {
+      if (!['advertisers', 'banners', 'stays'].includes(activeTab)) {
+        setActiveTab('advertisers');
+      }
+    } else if (modId === 'guia') {
+      if (!['touristSpots', 'podcast'].includes(activeTab)) {
+        setActiveTab('touristSpots');
+      }
+    }
+  };
+
   const totalViews = Object.values(stats).reduce((acc, curr) => acc + (curr.views || 0), 184920);
   const totalWhatsappLeads = Object.values(stats).reduce((acc, curr) => acc + (curr.whatsappClicks || 0), 1140);
 
@@ -1413,115 +1438,197 @@ export const AdminDashboardPage = () => {
             </div>
           </div>
 
-          {/* Navigation Tabs */}
-          <div className="flex items-center gap-1 sm:gap-2 mt-6 border-t border-slate-100 pt-3 overflow-x-auto no-scrollbar">
-            <button
-              onClick={() => setActiveTab('advertisers')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
-                activeTab === 'advertisers'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              <Building2 className="w-3.5 h-3.5" />
-              <span>Anunciantes ({advertisers.length})</span>
-            </button>
+          {/* Navegação Modular Descomplicada: Módulos Principais + Abas Ativas */}
+          <div className="mt-5 pt-3 border-t border-slate-100 flex flex-col gap-3">
+            {/* Nível 1: Seletor de Módulos (Macro-áreas do Portal) */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex p-1 rounded-2xl bg-slate-100/90 border border-slate-200/80 shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => handleSelectModule('agenda')}
+                  className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer ${
+                    activeModule === 'agenda'
+                      ? 'bg-slate-900 text-white shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                  }`}
+                >
+                  <Calendar className={`w-3.5 h-3.5 ${activeModule === 'agenda' ? 'text-[#FF6D00]' : 'text-slate-400'}`} />
+                  <span>Programação &amp; Agenda</span>
+                  <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${activeModule === 'agenda' ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'}`}>
+                    {events.length + theaterShows.length + lectures.length + socialActions.length}
+                  </span>
+                </button>
 
-            <button
-              onClick={() => setActiveTab('events')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
-                activeTab === 'events'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              <Calendar className="w-3.5 h-3.5" />
-              <span>Eventos &amp; Páginas Pagas ({events.length})</span>
-            </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectModule('comercial')}
+                  className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer ${
+                    activeModule === 'comercial'
+                      ? 'bg-slate-900 text-white shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                  }`}
+                >
+                  <Building2 className={`w-3.5 h-3.5 ${activeModule === 'comercial' ? 'text-amber-400' : 'text-slate-400'}`} />
+                  <span>Comercial &amp; Mídia</span>
+                  <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${activeModule === 'comercial' ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'}`}>
+                    {advertisers.length + stays.length}
+                  </span>
+                </button>
 
-            <button
-              onClick={() => setActiveTab('stays')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
-                activeTab === 'stays'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              <Home className="w-3.5 h-3.5" />
-              <span>Estadia &amp; Hospedagem ({stays.length})</span>
-            </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectModule('guia')}
+                  className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer ${
+                    activeModule === 'guia'
+                      ? 'bg-slate-900 text-white shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                  }`}
+                >
+                  <Compass className={`w-3.5 h-3.5 ${activeModule === 'guia' ? 'text-emerald-400' : 'text-slate-400'}`} />
+                  <span>Guia &amp; Conteúdo</span>
+                  <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${activeModule === 'guia' ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'}`}>
+                    {touristSpots.length + episodes.length}
+                  </span>
+                </button>
+              </div>
 
-            <button
-              onClick={() => setActiveTab('banners')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
-                activeTab === 'banners'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              <Sliders className="w-3.5 h-3.5" />
-              <span>Banners &amp; Publicidade</span>
-            </button>
+              <span className="text-[11px] font-semibold text-slate-400 hidden lg:inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Backoffice Hoje Eu Vou • Modo Ativo
+              </span>
+            </div>
 
-            <button
-              onClick={() => setActiveTab('podcast')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
-                activeTab === 'podcast'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              <Radio className="w-3.5 h-3.5 text-[#FF6D00]" />
-              <span>Podcast Hoje Eu Vou ({episodes.length})</span>
-            </button>
+            {/* Nível 2: Abas Contextuais do Módulo Selecionado (Espaçosas e sem acavalar) */}
+            <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pt-1">
+              {activeModule === 'agenda' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('events')}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                      activeTab === 'events'
+                        ? 'bg-[#FF6D00] text-white shadow-xs'
+                        : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/80'
+                    }`}
+                  >
+                    <Calendar className="w-3.5 h-3.5" />
+                    <span>Eventos &amp; Shows ({events.length})</span>
+                  </button>
 
-            <button
-              onClick={() => setActiveTab('touristSpots')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
-                activeTab === 'touristSpots'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              <Trees className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Pontos Turísticos ({touristSpots.length})</span>
-            </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('theater')}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                      activeTab === 'theater'
+                        ? 'bg-[#FF6D00] text-white shadow-xs'
+                        : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/80'
+                    }`}
+                  >
+                    <Ticket className="w-3.5 h-3.5" />
+                    <span>Peças &amp; Espetáculos ({theaterShows.length})</span>
+                  </button>
 
-            <button
-              onClick={() => setActiveTab('theater')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
-                activeTab === 'theater'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              <Ticket className="w-3.5 h-3.5 text-[#FF6D00]" />
-              <span>Peças &amp; Espetáculos ({theaterShows.length})</span>
-            </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('lectures')}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                      activeTab === 'lectures'
+                        ? 'bg-[#FF6D00] text-white shadow-xs'
+                        : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/80'
+                    }`}
+                  >
+                    <Presentation className="w-3.5 h-3.5" />
+                    <span>Palestras &amp; Workshops ({lectures.length})</span>
+                  </button>
 
-            <button
-              onClick={() => setActiveTab('lectures')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
-                activeTab === 'lectures'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              <Presentation className="w-3.5 h-3.5 text-amber-500" />
-              <span>Palestras &amp; Workshops ({lectures.length})</span>
-            </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('socialActions')}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                      activeTab === 'socialActions'
+                        ? 'bg-rose-600 text-white shadow-xs'
+                        : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/80'
+                    }`}
+                  >
+                    <HeartHandshake className="w-3.5 h-3.5" />
+                    <span>Ações Sociais ({socialActions.length})</span>
+                  </button>
+                </>
+              )}
 
-            <button
-              onClick={() => setActiveTab('socialActions')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
-                activeTab === 'socialActions'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              <HeartHandshake className="w-3.5 h-3.5 text-rose-500" />
-              <span>Ações Sociais ({socialActions.length})</span>
-            </button>
+              {activeModule === 'comercial' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('advertisers')}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                      activeTab === 'advertisers'
+                        ? 'bg-slate-900 text-white shadow-xs'
+                        : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/80'
+                    }`}
+                  >
+                    <Building2 className="w-3.5 h-3.5" />
+                    <span>Anunciantes &amp; Vitrine ({advertisers.length})</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('banners')}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                      activeTab === 'banners'
+                        ? 'bg-slate-900 text-white shadow-xs'
+                        : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/80'
+                    }`}
+                  >
+                    <Sliders className="w-3.5 h-3.5" />
+                    <span>Banners Hero &amp; Publicidade</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('stays')}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                      activeTab === 'stays'
+                        ? 'bg-slate-900 text-white shadow-xs'
+                        : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/80'
+                    }`}
+                  >
+                    <Home className="w-3.5 h-3.5" />
+                    <span>Estadia &amp; Hospedagem ({stays.length})</span>
+                  </button>
+                </>
+              )}
+
+              {activeModule === 'guia' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('touristSpots')}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                      activeTab === 'touristSpots'
+                        ? 'bg-emerald-700 text-white shadow-xs'
+                        : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/80'
+                    }`}
+                  >
+                    <Trees className="w-3.5 h-3.5" />
+                    <span>Pontos Turísticos &amp; Roteiros ({touristSpots.length})</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('podcast')}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                      activeTab === 'podcast'
+                        ? 'bg-[#FF6D00] text-white shadow-xs'
+                        : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/80'
+                    }`}
+                  >
+                    <Radio className="w-3.5 h-3.5" />
+                    <span>Podcast Hoje Eu Vou ({episodes.length})</span>
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -2246,55 +2353,52 @@ export const AdminDashboardPage = () => {
                         }`}
                       >
                         <div>
-                          {/* Top Meta & Active Switch */}
-                          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                            <div className="flex items-center gap-2">
-                              <span className="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">
+                          {/* Top Meta & Active Switch (Anti-Collision Responsive) */}
+                          <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-slate-100">
+                            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                              <span className="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">
                                 0{idx + 1}
                               </span>
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6D00] bg-orange-50 px-2 py-0.5 rounded-full border border-orange-200">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF6D00] bg-orange-50 px-2 py-0.5 rounded-full border border-orange-200 shrink-0">
                                 {slide.category}
                               </span>
-                              <span className="text-xs text-slate-400">•</span>
-                              <span className="text-xs text-slate-500 font-medium">
-                                {slide.mediaType === 'video' && slide.videoUrl ? (
-                                  getYouTubeId(slide.videoUrl) ? (
-                                    <span className="text-[#FF6D00] font-bold flex items-center gap-1">
-                                      <span className="w-2 h-2 rounded-full bg-red-500 inline-block" /> Vídeo (YouTube)
-                                    </span>
-                                  ) : (
-                                    <span className="text-[#FF6D00] font-bold flex items-center gap-1">
-                                      <Video className="w-3 h-3" /> Vídeo (MP4)
-                                    </span>
-                                  )
-                                ) : (
-                                  <span className="text-slate-700 font-bold flex items-center gap-1">
-                                    <Image className="w-3 h-3" /> Imagem em Movimento (Animação Fluida)
+                              {slide.mediaType === 'video' && slide.videoUrl ? (
+                                getYouTubeId(slide.videoUrl) ? (
+                                  <span className="px-2 py-0.5 rounded-full bg-red-50 text-red-700 text-[10px] font-bold border border-red-200 flex items-center gap-1 shrink-0">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block animate-pulse" /> YouTube
                                   </span>
-                                )}
-                              </span>
-                              <span className="text-xs text-slate-400">•</span>
-                              <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-mono font-bold border border-slate-200 inline-flex items-center gap-1" title="Tempo de exibição deste slide">
+                                ) : (
+                                  <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold border border-blue-200 flex items-center gap-1 shrink-0">
+                                    <Video className="w-3 h-3" /> MP4
+                                  </span>
+                                )
+                              ) : (
+                                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold border border-slate-200 flex items-center gap-1 shrink-0">
+                                  <Image className="w-3 h-3 text-[#FF6D00]" /> Imagem Dinâmica
+                                </span>
+                              )}
+                              <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-mono font-bold border border-slate-200 inline-flex items-center gap-1 shrink-0" title="Tempo de exibição deste slide">
                                 <Clock className="w-3 h-3 text-slate-400" />
                                 <span>{slide.durationSeconds || 12}s</span>
                               </span>
                               {slide.mediaType === 'video' && slide.videoUrl && Number(slide.videoStartSeconds) > 0 && (
-                                <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-mono font-bold border border-amber-200" title="Ponto de partida / início do vídeo">
-                                  Início: {slide.videoStartSeconds}s
+                                <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-mono font-bold border border-amber-200 shrink-0" title="Ponto de partida / início do vídeo">
+                                  Start: {slide.videoStartSeconds}s
                                 </span>
                               )}
                             </div>
 
                             <button
+                              type="button"
                               onClick={() => handleToggleBannerActive('hero', slide.id, slide.active !== false)}
-                              className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold flex items-center gap-1 transition-colors ${
+                              className={`px-3 py-1 rounded-full text-[10px] font-extrabold flex items-center gap-1 transition-colors shrink-0 cursor-pointer ${
                                 slide.active !== false
-                                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                                  : 'bg-slate-200 text-slate-600'
+                                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
+                                  : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
                               }`}
                               title="Clique para pausar ou reativar este slide"
                             >
-                              <span>{slide.active !== false ? '● Ativo no Ar' : '○ Pausado'}</span>
+                              <span>{slide.active !== false ? '● No Ar' : '○ Pausado'}</span>
                             </button>
                           </div>
 
