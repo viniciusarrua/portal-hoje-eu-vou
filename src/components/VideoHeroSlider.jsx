@@ -455,71 +455,28 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
           <ChevronRight className="w-6 h-6" />
         </button>
 
-        {/* Bottom Slide Switcher Tabs */}
-        <div className="absolute bottom-6 left-0 right-0 z-30 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar py-1">
-              {slides.map((slide, idx) => {
-                const isActive = idx === safeIndex;
-                const slideTime = Math.max(3, Number(slide.durationSeconds) || 12);
-                return (
-                  <button
-                    key={slide.id}
-                    onClick={() => {
-                      setCurrentSlideIndex(idx);
-                      setIsPausedByUser(true);
-                      setProgress(0);
-                    }}
-                    className={`text-left px-3.5 py-2.5 rounded-xl transition-all border relative overflow-hidden ${
-                      isActive
-                        ? 'bg-white/20 backdrop-blur-md border-white/40 text-white shadow-md'
-                        : 'bg-black/30 backdrop-blur-sm border-white/10 text-slate-300 hover:bg-white/10'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="text-[10px] font-bold block text-[#FF6D00] uppercase tracking-wider">
-                        0{idx + 1}
-                      </span>
-                      <span className="text-[10px] font-mono text-slate-300">
-                        {isActive ? `${Math.round(progress)}%` : `${slideTime}s`}
-                      </span>
-                    </div>
-                    <span className="text-xs font-semibold block truncate max-w-[120px] sm:max-w-[180px] mt-0.5">
-                      {slide.category}
-                    </span>
-
-                    {/* Active slide progress line */}
-                    {isActive && (
-                      <div className="w-full bg-white/20 h-1 rounded-full mt-2 overflow-hidden">
-                        <div 
-                          className="h-full bg-[#FF6D00] rounded-full transition-all duration-75 ease-linear"
-                          style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
-                        />
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Next / Prev Arrows */}
-            <div className="hidden sm:flex items-center gap-1.5 shrink-0">
+        {/* Minimalist Dots Navigation (Pontos discretos substituindo as caixas grandes) */}
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10 shadow-lg">
+          {slides.map((slide, idx) => {
+            const isActive = idx === safeIndex;
+            return (
               <button
-                onClick={goToPrevSlide}
-                className="p-2 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white transition-all hover:scale-105"
-                aria-label="Slide anterior"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                onClick={goToNextSlide}
-                className="p-2 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white transition-all hover:scale-105"
-                aria-label="Próximo slide"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+                key={slide.id || idx}
+                onClick={() => {
+                  setCurrentSlideIndex(idx);
+                  setIsPausedByUser(true);
+                  setProgress(0);
+                }}
+                className={`transition-all duration-300 rounded-full cursor-pointer ${
+                  isActive
+                    ? 'w-7 h-2 bg-[#FF6D00] shadow-[0_0_8px_rgba(255,109,0,0.8)]'
+                    : 'w-2 h-2 bg-white/40 hover:bg-white/80'
+                }`}
+                title={slide.title || `Slide ${idx + 1}`}
+                aria-label={`Ir para o slide ${idx + 1}`}
+              />
+            );
+          })}
         </div>
       </div>
     </section>
