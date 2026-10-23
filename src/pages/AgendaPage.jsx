@@ -326,7 +326,9 @@ export const AgendaPage = ({ onPlayVideo }) => {
                   {lectures.map((lec) => (
                     <div
                       key={lec.id}
-                      className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-subtle hover:shadow-xl transition-all flex flex-col group"
+                      className={`bg-white rounded-2xl overflow-hidden shadow-subtle hover:shadow-xl transition-all flex flex-col group ${
+                        lec.isRespiraCase ? 'border-2 border-orange-500/70 ring-4 ring-orange-500/10' : 'border border-slate-200'
+                      }`}
                     >
                       {/* Photo & Badges */}
                       <div className="relative aspect-[16/10] bg-slate-950 overflow-hidden">
@@ -337,9 +339,16 @@ export const AgendaPage = ({ onPlayVideo }) => {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                          <span className="px-2.5 py-1 rounded-full bg-[#FF6D00] text-white text-[10px] font-black uppercase tracking-wider">
-                            Palestra &amp; Negócios
-                          </span>
+                          {lec.isRespiraCase ? (
+                            <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-orange-600 to-amber-600 text-white text-[10px] font-black uppercase tracking-wider shadow-sm flex items-center gap-1">
+                              <Sparkles className="w-3 h-3 text-amber-200" />
+                              Case Respira Comunicação
+                            </span>
+                          ) : (
+                            <span className="px-2.5 py-1 rounded-full bg-[#FF6D00] text-white text-[10px] font-black uppercase tracking-wider">
+                              Palestra &amp; Negócios
+                            </span>
+                          )}
                           <span className="px-2.5 py-1 rounded-full bg-slate-900/85 backdrop-blur-md text-amber-300 text-[10px] font-bold">
                             {lec.badge}
                           </span>

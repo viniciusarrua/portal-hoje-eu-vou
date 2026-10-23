@@ -27,7 +27,14 @@ export const LecturesProvider = ({ children }) => {
   useEffect(() => {
     fetchPortalData().then(serverData => {
       if (serverData?.lectures && Array.isArray(serverData.lectures) && serverData.lectures.length > 0) {
-        setLectures(serverData.lectures);
+        const merged = [...serverData.lectures];
+        DEFAULT_LECTURES.forEach(d => {
+          if (!merged.some(m => m.id === d.id)) {
+            if (d.isRespiraCase) merged.unshift(d);
+            else merged.push(d);
+          }
+        });
+        setLectures(merged);
       }
       isLoadedFromServer.current = true;
     });

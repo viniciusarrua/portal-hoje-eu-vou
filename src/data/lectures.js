@@ -1,5 +1,57 @@
 export const LECTURES = [
   {
+    id: 'lucia-helena-galvao-filosofia-vida-negocios',
+    slug: 'lucia-helena-galvao-palestra',
+    speakerSlug: 'lucia-helena-galvao',
+    title: 'Como Superar Limites Internos & Construir Sentido: Filosofia Prática para a Vida e os Negócios',
+    theme: 'Filosofia Prática, Autoliderança, Inteligência Emocional e Propósito',
+    badge: 'Case Oficial Respira Comunicação • Palestra Magna',
+    category: 'palestras',
+    isFeatured: true,
+    isRespiraCase: true,
+    date: '26 de Novembro de 2026',
+    isoDate: '2026-11-26',
+    time: '19:30',
+    venue: 'Teatro Mauá',
+    address: 'Rua Cristóvão Colombo, 367 - Centro, Santa Cruz do Sul - RS',
+    city: 'Santa Cruz do Sul',
+    ticketPrice: 'R$ 90 (Solidário + 1kg alimento) • R$ 130 (Plateia VIP)',
+    ticketUrl: 'https://sympla.com.br/lucia-helena-galvao-santa-cruz',
+    certificate: 'Certificado oficial de participação (4 horas) e credenciamento VIP',
+    targetAudience: 'Empresários, líderes, educadores, estudantes universitários e todos que buscam profundidade, clareza mental e sentido em suas jornadas.',
+    coverImage: '/palestras/lucia-helena-galvao.jpg',
+    synopsis: 'Uma noite histórica em Santa Cruz do Sul! Produzida e realizada com a curadoria oficial da Agência Respira Comunicação, a aclamada filósofa, escritora e palestrante internacional Prof.ª Lúcia Helena Galvão sobe ao palco do tradicional Teatro Mauá para uma conferência transformadora sobre superação de barreiras internas, inteligência estoica e construção de um propósito genuíno em tempos velozes.',
+    topics: [
+      'A arte de vencer a si mesmo: superando medos, procrastinação e sabotadores internos',
+      'Filosofia estoica aplicada ao cotidiano dos negócios, liderança e tomadas de decisão',
+      'Como preservar paz de espírito e discernimento em meio à sobrecarga de estímulos',
+      'Construindo um legado com significado: ética, virtudes e impacto na comunidade'
+    ],
+    // Perfil do Palestrante
+    speakerName: 'Prof.ª Lúcia Helena Galvão',
+    speakerRole: 'Filósofa, Escritora, Poetisa & Professora da Nova Acrópole há mais de 35 anos',
+    speakerPhoto: '/palestras/lucia-helena-galvao.jpg',
+    speakerBio: 'Prof.ª Lúcia Helena Galvão é uma das pensadoras mais queridas e ouvidas do Brasil contemporâneo. Professora voluntária da Nova Acrópole há mais de três décadas, é autora de inúmeros livros e peças teatrais filosóficas, acumulando mais de 100 milhões de visualizações em suas aulas e palestras. Sua voz serena e profunda inspira multidões a alinharem reflexão e ação no dia a dia.',
+    speakerCredentials: [
+      'Mais de 35 anos dedicados ao ensino da filosofia clássica à maneira oriental e ocidental',
+      'Autora de best-sellers e peças teatrais aclamadas nacionalmente',
+      'Mais de 100 milhões de visualizações e mais de 1 milhão de alunos no YouTube',
+      'Palestrante magna em convenções de alta liderança, universidades e fóruns do Brasil e exterior'
+    ],
+    speakerContact: {
+      whatsapp: '5551999887766',
+      email: 'contato@respiracomunicacao.com.br',
+      instagram: '@luciahelenagalvao',
+      website: 'https://nova-acropole.org.br',
+      bookingInfo: 'Evento contratado e produzido exclusivamente pela Agência Respira Comunicação para Santa Cruz do Sul e região.'
+    },
+    // Vídeo Convite
+    videoConviteUrl: 'https://www.youtube.com/watch?v=l03Ph0bR6N4',
+    videoConviteId: 'l03Ph0bR6N4',
+    videoConviteNote: 'Prof.ª Lúcia Helena Galvão e a Agência Respira Comunicação convidam toda Santa Cruz do Sul e o Vale do Rio Pardo para este grande encontro no Teatro Mauá!',
+    organizer: 'Agência Respira Comunicação (Case Oficial)'
+  },
+  {
     id: 'marcos-piangers-o-poder-do-entusiasmo',
     slug: 'marcos-piangers-palestra',
     speakerSlug: 'marcos-piangers',

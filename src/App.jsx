@@ -41,6 +41,8 @@ import { SocialActionDetailPage } from './pages/SocialActionDetailPage';
 import { DynamicDirectSlugPage } from './pages/DynamicDirectSlugPage';
 import { PodcastPage } from './pages/PodcastPage';
 import { StorePage } from './pages/StorePage';
+import { AboutPage } from './pages/AboutPage';
+import { UsefulInfoPage } from './pages/UsefulInfoPage';
 
 // ScrollToTop Helper
 function ScrollToTop() {
@@ -112,6 +114,9 @@ export function App() {
                                 <Route path="/acao-social/:id" element={<SocialActionDetailPage onPlayVideo={handlePlayVideo} />} />
                                 <Route path="/campanha/:id" element={<SocialActionDetailPage onPlayVideo={handlePlayVideo} />} />
                                 <Route path="/podcast" element={<PodcastPage />} />
+                                <Route path="/sobre" element={<AboutPage />} />
+                                <Route path="/informacoes-uteis" element={<UsefulInfoPage />} />
+                                <Route path="/como-chegar" element={<UsefulInfoPage />} />
                                 <Route path="/loja" element={<StorePage />} />
                                 <Route path="/produtos" element={<StorePage />} />
                                 <Route path="/anuncie" element={<MediaKitPage />} />

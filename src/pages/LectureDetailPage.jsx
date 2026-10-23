@@ -156,6 +156,15 @@ export const LectureDetailPage = ({ onPlayVideo, forcedId }) => {
                   {lecture.title}
                 </h1>
 
+                {lecture.isRespiraCase && (
+                  <div className="pt-2 flex justify-center lg:justify-start">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-orange-500/25 to-amber-500/25 border border-orange-500/50 text-orange-300 text-xs font-black uppercase tracking-wider shadow-md">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                      <span>Case Oficial • Produção Exclusiva Agência Respira Comunicação</span>
+                    </div>
+                  </div>
+                )}
+
                 {lecture.organizer && (
                   <div className="flex items-center justify-center lg:justify-start gap-2 pt-1">
                     <span className="text-xs text-slate-400 font-medium">
