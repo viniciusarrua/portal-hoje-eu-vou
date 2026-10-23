@@ -201,6 +201,24 @@ export const DEFAULT_AGENDA_TOP_BANNER = {
   sponsorTag: 'Cota Comercial Vendida • Agência Respira'
 };
 
+// Initial default top banner for Palestras & Workshops category (Prof.ª Lúcia Helena Galvão)
+export const DEFAULT_PALESTRAS_TOP_BANNER = {
+  active: true,
+  badge: 'CASE OFICIAL RESPIRA COMUNICAÇÃO • PALESTRA MAGNA',
+  speakerName: 'Prof.ª Lúcia Helena Galvão',
+  title: 'Prof.ª Lúcia Helena Galvão no Teatro Mauá',
+  titleAccent: 'Como Superar Limites Internos & Construir Sentido',
+  subtitle: 'Filosofia prática para a vida e os negócios. Uma noite histórica em Santa Cruz do Sul com a curadoria e produção oficial da Agência Respira Comunicação.',
+  dateLabel: '26 de Novembro de 2026 às 19h30',
+  venue: 'Teatro Mauá, Santa Cruz do Sul - RS',
+  image: '/palestras/lucia-helena-galvao.jpg',
+  videoId: 'l03Ph0bR6N4',
+  ctaText: 'Garantir Ingresso / Ver Página',
+  ctaUrl: '/lucia-helena-galvao-palestra',
+  whatsapp: '5551999887766',
+  whatsappMessage: 'Olá! Gostaria de informações sobre a Palestra Magna de Lúcia Helena Galvão em Santa Cruz do Sul.'
+};
+
 const BannersContext = createContext(null);
 
 const STORAGE_KEY = 'hoje_eu_vou_banners_v3';
@@ -399,6 +417,14 @@ export const BannersProvider = ({ children }) => {
     } catch (e) { console.error(e); }
   }, [agendaTopBanner]);
 
+  useEffect(() => {
+    if (!isLoadedFromServer.current) return;
+    try {
+      localStorage.setItem(`${STORAGE_KEY}_palestras_top`, JSON.stringify(palestrasTopBanner));
+      savePortalData('palestrasTopBanner', palestrasTopBanner);
+    } catch (e) { console.error(e); }
+  }, [palestrasTopBanner]);
+
   // HERO SLIDES CRUD
   const addHeroSlide = (slide) => {
     const newSlide = {
@@ -481,6 +507,10 @@ export const BannersProvider = ({ children }) => {
     setAgendaTopBanner(prev => ({ ...prev, ...fields }));
   };
 
+  const updatePalestrasTopBanner = (fields) => {
+    setPalestrasTopBanner(prev => ({ ...prev, ...fields }));
+  };
+
   // RESET TO DEFAULTS
   const resetBannersToDefaults = () => {
     setHeroSlides(DEFAULT_HERO_SLIDES);
@@ -490,6 +520,8 @@ export const BannersProvider = ({ children }) => {
     setMidBanner(DEFAULT_MID_BANNER);
     setSiteTexts(DEFAULT_SITE_TEXTS);
     setAgendaTopBanner(DEFAULT_AGENDA_TOP_BANNER);
+    setPalestrasTopBanner(DEFAULT_PALESTRAS_TOP_BANNER);
+    localStorage.removeItem(`${STORAGE_KEY}_palestras_top`);
     localStorage.removeItem(`${STORAGE_KEY}_hero`);
     localStorage.removeItem(`${STORAGE_KEY}_infeed`);
     localStorage.removeItem(`${STORAGE_KEY}_box`);
@@ -509,6 +541,8 @@ export const BannersProvider = ({ children }) => {
         midBanner,
         siteTexts,
         agendaTopBanner,
+        palestrasTopBanner,
+        updatePalestrasTopBanner,
         addHeroSlide,
         updateHeroSlide,
         deleteHeroSlide,

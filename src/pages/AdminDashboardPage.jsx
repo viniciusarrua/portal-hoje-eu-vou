@@ -110,6 +110,8 @@ export const AdminDashboardPage = () => {
     updateSiteTexts,
     agendaTopBanner,
     updateAgendaTopBanner,
+    palestrasTopBanner,
+    updatePalestrasTopBanner,
     resetBannersToDefaults
   } = useBanners();
 
@@ -690,6 +692,19 @@ export const AdminDashboardPage = () => {
     if (agendaTopBanner) setAgendaBannerFormData(agendaTopBanner);
   }, [agendaTopBanner]);
 
+  // Palestras Category Top Banner Form (Prof.ª Lúcia Helena Galvão)
+  const [palestrasBannerFormData, setPalestrasBannerFormData] = useState(palestrasTopBanner || {});
+  useEffect(() => {
+    if (palestrasTopBanner) setPalestrasBannerFormData(palestrasTopBanner);
+  }, [palestrasTopBanner]);
+
+  const handleSavePalestrasTopBanner = (e) => {
+    e.preventDefault();
+    updatePalestrasTopBanner(palestrasBannerFormData);
+    setSuccessToast('Banner Topo da Categoria Palestras & Workshops salvo com sucesso!');
+    setTimeout(() => setSuccessToast(''), 3500);
+  };
+
   const handleOpenCreateEvent = () => {
     setEditingEventId(null);
     setEventFormData(emptyEventForm);
@@ -982,6 +997,7 @@ export const AdminDashboardPage = () => {
   // Initial Form Data for Advertiser Creation/Editing
   const emptyForm = {
     name: '',
+    slug: '',
     segment: 'Gastronomia Germânica & Cervejaria',
     tagline: '',
     badge: 'Parceiro Oficial Respira',
@@ -1041,6 +1057,7 @@ export const AdminDashboardPage = () => {
     setHeroFileName(isBase64Hero ? 'capa-personalizada.jpg' : '');
     setFormData({
       name: adv.name || '',
+      slug: adv.slug || adv.id || '',
       segment: adv.segment || '',
       tagline: adv.tagline || '',
       badge: adv.badge || 'Parceiro Oficial',
@@ -1083,8 +1100,17 @@ export const AdminDashboardPage = () => {
     e.preventDefault();
     if (!formData.name) return;
 
+    const cleanSlug = (formData.slug || formData.name || 'anunciante')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9-_]/g, '-')
+      .replace(/--+/g, '-')
+      .replace(/(^-|-$)/g, '');
+
     const formattedPayload = {
       name: formData.name,
+      slug: cleanSlug,
       segment: formData.segment,
       tagline: formData.tagline || 'Experiência exclusiva em Santa Cruz do Sul',
       badge: formData.badge || 'Parceiro Oficial',
@@ -1845,10 +1871,11 @@ export const AdminDashboardPage = () => {
 
                         <button
                           onClick={() => handleOpenEditModal(adv)}
-                          className="p-2 rounded-lg text-slate-600 hover:text-blue-700 hover:bg-slate-100 transition-colors border border-slate-200"
-                          title="Editar Conteúdo da Página"
+                          className="px-2.5 py-1.5 rounded-lg text-slate-700 hover:text-[#FF6D00] hover:bg-slate-100 transition-colors border border-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                          title="Customizar Slug e Conteúdo da Página do Cliente"
                         >
-                          <Edit3 className="w-4 h-4" />
+                          <Edit3 className="w-3.5 h-3.5" />
+                          <span>Editar / Slug</span>
                         </button>
 
                         <button
@@ -3191,10 +3218,183 @@ export const AdminDashboardPage = () => {
                         className="px-6 py-3 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-bold transition-all shadow-md flex items-center gap-2"
                       >
                         <Check className="w-4 h-4" />
-                        <span>Salvar Banner da Agenda</span>
+                        <span>Salvar Banner da Agenda Geral</span>
                       </button>
                     </div>
                   </form>
+
+                  {/* SEÇÃO ADICIONAL: BANNER TOPO DA CATEGORIA PALESTRAS & WORKSHOPS (LÚCIA HELENA GALVÃO) */}
+                  <div className="pt-8 border-t border-slate-200 space-y-6">
+                    <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-start gap-3">
+                      <Sparkles className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                      <div className="text-xs text-amber-950">
+                        <strong className="block font-bold">Banner Topo da Categoria Palestras &amp; Workshops (Case Oficial Respira)</strong>
+                        Este banner substitui o topo de /agenda quando o usuário clica no filtro ou acessa a categoria de Palestras (<code className="text-amber-800 bg-white px-1.5 py-0.5 rounded border border-amber-200 font-mono">/palestras</code> ou <code className="text-amber-800 bg-white px-1.5 py-0.5 rounded border border-amber-200 font-mono">/agenda?cat=palestras</code>).
+                      </div>
+                    </div>
+
+                    {/* Live Preview Palestras Banner */}
+                    <div className="space-y-2">
+                      <span className="text-xs font-bold text-slate-700 block">Prévia em Tempo Real (Banner Palestras):</span>
+                      <div className="relative rounded-2xl overflow-hidden shadow-xl border-2 border-orange-500/70 bg-slate-950 text-white p-6">
+                        <img
+                          src={palestrasBannerFormData.image || '/palestras/lucia-helena-galvao.jpg'}
+                          alt="Preview Palestras"
+                          className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-transparent pointer-events-none" />
+                        <div className="relative z-10 max-w-xl space-y-2">
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-gradient-to-r from-orange-600 to-amber-600 text-white inline-block">
+                            {palestrasBannerFormData.badge || 'CASE OFICIAL RESPIRA COMUNICAÇÃO • PALESTRA MAGNA'}
+                          </span>
+                          <h4 className="text-xl font-black text-white">
+                            {palestrasBannerFormData.title} <span className="text-amber-400 font-normal">{palestrasBannerFormData.titleAccent}</span>
+                          </h4>
+                          <p className="text-xs text-slate-200 line-clamp-2">
+                            {palestrasBannerFormData.subtitle}
+                          </p>
+                          <div className="pt-2 flex items-center gap-2">
+                            <span className="px-3 py-1.5 rounded-lg bg-[#FF6D00] text-white text-xs font-bold">
+                              {palestrasBannerFormData.ctaText || 'Garantir Ingresso / Ver Página'}
+                            </span>
+                            <span className="text-xs text-slate-400 font-mono">Link: {palestrasBannerFormData.ctaUrl}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <form onSubmit={handleSavePalestrasTopBanner} className="space-y-5 bg-amber-50/40 p-6 rounded-2xl border border-amber-200/80">
+                      <div className="flex items-center justify-between pb-3 border-b border-amber-200/60">
+                        <div>
+                          <span className="text-xs font-bold text-slate-900 block">Exibir Banner no Topo da Categoria Palestras</span>
+                          <span className="text-[11px] text-slate-500">Exibição de destaque para a Palestra Magna de Prof.ª Lúcia Helena Galvão</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setPalestrasBannerFormData(prev => ({ ...prev, active: !prev.active }))}
+                          className={`px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors ${
+                            palestrasBannerFormData.active !== false
+                              ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                              : 'bg-slate-200 text-slate-600'
+                          }`}
+                        >
+                          {palestrasBannerFormData.active !== false ? '● Banner Ativo no Ar' : '○ Banner Pausado'}
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-700 mb-1">Título do Banner *</label>
+                          <input
+                            type="text"
+                            required
+                            value={palestrasBannerFormData.title || ''}
+                            onChange={(e) => setPalestrasBannerFormData({ ...palestrasBannerFormData, title: e.target.value })}
+                            className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white"
+                            placeholder="Ex: Prof.ª Lúcia Helena Galvão no Teatro Mauá"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-700 mb-1">Complemento / Subtítulo</label>
+                          <input
+                            type="text"
+                            value={palestrasBannerFormData.titleAccent || ''}
+                            onChange={(e) => setPalestrasBannerFormData({ ...palestrasBannerFormData, titleAccent: e.target.value })}
+                            className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white"
+                            placeholder="Ex: Como Superar Limites Internos &amp; Construir Sentido"
+                          />
+                        </div>
+
+                        <div className="sm:col-span-2">
+                          <label className="block text-xs font-semibold text-slate-700 mb-1">Texto Descritivo do Banner</label>
+                          <textarea
+                            rows={2}
+                            value={palestrasBannerFormData.subtitle || ''}
+                            onChange={(e) => setPalestrasBannerFormData({ ...palestrasBannerFormData, subtitle: e.target.value })}
+                            className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white"
+                            placeholder="Descrição da palestra..."
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-700 mb-1">Data e Horário</label>
+                          <input
+                            type="text"
+                            value={palestrasBannerFormData.dateLabel || ''}
+                            onChange={(e) => setPalestrasBannerFormData({ ...palestrasBannerFormData, dateLabel: e.target.value })}
+                            className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white"
+                            placeholder="26 de Novembro de 2026 às 19h30"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-700 mb-1">Local / Espaço</label>
+                          <input
+                            type="text"
+                            value={palestrasBannerFormData.venue || ''}
+                            onChange={(e) => setPalestrasBannerFormData({ ...palestrasBannerFormData, venue: e.target.value })}
+                            className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white"
+                            placeholder="Teatro Mauá, Santa Cruz do Sul - RS"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-700 mb-1">URL da Imagem de Fundo</label>
+                          <input
+                            type="text"
+                            value={palestrasBannerFormData.image || ''}
+                            onChange={(e) => setPalestrasBannerFormData({ ...palestrasBannerFormData, image: e.target.value })}
+                            className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white font-mono"
+                            placeholder="/palestras/lucia-helena-galvao.jpg"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-700 mb-1">ID do Vídeo Convite YouTube</label>
+                          <input
+                            type="text"
+                            value={palestrasBannerFormData.videoId || ''}
+                            onChange={(e) => setPalestrasBannerFormData({ ...palestrasBannerFormData, videoId: e.target.value })}
+                            className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white font-mono"
+                            placeholder="l03Ph0bR6N4"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-700 mb-1">Texto do Botão CTA</label>
+                          <input
+                            type="text"
+                            value={palestrasBannerFormData.ctaText || ''}
+                            onChange={(e) => setPalestrasBannerFormData({ ...palestrasBannerFormData, ctaText: e.target.value })}
+                            className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white"
+                            placeholder="Garantir Ingresso / Ver Página"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-700 mb-1">Link do Botão CTA</label>
+                          <input
+                            type="text"
+                            value={palestrasBannerFormData.ctaUrl || ''}
+                            onChange={(e) => setPalestrasBannerFormData({ ...palestrasBannerFormData, ctaUrl: e.target.value })}
+                            className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white font-mono"
+                            placeholder="/lucia-helena-galvao-palestra"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="pt-2 flex justify-end">
+                        <button
+                          type="submit"
+                          className="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-all shadow-md flex items-center gap-2"
+                        >
+                          <Check className="w-4 h-4" />
+                          <span>Salvar Banner da Categoria Palestras</span>
+                        </button>
+                      </div>
+                    </form>
+                  </div>
                 </div>
               )}
 
@@ -4987,9 +5187,51 @@ export const AdminDashboardPage = () => {
                       required
                       placeholder="Ex: Cervejaria Sonnenbier Santa Cruz"
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+                      onChange={(e) => {
+                        const newName = e.target.value;
+                        if (!editingAdvId && (!formData.slug || formData.slug === formData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'))) {
+                          const autoSlug = newName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9-_]/g, '-').replace(/--+/g, '-');
+                          setFormData({ ...formData, name: newName, slug: autoSlug });
+                        } else {
+                          setFormData({ ...formData, name: newName });
+                        }
+                      }}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-700 font-semibold"
                     />
+                  </div>
+
+                  {/* CUSTOM SLUG FIELD */}
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1 flex items-center justify-between">
+                      <span>Slug / Link Personalizado do Cliente *</span>
+                      <span className="text-[10px] text-slate-400 font-mono font-normal">
+                        hjeuvou.com.br/<strong>{formData.slug || 'slug-do-cliente'}</strong>
+                      </span>
+                    </label>
+                    <div className="flex items-center rounded-lg border border-slate-200 overflow-hidden focus-within:ring-1 focus-within:ring-[#FF6D00] focus-within:border-[#FF6D00] bg-white">
+                      <span className="px-3 py-2 bg-slate-100 text-slate-500 text-xs font-mono border-r border-slate-200 shrink-0">
+                        /
+                      </span>
+                      <input
+                        type="text"
+                        required
+                        placeholder="ex: minha-marca-santacruz"
+                        value={formData.slug}
+                        onChange={(e) => {
+                          const clean = e.target.value
+                            .toLowerCase()
+                            .normalize('NFD')
+                            .replace(/[\u0300-\u036f]/g, '')
+                            .replace(/[^a-z0-9-_]/g, '-')
+                            .replace(/--+/g, '-');
+                          setFormData({ ...formData, slug: clean });
+                        }}
+                        className="w-full px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none bg-white font-bold"
+                      />
+                    </div>
+                    <p className="text-[10px] text-slate-500 mt-1">
+                      URL amigável oficial do cliente. Ex: ao acessar <code className="text-[#FF6D00] font-mono">/{formData.slug || 'sua-marca'}</code> o visitante vai direto para esta página.
+                    </p>
                   </div>
 
                   <div>

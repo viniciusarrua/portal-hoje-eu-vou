@@ -10,7 +10,8 @@ import { EVENTS } from '../data/events';
 import { CATEGORIES } from '../data/categories';
 import { ADVERTISEMENTS } from '../data/advertisements';
 import { 
-  Calendar as CalendarIcon, 
+  Calendar as CalendarIcon,
+  Play, 
   Search, 
   PlusCircle, 
   X, 
@@ -32,7 +33,7 @@ import { WhatsAppIcon } from '../components/SocialIcons';
 
 export const AgendaPage = ({ onPlayVideo }) => {
   const { events } = useEvents();
-  const { agendaTopBanner } = useBanners();
+  const { agendaTopBanner, palestrasTopBanner } = useBanners();
   const { lectures } = useLectures();
   const { socialActions } = useSocialActions();
   const allEvents = events && events.length > 0 ? events : EVENTS;
@@ -111,71 +112,163 @@ export const AgendaPage = ({ onPlayVideo }) => {
     <div className="w-full bg-[#F8FAFC] min-h-screen py-12 text-slate-900 selection:bg-[#FF6D00] selection:text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
-        {/* BANNER TOPO DA AGENDA - ANUNCIANTE PAGO EM DESTAQUE */}
-        {agendaTopBanner && agendaTopBanner.active !== false && (
-          <div className="relative rounded-3xl overflow-hidden shadow-xl border border-orange-400/40 bg-slate-950 text-white">
-            {/* Background image & rich dark gradients */}
-            <div className="absolute inset-0 z-0">
-              <img
-                src={agendaTopBanner.image}
-                alt={agendaTopBanner.title}
-                className="w-full h-full object-cover opacity-35"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-transparent" />
-              <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#FF6D00]/20 rounded-full blur-3xl pointer-events-none" />
-            </div>
+        {/* BANNER TOPO DA CATEGORIA: PALESTRAS & WORKSHOPS (LÚCIA HELENA GALVÃO) OU BANNER MASTER */}
+        {selectedCategory === 'palestras' ? (
+          palestrasTopBanner && palestrasTopBanner.active !== false && (
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-orange-500/70 bg-slate-950 text-white ring-4 ring-orange-500/10">
+              {/* Background image & deep gradients */}
+              <div className="absolute inset-0 z-0">
+                <img
+                  src={palestrasTopBanner.image || '/palestras/lucia-helena-galvao.jpg'}
+                  alt={palestrasTopBanner.title}
+                  className="w-full h-full object-cover opacity-35 object-top sm:object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-transparent" />
+                <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
+              </div>
 
-            <div className="relative z-10 p-6 sm:p-10 max-w-3xl space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-[#FF6D00] text-white shadow-md flex items-center gap-1.5 animate-pulse">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{agendaTopBanner.badge || 'ANUNCIANTE PAGO • PATROCINADOR MASTER'}</span>
-                </span>
-                {agendaTopBanner.sponsorTag && (
-                  <span className="text-[11px] text-slate-300 font-medium">
-                    {agendaTopBanner.sponsorTag}
+              <div className="relative z-10 p-6 sm:p-10 max-w-3xl space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-md flex items-center gap-1.5 animate-pulse">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-200" />
+                    <span>{palestrasTopBanner.badge || 'CASE OFICIAL RESPIRA COMUNICAÇÃO • PALESTRA MAGNA'}</span>
                   </span>
-                )}
-              </div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-slate-900/80 backdrop-blur-md text-amber-300 text-[10px] font-bold border border-amber-500/30">
+                    {palestrasTopBanner.venue || 'Teatro Mauá'} • {palestrasTopBanner.dateLabel || '26 de Novembro'}
+                  </span>
+                </div>
 
-              <div>
-                <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-                  {agendaTopBanner.title}{' '}
-                  {agendaTopBanner.titleAccent && (
-                    <span className="text-[#FF6D00] font-normal">{agendaTopBanner.titleAccent}</span>
+                <div>
+                  <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-400 block">
+                    Filosofia Prática para a Vida &amp; os Negócios
+                  </span>
+                  <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight mt-1 drop-shadow-md">
+                    {palestrasTopBanner.title}{' '}
+                    {palestrasTopBanner.titleAccent && (
+                      <span className="text-amber-400 font-normal block sm:inline text-xl sm:text-3xl lg:text-4xl">
+                        — {palestrasTopBanner.titleAccent}
+                      </span>
+                    )}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-200 mt-2 leading-relaxed max-w-2xl font-normal">
+                    {palestrasTopBanner.subtitle}
+                  </p>
+                </div>
+
+                {/* Local e Horário */}
+                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300 pt-1">
+                  <span className="flex items-center gap-1.5 font-semibold text-white bg-white/10 px-3 py-1 rounded-lg border border-white/10">
+                    <CalendarIcon className="w-3.5 h-3.5 text-[#FF6D00]" />
+                    {palestrasTopBanner.dateLabel || '26 de Novembro de 2026 às 19h30'}
+                  </span>
+                  <span className="flex items-center gap-1.5 font-semibold text-white bg-white/10 px-3 py-1 rounded-lg border border-white/10">
+                    <MapPin className="w-3.5 h-3.5 text-[#FF6D00]" />
+                    {palestrasTopBanner.venue || 'Teatro Mauá, Santa Cruz do Sul'}
+                  </span>
+                </div>
+
+                {/* Ações */}
+                <div className="pt-2 flex flex-wrap items-center gap-3">
+                  {onPlayVideo && palestrasTopBanner.videoId && (
+                    <button
+                      type="button"
+                      onClick={() => onPlayVideo(palestrasTopBanner.videoId, `Vídeo Convite Oficial: ${palestrasTopBanner.title}`)}
+                      className="px-5 py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-black text-xs sm:text-sm transition-all shadow-lg flex items-center gap-2 group active:scale-95 cursor-pointer"
+                    >
+                      <Play className="w-4 h-4 fill-current group-hover:scale-110 transition-transform" />
+                      <span>Assistir Vídeo Convite</span>
+                    </button>
                   )}
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-200 mt-2 leading-relaxed max-w-2xl font-normal">
-                  {agendaTopBanner.subtitle}
-                </p>
-              </div>
 
-              {/* CTAs */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                {agendaTopBanner.ctaUrl && (
                   <Link
-                    to={agendaTopBanner.ctaUrl}
-                    className="px-6 py-3 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white font-extrabold text-xs sm:text-sm transition-all shadow-lg flex items-center gap-2 group active:scale-95"
+                    to={palestrasTopBanner.ctaUrl || '/lucia-helena-galvao-palestra'}
+                    className="px-5 py-3 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white font-extrabold text-xs sm:text-sm transition-all shadow-lg flex items-center gap-2 group active:scale-95"
                   >
-                    <span>{agendaTopBanner.ctaText || 'Ver Página do Anunciante'}</span>
+                    <span>{palestrasTopBanner.ctaText || 'Garantir Ingresso / Ver Página'}</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
-                )}
 
-                {agendaTopBanner.whatsapp && (
-                  <a
-                    href={`https://api.whatsapp.com/send?phone=${agendaTopBanner.whatsapp}&text=${encodeURIComponent(agendaTopBanner.whatsappMessage || 'Olá! Vi o banner no topo da agenda e gostaria de mais informações.')}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-bold transition-all flex items-center gap-2 hover:border-emerald-400"
-                  >
-                    <WhatsAppIcon className="w-4 h-4 fill-current text-emerald-400" />
-                    <span>Falar no WhatsApp</span>
-                  </a>
-                )}
+                  {palestrasTopBanner.whatsapp && (
+                    <a
+                      href={`https://api.whatsapp.com/send?phone=${palestrasTopBanner.whatsapp}&text=${encodeURIComponent(palestrasTopBanner.whatsappMessage || 'Olá! Gostaria de informações sobre a palestra de Lúcia Helena Galvão.')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-bold transition-all flex items-center gap-2 hover:border-emerald-400"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 fill-current text-emerald-400" />
+                      <span>Contratação &amp; Info</span>
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
+          )
+        ) : (
+          agendaTopBanner && agendaTopBanner.active !== false && (
+            <div className="relative rounded-3xl overflow-hidden shadow-xl border border-orange-400/40 bg-slate-950 text-white">
+              {/* Background image & rich dark gradients */}
+              <div className="absolute inset-0 z-0">
+                <img
+                  src={agendaTopBanner.image}
+                  alt={agendaTopBanner.title}
+                  className="w-full h-full object-cover opacity-35"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-transparent" />
+                <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#FF6D00]/20 rounded-full blur-3xl pointer-events-none" />
+              </div>
+
+              <div className="relative z-10 p-6 sm:p-10 max-w-3xl space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-[#FF6D00] text-white shadow-md flex items-center gap-1.5 animate-pulse">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>{agendaTopBanner.badge || 'ANUNCIANTE PAGO • PATROCINADOR MASTER'}</span>
+                  </span>
+                  {agendaTopBanner.sponsorTag && (
+                    <span className="text-[11px] text-slate-300 font-medium">
+                      {agendaTopBanner.sponsorTag}
+                    </span>
+                  )}
+                </div>
+
+                <div>
+                  <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                    {agendaTopBanner.title}{' '}
+                    {agendaTopBanner.titleAccent && (
+                      <span className="text-[#FF6D00] font-normal">{agendaTopBanner.titleAccent}</span>
+                    )}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-200 mt-2 leading-relaxed max-w-2xl font-normal">
+                    {agendaTopBanner.subtitle}
+                  </p>
+                </div>
+
+                {/* CTAs */}
+                <div className="pt-2 flex flex-wrap items-center gap-3">
+                  {agendaTopBanner.ctaUrl && (
+                    <Link
+                      to={agendaTopBanner.ctaUrl}
+                      className="px-6 py-3 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white font-extrabold text-xs sm:text-sm transition-all shadow-lg flex items-center gap-2 group active:scale-95"
+                    >
+                      <span>{agendaTopBanner.ctaText || 'Ver Página do Anunciante'}</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  )}
+
+                  {agendaTopBanner.whatsapp && (
+                    <a
+                      href={`https://api.whatsapp.com/send?phone=${agendaTopBanner.whatsapp}&text=${encodeURIComponent(agendaTopBanner.whatsappMessage || 'Olá! Vi o banner no topo da agenda e gostaria de mais informações.')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-bold transition-all flex items-center gap-2 hover:border-emerald-400"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 fill-current text-emerald-400" />
+                      <span>Falar no WhatsApp</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          )
         )}
 
         {/* Header */}
