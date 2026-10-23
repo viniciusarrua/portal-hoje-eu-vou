@@ -30,7 +30,7 @@ export const VideoConviteSection = ({
   };
 
   const handleShareWhatsApp = () => {
-    const message = `🎬 *Assista ao Vídeo Convite Oficial!*\n\n${inviterName ? `*${inviterName}*` : 'A produção'} gravou um recado especial convidando Santa Cruz do Sul e região para *${title || 'este evento'}*!\n\n📅 ${eventDate || 'Confira a data'}\n📍 ${eventVenue || 'Santa Cruz do Sul'}\n\n👉 *Assista agora e garanta seu lugar:* ${finalShareUrl}`;
+    const message = `*Assista ao Vídeo Convite Oficial!*\n\n${inviterName ? `*${inviterName}*` : 'A produção'} gravou um recado especial convidando Santa Cruz do Sul e região para *${title || 'este evento'}*!\n\nData: ${eventDate || 'Confira a data'}\nLocal: ${eventVenue || 'Santa Cruz do Sul'}\n\nAssista agora e garanta seu lugar: ${finalShareUrl}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`, '_blank');
   };
 

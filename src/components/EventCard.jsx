@@ -81,7 +81,7 @@ export const EventCard = ({ event, onPlayVideo }) => {
             </span>
           ) : event.badge ? (
             <span className="px-2 py-0.5 rounded-full bg-[#FF5500] text-white text-[10px] font-bold tracking-wider uppercase shadow-xs">
-              {event.badge.replace(/[★🌿👑🏁]/g, '').trim()}
+              {event.badge.trim()}
             </span>
           ) : null}
         </div>

@@ -1863,7 +1863,7 @@ export const AdminDashboardPage = () => {
                           </h4>
 
                           <p className="text-xs text-slate-500 flex items-center gap-2">
-                            <span>📍 {ev.location}</span>
+                            <span className="flex items-center gap-1"><MapPin className="w-3 h-3 text-slate-400 shrink-0" /> {ev.location}</span>
                             <span>•</span>
                             <span className="text-slate-700 font-semibold">{ev.price}</span>
                             {ev.ticketUrl && (
@@ -2006,7 +2006,10 @@ export const AdminDashboardPage = () => {
                               {stay.typeName || stay.type}
                             </span>
                             <span className="text-slate-300">•</span>
-                            <span className="text-xs text-slate-500 font-medium">📍 {stay.neighborhood}, {stay.city}</span>
+                            <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
+                              <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                              <span>{stay.neighborhood}, {stay.city}</span>
+                            </span>
                             {stay.rating && (
                               <span className="text-xs font-bold text-amber-600 flex items-center gap-0.5">
                                 ★ {stay.rating}
@@ -2240,21 +2243,28 @@ export const AdminDashboardPage = () => {
                               <span className="text-xs text-slate-500 font-medium">
                                 {slide.mediaType === 'video' && slide.videoUrl ? (
                                   getYouTubeId(slide.videoUrl) ? (
-                                    <span className="text-[#FF6D00] font-bold">🔴 Somente Vídeo (YouTube)</span>
+                                    <span className="text-[#FF6D00] font-bold flex items-center gap-1">
+                                      <span className="w-2 h-2 rounded-full bg-red-500 inline-block" /> Vídeo (YouTube)
+                                    </span>
                                   ) : (
-                                    <span className="text-[#FF6D00] font-bold">🎬 Somente Vídeo (MP4)</span>
+                                    <span className="text-[#FF6D00] font-bold flex items-center gap-1">
+                                      <Video className="w-3 h-3" /> Vídeo (MP4)
+                                    </span>
                                   )
                                 ) : (
-                                  <span className="text-slate-700 font-bold">🖼️ Somente Imagem</span>
+                                  <span className="text-slate-700 font-bold flex items-center gap-1">
+                                    <Image className="w-3 h-3" /> Somente Imagem
+                                  </span>
                                 )}
                               </span>
                               <span className="text-xs text-slate-400">•</span>
-                              <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-mono font-bold border border-slate-200" title="Tempo de exibição deste slide">
-                                ⏱️ {slide.durationSeconds || 12}s
+                              <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-mono font-bold border border-slate-200 inline-flex items-center gap-1" title="Tempo de exibição deste slide">
+                                <Clock className="w-3 h-3 text-slate-400" />
+                                <span>{slide.durationSeconds || 12}s</span>
                               </span>
                               {slide.mediaType === 'video' && slide.videoUrl && Number(slide.videoStartSeconds) > 0 && (
                                 <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-mono font-bold border border-amber-200" title="Ponto de partida / início do vídeo">
-                                  ▶ Início: {slide.videoStartSeconds}s
+                                  Início: {slide.videoStartSeconds}s
                                 </span>
                               )}
                             </div>
@@ -2526,8 +2536,9 @@ export const AdminDashboardPage = () => {
                             onChange={(e) => updateTopBillboard({ active: e.target.checked })}
                             className="w-4 h-4 rounded text-[#FF6D00] focus:ring-[#FF6D00]"
                           />
-                          <span className="text-xs font-bold text-slate-800">
-                            {topBillboard?.active !== false ? '🟢 No Ar' : '⚪ Pausado'}
+                          <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                            <span className={`w-2 h-2 rounded-full ${topBillboard?.active !== false ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+                            <span>{topBillboard?.active !== false ? 'No Ar' : 'Pausado'}</span>
                           </span>
                         </label>
                         <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200">
@@ -2595,8 +2606,9 @@ export const AdminDashboardPage = () => {
                             onChange={(e) => updateMidBanner({ active: e.target.checked })}
                             className="w-4 h-4 rounded text-[#FF6D00] focus:ring-[#FF6D00]"
                           />
-                          <span className="text-xs font-bold text-slate-800">
-                            {midBanner?.active !== false ? '🟢 No Ar' : '⚪ Pausado'}
+                          <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                            <span className={`w-2 h-2 rounded-full ${midBanner?.active !== false ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+                            <span>{midBanner?.active !== false ? 'No Ar' : 'Pausado'}</span>
                           </span>
                         </label>
                         <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
@@ -3137,8 +3149,9 @@ export const AdminDashboardPage = () => {
                           </span>
                           <div className="absolute bottom-3 left-3 right-3 text-white text-xs flex items-center justify-between">
                             <span className="text-slate-300 font-medium">{ep.date}</span>
-                            <span className="font-mono bg-black/60 px-2 py-0.5 rounded text-[11px] font-bold">
-                              ⏱️ {ep.duration}
+                            <span className="font-mono bg-black/60 px-2 py-0.5 rounded text-[11px] font-bold flex items-center gap-1">
+                              <Clock className="w-3 h-3 text-slate-400" />
+                              <span>{ep.duration}</span>
                             </span>
                           </div>
                         </div>
@@ -3165,8 +3178,9 @@ export const AdminDashboardPage = () => {
                                 <Tv className="w-3 h-3" /> Videocast
                               </span>
                             )}
-                            <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">
-                              📍 {ep.city}
+                            <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium flex items-center gap-1">
+                              <MapPin className="w-3 h-3 text-slate-400" />
+                              <span>{ep.city}</span>
                             </span>
                           </div>
                         </div>
@@ -3543,7 +3557,10 @@ export const AdminDashboardPage = () => {
 
                           <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
                             <span>Ingressos: <strong className="text-emerald-700">{show.ticketPrice}</strong></span>
-                            <span>⏱️ {show.duration}</span>
+                            <span className="flex items-center gap-1">
+                              <Clock className="w-3 h-3 text-slate-400" />
+                              <span>{show.duration}</span>
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -4267,7 +4284,7 @@ export const AdminDashboardPage = () => {
                           </div>
                           <div>
                             <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                              🎬 Somente Vídeo
+                              Somente Vídeo
                               {bannerFormData.mediaType === 'video' && <span className="text-[10px] text-[#FF6D00] font-black uppercase">● Selecionado</span>}
                             </div>
                             <p className="text-[11px] text-slate-500 mt-1 leading-snug">
@@ -4290,7 +4307,7 @@ export const AdminDashboardPage = () => {
                           </div>
                           <div>
                             <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                              🖼️ Somente Imagem
+                              Somente Imagem
                               {(bannerFormData.mediaType === 'image' || bannerFormData.mediaType === 'static') && <span className="text-[10px] text-[#FF6D00] font-black uppercase">● Selecionado</span>}
                             </div>
                             <p className="text-[11px] text-slate-500 mt-1 leading-snug">
@@ -4475,7 +4492,7 @@ export const AdminDashboardPage = () => {
                           ))}
                           {Number(bannerFormData.videoStartSeconds) > 0 && (
                             <span className="text-[11px] font-bold text-[#FF6D00] ml-auto bg-orange-100/70 px-2.5 py-0.5 rounded-full border border-orange-200">
-                              ▶ Início aos {Math.floor(Number(bannerFormData.videoStartSeconds) / 60) > 0 ? `${Math.floor(Number(bannerFormData.videoStartSeconds) / 60)}m ` : ''}{Number(bannerFormData.videoStartSeconds) % 60}s
+                              Início aos {Math.floor(Number(bannerFormData.videoStartSeconds) / 60) > 0 ? `${Math.floor(Number(bannerFormData.videoStartSeconds) / 60)}m ` : ''}{Number(bannerFormData.videoStartSeconds) % 60}s
                             </span>
                           )}
                         </div>

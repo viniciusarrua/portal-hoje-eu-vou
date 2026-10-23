@@ -69,7 +69,7 @@ export const NavbarWeatherPill = () => {
             </div>
 
             <p className="text-[11px] text-slate-300 leading-snug">
-              💡 {info.tip}
+              <strong className="text-amber-300 font-semibold">Dica: </strong>{info.tip}
             </p>
 
             <div className="grid grid-cols-4 gap-1.5 pt-1 text-center">
@@ -158,7 +158,9 @@ export const HomeWeatherWidget = () => {
 
           {/* Dica Hoje Eu Vou */}
           <div className="p-3.5 rounded-2xl bg-black/20 backdrop-blur-md border border-white/20 text-xs text-white flex items-start gap-2.5 shadow-xs">
-            <span className="p-1 rounded-lg bg-white/20 text-white shrink-0 text-sm">💡</span>
+            <span className="p-1 rounded-lg bg-white/20 text-amber-300 shrink-0">
+              <Sparkles className="w-4 h-4" />
+            </span>
             <div className="leading-relaxed">
               <strong className="text-amber-200 font-bold">Dica Hoje Eu Vou: </strong>
               <span className="text-white/95 font-medium">{info.tip}</span>

@@ -153,8 +153,9 @@ export const StayDetailPage = ({ forcedId }) => {
               alt={stay.name}
               className="w-full h-full object-cover"
             />
-            <div className="absolute bottom-4 left-4 text-white bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-xl text-xs font-medium">
-              📍 {stay.address}
+            <div className="absolute bottom-4 left-4 text-white bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#FF6D00]" />
+              <span>{stay.address}</span>
             </div>
           </div>
 
@@ -191,7 +192,7 @@ export const StayDetailPage = ({ forcedId }) => {
 
               {stay.distance && (
                 <div className="p-4 rounded-2xl bg-orange-50/70 border border-orange-200/60 text-xs sm:text-sm text-orange-950 font-medium flex items-center gap-2">
-                  <span className="text-base">📍</span>
+                  <MapPin className="w-4 h-4 text-[#FF6D00] shrink-0" />
                   <span><strong>Localização estratégica:</strong> {stay.distance}</span>
                 </div>
               )}

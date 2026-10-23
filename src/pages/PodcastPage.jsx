@@ -23,7 +23,8 @@ import {
   RotateCw,
   ChevronRight,
   Tv,
-  Sparkles
+  Sparkles,
+  Star
 } from 'lucide-react';
 
 export const PodcastPage = () => {
@@ -147,8 +148,9 @@ export const PodcastPage = () => {
                 <span className="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold border border-slate-700">
                   {episodes.length} Episódios Disponíveis
                 </span>
-                <span className="px-3 py-1 rounded-full bg-slate-800 text-amber-300 text-xs font-semibold border border-slate-700">
-                  {showInfo?.stats?.rating || '5.0 ★★★★★'}
+                <span className="px-3 py-1 rounded-full bg-slate-800 text-amber-300 text-xs font-semibold border border-slate-700 flex items-center gap-1">
+                  <Star className="w-3.5 h-3.5 fill-current text-amber-400" />
+                  <span>{showInfo?.stats?.rating || '5.0'}</span>
                 </span>
               </div>
 

@@ -7,7 +7,7 @@ export const PODCAST_SHOW = {
   stats: {
     episodes: 5,
     listeners: '14.8k+',
-    rating: '5.0 ★★★★★'
+    rating: '5.0'
   },
   platforms: [
     { name: 'Spotify', url: 'https://spotify.com' },

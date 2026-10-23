@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, MapPin, Sparkles, ArrowRight, Flame, Ticket, CheckCircle2, Calendar } from 'lucide-react';
+import { Clock, MapPin, Sparkles, ArrowRight, Ticket, CheckCircle2, Calendar } from 'lucide-react';
 import { WhatsAppIcon } from './SocialIcons';
 
 // Curated events happening TODAY
@@ -116,7 +116,7 @@ export const TodayEventsSection = ({ title, subtitle }) => {
   const capitalizedDate = todayDateString.charAt(0).toUpperCase() + todayDateString.slice(1);
 
   return (
-    <section className="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="eventos-hoje" className="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs relative overflow-hidden">
         
         {/* Header: Title "É Hoje que Eu Vou" */}
@@ -132,9 +132,8 @@ export const TodayEventsSection = ({ title, subtitle }) => {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight leading-tight flex items-center gap-2">
-              <span>{title || 'É Hoje que Eu Vou'}</span>
-              <Flame className="w-7 h-7 text-[#FF6D00] fill-current" />
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight leading-tight">
+              {title || 'É Hoje que Eu Vou'}
             </h2>
 
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl font-normal leading-relaxed">

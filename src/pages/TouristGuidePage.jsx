@@ -134,7 +134,10 @@ export const TouristGuidePage = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3 right-3 text-xs text-white bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10">
-                  <p className="font-semibold text-amber-300">💡 Dica Hoje Eu Vou:</p>
+                  <p className="font-semibold text-amber-300 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                    <span>Dica Hoje Eu Vou:</span>
+                  </p>
                   <p className="text-[11px] text-slate-200 mt-0.5">{featuredSpot.routeTip}</p>
                 </div>
               </div>

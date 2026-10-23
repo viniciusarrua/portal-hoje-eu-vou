@@ -263,8 +263,9 @@ export const StaysPage = () => {
 
                     {/* Distance Pill */}
                     {stay.distance && (
-                      <div className="text-[11px] text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/60 font-medium">
-                        📍 {stay.distance}
+                      <div className="text-[11px] text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/60 font-medium flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                        <span>{stay.distance}</span>
                       </div>
                     )}
 
