@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useBranding } from '../context/BrandingContext';
 import { BrandLogo } from './BrandLogo';
 import { NavbarWeatherPill } from './WeatherWidget';
+import { InstagramIcon, YoutubeIcon, FacebookIcon } from './SocialIcons';
 import { 
   Search, 
   Menu, 
@@ -60,6 +61,7 @@ export const Navbar = () => {
     { name: 'Saúde', path: '/saude' },
     { name: 'Estadia', path: '/estadia' },
     { name: 'Podcast', path: '/podcast' },
+    { name: 'Blog', path: '/blog' },
     { name: 'Anuncie Aqui', path: '/anuncie' },
   ];
 
@@ -175,8 +177,39 @@ export const Navbar = () => {
             <NavbarWeatherPill />
           </div>
 
-          {/* Right: Utility Links, Agency Signature & Admin Link */}
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+          {/* Right: Social Media, Utility Links, Agency Signature & Admin Link */}
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+            {/* Redes Sociais Oficiais */}
+            <div className="flex items-center gap-1.5 border-r border-slate-800 pr-2 sm:pr-3">
+              <a
+                href="https://instagram.com/respiracomunicacao"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 hover:bg-[#FF6D00] text-slate-300 hover:text-white flex items-center justify-center transition-all hover:scale-110"
+                title="Siga no Instagram"
+              >
+                <InstagramIcon className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
+              </a>
+              <a
+                href="https://facebook.com/Respiracomunicacao"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 hover:bg-[#FF6D00] text-slate-300 hover:text-white flex items-center justify-center transition-all hover:scale-110"
+                title="Siga no Facebook"
+              >
+                <FacebookIcon className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
+              </a>
+              <a
+                href="https://youtube.com/@respiracomunicacao"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 hover:bg-[#FF6D00] text-slate-300 hover:text-white flex items-center justify-center transition-all hover:scale-110"
+                title="Inscreva-se no YouTube"
+              >
+                <YoutubeIcon className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
+              </a>
+            </div>
+
             <Link
               to="/sobre"
               className="text-slate-300 hover:text-white transition-colors text-[11px] font-medium hidden md:inline"
@@ -558,6 +591,40 @@ export const Navbar = () => {
                 Produtos
               </span>
             </Link>
+          </div>
+
+          {/* Social Icons no Mobile */}
+          <div className="flex items-center justify-between px-4 py-3 bg-slate-50 rounded-2xl border border-slate-200">
+            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Redes Sociais</span>
+            <div className="flex items-center gap-2">
+              <a
+                href="https://instagram.com/respiracomunicacao"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full bg-white shadow-xs border border-slate-200 text-slate-700 hover:text-[#FF6D00] flex items-center justify-center transition-colors"
+                title="Instagram"
+              >
+                <InstagramIcon className="w-4 h-4" />
+              </a>
+              <a
+                href="https://facebook.com/Respiracomunicacao"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full bg-white shadow-xs border border-slate-200 text-slate-700 hover:text-[#FF6D00] flex items-center justify-center transition-colors"
+                title="Facebook"
+              >
+                <FacebookIcon className="w-4 h-4" />
+              </a>
+              <a
+                href="https://youtube.com/@respiracomunicacao"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full bg-white shadow-xs border border-slate-200 text-slate-700 hover:text-[#FF6D00] flex items-center justify-center transition-colors"
+                title="YouTube"
+              >
+                <YoutubeIcon className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
           {/* Action CTAs in Mobile */}

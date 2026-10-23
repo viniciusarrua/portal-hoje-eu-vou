@@ -13,7 +13,7 @@ const DEFAULT_HERO_SLIDES = [
     titleAccent: 'Santa Cruz do Sul e região.',
     subtitle: 'Fique por dentro dos melhores eventos, experiências gastronômicas e acontecimentos da cidade. Se tem rolê imperdível, você encontra aqui: Hoje Eu Vou.',
     videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-sun-rays-through-the-trees-of-a-green-forest-41539-large.mp4',
-    poster: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1600&auto=format&fit=crop',
+    poster: '',
     tagCity: 'Santa Cruz do Sul • Vera Cruz • Região',
     badge: 'GUIA OFICIAL DE EXPERIÊNCIAS',
     primaryCta: {
@@ -39,7 +39,7 @@ const DEFAULT_HERO_SLIDES = [
     titleAccent: 'o pôr do sol mais espetacular da região',
     subtitle: 'O complexo de lazer favorito das famílias de Santa Cruz, Vera Cruz e região. Caminhadas, pedaladas, patins e a clássica roda de chimarrão ao reflexo das águas.',
     videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-reflection-of-trees-in-a-lake-at-sunset-42990-large.mp4',
-    poster: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop',
+    poster: '',
     tagCity: 'Santa Cruz do Sul • Vera Cruz • Região',
     badge: 'ENTRADA FRANCA',
     primaryCta: {
@@ -65,7 +65,7 @@ const DEFAULT_HERO_SLIDES = [
     titleAccent: 'grandes shows nacionais',
     subtitle: 'A maior festa alemã do Rio Grande do Sul transforma Santa Cruz. Desfiles típicos, danças folclóricas, 40 estilos de chopp artesanal e os maiores nomes da música na arena principal.',
     videoUrl: 'https://www.youtube.com/watch?v=fJ9rUzIMcZQ',
-    poster: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1600&auto=format&fit=crop',
+    poster: '',
     tagCity: 'Parque da Oktoberfest',
     badge: 'DE 08 A 19 DE OUTUBRO',
     primaryCta: {
@@ -92,7 +92,7 @@ const DEFAULT_HERO_SLIDES = [
     titleAccent: 'O sabor da cerveja mais premiada',
     subtitle: 'No centro de Santa Cruz, 16 torneiras de chopp artesanal conectadas direto da câmara fria, hambúrgueres no pão de malte e o autêntico convívio germânico.',
     videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-pouring-beer-into-a-glass-at-a-bar-42994-large.mp4',
-    poster: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1600&auto=format&fit=crop',
+    poster: '',
     tagCity: 'Rua Marechal Floriano, 500 • Centro',
     badge: 'PARCEIRO MASTER OFICIAL',
     primaryCta: {

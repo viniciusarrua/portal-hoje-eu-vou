@@ -43,6 +43,7 @@ import { PodcastPage } from './pages/PodcastPage';
 import { StorePage } from './pages/StorePage';
 import { AboutPage } from './pages/AboutPage';
 import { UsefulInfoPage } from './pages/UsefulInfoPage';
+import { BlogPage } from './pages/BlogPage';
 
 // ScrollToTop Helper
 function ScrollToTop() {
@@ -117,6 +118,7 @@ export function App() {
                                 <Route path="/sobre" element={<AboutPage />} />
                                 <Route path="/informacoes-uteis" element={<UsefulInfoPage />} />
                                 <Route path="/como-chegar" element={<UsefulInfoPage />} />
+                                <Route path="/blog" element={<BlogPage />} />
                                 <Route path="/loja" element={<StorePage />} />
                                 <Route path="/produtos" element={<StorePage />} />
                                 <Route path="/anuncie" element={<MediaKitPage />} />

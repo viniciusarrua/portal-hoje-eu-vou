@@ -174,6 +174,7 @@ export const Footer = () => {
               <li><Link to="/pontos-turisticos" className="hover:text-white transition-colors">Pontos Turísticos &amp; Lago</Link></li>
               <li><Link to="/gastronomia" className="hover:text-white transition-colors">Gastronomia &amp; Bares</Link></li>
               <li><Link to="/estadia" className="hover:text-white transition-colors">Estadia (Hotéis, Pousadas &amp; Airbnb)</Link></li>
+              <li><Link to="/blog" className="text-amber-400 hover:text-white font-semibold transition-colors">Blog Hoje Eu Vou</Link></li>
               <li><Link to="/loja" className="text-white hover:text-[#FF6D00] font-bold flex items-center gap-1.5 transition-colors"><ShoppingBag className="w-3.5 h-3.5 text-[#FF6D00]" /><span>Loja Oficial da Marca</span></Link></li>
               <li><Link to="/cadastrar-evento" className="hover:text-white transition-colors">Divulgar Evento Grátis</Link></li>
               <li><Link to="/anuncie" className="hover:text-white transition-colors">Anuncie Aqui (Mídia Kit)</Link></li>

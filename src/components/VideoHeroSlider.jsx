@@ -27,7 +27,7 @@ export const HERO_SLIDES = [
     titleAccent: 'Santa Cruz do Sul e região.',
     subtitle: 'Fique por dentro dos melhores eventos, experiências gastronômicas e acontecimentos da cidade. Se tem rolê imperdível, você encontra aqui: Hoje Eu Vou.',
     videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-sun-rays-through-the-trees-of-a-green-forest-41539-large.mp4',
-    poster: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1600&auto=format&fit=crop',
+    poster: '',
     tagCity: 'Santa Cruz do Sul • Vera Cruz • Região',
     badge: 'GUIA OFICIAL DE EXPERIÊNCIAS',
     primaryCta: {
@@ -51,7 +51,7 @@ export const HERO_SLIDES = [
     titleAccent: 'o pôr do sol mais espetacular da região',
     subtitle: 'O complexo de lazer favorito das famílias de Santa Cruz, Vera Cruz e região. Caminhadas, pedaladas, patins e a clássica roda de chimarrão ao reflexo das águas.',
     videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-reflection-of-trees-in-a-lake-at-sunset-42990-large.mp4',
-    poster: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop',
+    poster: '',
     tagCity: 'Santa Cruz do Sul • Vera Cruz • Região',
     badge: 'ENTRADA FRANCA',
     primaryCta: {
@@ -75,7 +75,7 @@ export const HERO_SLIDES = [
     titleAccent: 'grandes shows nacionais',
     subtitle: 'A maior festa alemã do Rio Grande do Sul transforma Santa Cruz. Desfiles típicos, danças folclóricas, 40 estilos de chopp artesanal e os maiores nomes da música na arena principal.',
     videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-cheering-crowd-at-a-concert-4024-large.mp4',
-    poster: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1600&auto=format&fit=crop',
+    poster: '',
     tagCity: 'Parque da Oktoberfest',
     badge: 'DE 08 A 19 DE OUTUBRO',
     primaryCta: {
@@ -99,7 +99,7 @@ export const HERO_SLIDES = [
     titleAccent: 'O sabor da cerveja mais premiada',
     subtitle: 'No centro de Santa Cruz, 16 torneiras de chopp artesanal conectadas direto da câmara fria, hambúrgueres no pão de malte e o autêntico convívio germânico.',
     videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-pouring-beer-into-a-glass-at-a-bar-42994-large.mp4',
-    poster: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1600&auto=format&fit=crop',
+    poster: '',
     tagCity: 'Rua Borges de Medeiros, 420 • Centro',
     badge: 'COTA MASTER DISPONÍVEL PARA MARCAS',
     primaryCta: {
@@ -265,22 +265,24 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
       {/* Main Hero Container */}
       <div className="relative min-h-[580px] sm:min-h-[640px] lg:min-h-[680px] flex items-center">
         {/* Background Looping Video or Dynamic Motion Canvas */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden">
+        <div className="absolute inset-0 w-full h-full overflow-hidden bg-slate-950">
           
-          {/* Base Layer: Imagem em Movimento Contínuo (Sem travar ou engasgar) */}
-          <div className="absolute inset-0 w-full h-full overflow-hidden">
-            <img
-              src={currentSlide.poster || 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1600&auto=format&fit=crop'}
-              alt={currentSlide.title}
-              className="w-full h-full object-cover animate-motion-banner"
-              key={`motion-bg-${currentSlide.id}-${safeIndex}`}
-            />
-          </div>
+          {/* Base Layer: Imagem em Movimento Contínuo (Exibida EXCLUSIVAMENTE para banners de Imagem) */}
+          {isOnlyImage && (
+            <div className="absolute inset-0 w-full h-full overflow-hidden">
+              <img
+                src={currentSlide.poster || currentSlide.image || 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1600&auto=format&fit=crop'}
+                alt={currentSlide.title}
+                className="w-full h-full object-cover animate-motion-banner"
+                key={`motion-bg-${currentSlide.id}-${safeIndex}`}
+              />
+            </div>
+          )}
 
-          {/* Video Layer: YouTube ou MP4 com Fade-In Suave (Zero Travamento) */}
+          {/* Video Layer: YouTube ou MP4 sem imagem travando de fundo */}
           {!isOnlyImage && (
             isYouTube ? (
-              <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+              <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none bg-slate-950">
                 <iframe
                   ref={ytIframeRef}
                   key={`yt-${currentSlide.id}-${youtubeId}-${videoStartSeconds}-${safeIndex}`}
@@ -294,11 +296,9 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
                   })}
                   title={currentSlide.title}
                   onLoad={() => {
-                    setTimeout(() => setIsVideoReady(true), 600);
+                    setIsVideoReady(true);
                   }}
-                  className={`absolute top-1/2 left-1/2 w-[177.78vh] min-w-full min-h-full h-[56.25vw] -translate-x-1/2 -translate-y-1/2 pointer-events-none border-0 transition-opacity duration-700 ease-in-out ${
-                    isVideoReady ? 'opacity-100' : 'opacity-0'
-                  }`}
+                  className="absolute top-1/2 left-1/2 w-[177.78vh] min-w-full min-h-full h-[56.25vw] -translate-x-1/2 -translate-y-1/2 pointer-events-none border-0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
@@ -314,9 +314,7 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
                 onPlaying={() => setIsVideoReady(true)}
                 onCanPlay={() => setIsVideoReady(true)}
                 onError={() => setIsVideoReady(false)}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${
-                  isVideoReady ? 'opacity-100' : 'opacity-0'
-                }`}
+                className="absolute inset-0 w-full h-full object-cover"
                 key={`video-${currentSlide.videoUrl}-${safeIndex}`}
               >
                 <source src={currentSlide.videoUrl} type="video/mp4" />
