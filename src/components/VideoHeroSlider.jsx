@@ -149,6 +149,7 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
   const [isMuted, setIsMuted] = useState(true);
   const [isPausedByUser, setIsPausedByUser] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [isVideoReady, setIsVideoReady] = useState(false);
   const videoRef = useRef(null);
   const ytIframeRef = useRef(null);
 
@@ -156,6 +157,11 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
   const currentSlide = slides[safeIndex] || HERO_SLIDES[0];
 
   const isOnlyImage = currentSlide.mediaType === 'image' || currentSlide.mediaType === 'static' || !currentSlide.videoUrl;
+
+  // Reset video ready state on slide change to avoid frozen frame
+  useEffect(() => {
+    setIsVideoReady(false);
+  }, [safeIndex, currentSlide.id]);
 
   const slideDurationSeconds = Math.max(3, Number(currentSlide.durationSeconds) || 12);
   const slideDurationMs = slideDurationSeconds * 1000;
@@ -258,63 +264,64 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
     <section className="relative w-full bg-slate-950 text-white overflow-hidden">
       {/* Main Hero Container */}
       <div className="relative min-h-[580px] sm:min-h-[640px] lg:min-h-[680px] flex items-center">
-        {/* Background Looping Video or Static Graphic Banner */}
+        {/* Background Looping Video or Dynamic Motion Canvas */}
         <div className="absolute inset-0 w-full h-full overflow-hidden">
-          {isOnlyImage ? (
-            <div className="w-full h-full relative">
-              <img
-                src={currentSlide.poster}
-                alt={currentSlide.title}
-                className="w-full h-full object-cover transform scale-105 animate-kenburns transition-transform duration-1000 ease-out"
-                key={currentSlide.id}
-              />
-            </div>
-          ) : isYouTube ? (
-            <div className="w-full h-full relative overflow-hidden pointer-events-none">
-              {/* Fallback Poster while YouTube is loading */}
-              {currentSlide.poster && (
-                <img
-                  src={currentSlide.poster}
-                  alt={currentSlide.title}
-                  className="absolute inset-0 w-full h-full object-cover scale-105 animate-kenburns"
+          
+          {/* Base Layer: Imagem em Movimento Contínuo (Sem travar ou engasgar) */}
+          <div className="absolute inset-0 w-full h-full overflow-hidden">
+            <img
+              src={currentSlide.poster || 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1600&auto=format&fit=crop'}
+              alt={currentSlide.title}
+              className="w-full h-full object-cover animate-motion-banner"
+              key={`motion-bg-${currentSlide.id}-${safeIndex}`}
+            />
+          </div>
+
+          {/* Video Layer: YouTube ou MP4 com Fade-In Suave (Zero Travamento) */}
+          {!isOnlyImage && (
+            isYouTube ? (
+              <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+                <iframe
+                  ref={ytIframeRef}
+                  key={`yt-${currentSlide.id}-${youtubeId}-${videoStartSeconds}-${safeIndex}`}
+                  src={getYouTubeEmbedUrl(youtubeId, {
+                    autoplay: 1,
+                    mute: isMuted ? 1 : 0,
+                    loop: 1,
+                    controls: 0,
+                    enablejsapi: 1,
+                    start: videoStartSeconds
+                  })}
+                  title={currentSlide.title}
+                  onLoad={() => {
+                    setTimeout(() => setIsVideoReady(true), 600);
+                  }}
+                  className={`absolute top-1/2 left-1/2 w-[177.78vh] min-w-full min-h-full h-[56.25vw] -translate-x-1/2 -translate-y-1/2 pointer-events-none border-0 transition-opacity duration-700 ease-in-out ${
+                    isVideoReady ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
                 />
-              )}
-              {/* Full-bleed Scaling YouTube Iframe Player */}
-              <iframe
-                ref={ytIframeRef}
-                key={`${currentSlide.id}-${youtubeId}-${videoStartSeconds}-${safeIndex}`}
-                src={getYouTubeEmbedUrl(youtubeId, {
-                  autoplay: 1,
-                  mute: isMuted ? 1 : 0,
-                  loop: 1,
-                  controls: 0,
-                  enablejsapi: 1,
-                  start: videoStartSeconds
-                })}
-                title={currentSlide.title}
-                className="absolute top-1/2 left-1/2 w-[177.78vh] min-w-full min-h-full h-[56.25vw] -translate-x-1/2 -translate-y-1/2 pointer-events-none border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-          ) : (
-            <video
-              ref={videoRef}
-              autoPlay
-              loop
-              muted={isMuted}
-              playsInline
-              poster={currentSlide.poster}
-              className="w-full h-full object-cover transform scale-105 animate-kenburns transition-transform duration-1000 ease-out"
-              key={currentSlide.videoUrl}
-            >
-              <source src={currentSlide.videoUrl} type="video/mp4" />
-              <img
-                src={currentSlide.poster}
-                alt={currentSlide.title}
-                className="w-full h-full object-cover animate-kenburns"
-              />
-            </video>
+              </div>
+            ) : (
+              <video
+                ref={videoRef}
+                autoPlay
+                loop
+                muted={isMuted}
+                playsInline
+                preload="auto"
+                onPlaying={() => setIsVideoReady(true)}
+                onCanPlay={() => setIsVideoReady(true)}
+                onError={() => setIsVideoReady(false)}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${
+                  isVideoReady ? 'opacity-100' : 'opacity-0'
+                }`}
+                key={`video-${currentSlide.videoUrl}-${safeIndex}`}
+              >
+                <source src={currentSlide.videoUrl} type="video/mp4" />
+              </video>
+            )
           )}
 
           {/* Cinematic High-Contrast Gradient Overlay for Maximum Readability */}
@@ -322,10 +329,10 @@ export const VideoHeroSlider = ({ onPlayVideo }) => {
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent pointer-events-none" />
         </div>
 
-        {/* Real-time Video Slide Progress Line across the top of hero */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-black/50 z-40 pointer-events-none">
+        {/* Real-time Video Slide Progress Line positioned safely at bottom edge (z-20, never overlaps top navbar) */}
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/60 z-20 pointer-events-none">
           <div 
-            className="h-full bg-gradient-to-r from-[#FF5500] via-[#FF6D00] to-[#FFA000] shadow-[0_0_10px_rgba(255,109,0,0.9)] transition-all duration-75 ease-linear"
+            className="h-full bg-gradient-to-r from-[#FF5500] via-[#FF6D00] to-[#FFA000] shadow-[0_0_8px_rgba(255,109,0,0.8)] transition-all duration-75 ease-linear"
             style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
           />
         </div>

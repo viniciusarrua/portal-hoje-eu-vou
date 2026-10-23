@@ -114,15 +114,26 @@
   animation: springBounce 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* Kinetic Ken Burns zoom for Hero slides */
+/* Kinetic Ken Burns & Fluid Motion for Hero slides */
 @keyframes kenburns {
-  0% { transform: scale(1.0) translate(0, 0); }
-  50% { transform: scale(1.05) translate(-1%, -1%); }
-  100% { transform: scale(1.0) translate(0, 0); }
+  0% { transform: scale(1.0) translate3d(0, 0, 0); }
+  50% { transform: scale(1.06) translate3d(-1%, -1%, 0); }
+  100% { transform: scale(1.0) translate3d(0, 0, 0); }
 }
 
 .animate-kenburns {
-  animation: kenburns 22s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate;
+  animation: kenburns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes motionBanner {
+  0% { transform: scale(1.0) translate3d(0, 0, 0); }
+  50% { transform: scale(1.08) translate3d(-1.5%, -0.8%, 0); }
+  100% { transform: scale(1.02) translate3d(1%, 0.8%, 0); }
+}
+
+.animate-motion-banner {
+  animation: motionBanner 14s ease-in-out infinite alternate;
   will-change: transform;
 }
 

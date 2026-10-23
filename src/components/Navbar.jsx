@@ -184,7 +184,7 @@ export const Navbar = () => {
   }, [location.pathname, location.search]);
 
   return (
-    <header className="w-full sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs transition-all">
+    <header className="w-full sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs transition-all">
       
       {/* 1. ANDAR SUPERIOR: BARRA UTILITÁRIA, INSTITUCIONAL & B2B */}
       <div className="bg-[#0B0F19] text-white py-2 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80 text-xs">
