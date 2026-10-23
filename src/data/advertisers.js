@@ -240,5 +240,147 @@ export const ADVERTISERS = [
       rules: 'Válido para novos associados pessoa física ou jurídica no Vale do Rio Pardo.',
       expiryText: 'Parceria Oficial'
     }
+  },
+  {
+    id: 'academia-life-fit',
+    slug: 'academia-life-fit',
+    name: 'Academia Life Fit & Performance',
+    segment: 'Saúde, Academia & Fitness',
+    tagline: 'Musculação de Alta Tecnologia, Estúdio de Spinning & Funcional no Centro de Santa Cruz',
+    badge: 'Saúde & Performance',
+    heroImage: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1600&auto=format&fit=crop',
+    logo: '/logos/lifefit-logo.svg',
+    whatsapp: '5551999223344',
+    whatsappMessage: 'Olá! Vi a Academia Life Fit no Portal Hoje Eu Vou e gostaria de agendar uma aula experimental gratuita de musculação/funcional!',
+    phone: '(51) 3715-3344',
+    address: 'Rua Marechal Floriano, 890 - Centro, Santa Cruz do Sul - RS',
+    mapsUrl: 'https://maps.google.com/?q=Academia+Santa+Cruz+do+Sul',
+    hours: 'Segunda a Sexta das 06h00 às 23h00 • Sábados das 08h00 às 18h00',
+    priceRange: '$$',
+    internalVideo: {
+      videoId: 'dQw4w9WgXcQ',
+      title: 'Tour pela Estrutura da Academia Life Fit & Performance',
+      description: 'Conheça nossos mais de 1.200m² de área climatizada, aparelhos importados e ambiente motivador.',
+      thumbnail: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop'
+    },
+    gallery: [
+      'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=800&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=800&auto=format&fit=crop'
+    ],
+    about: `A Academia Life Fit & Performance é referência em saúde, estética corporal e longevidade no coração de Santa Cruz do Sul. Com professores formados e pós-graduados presentes em tempo integral no salão de musculação, oferecemos treinos personalizados para iniciantes, praticantes avançados e atletas de alta performance que buscam resultados reais com segurança articular.`,
+    highlights: [
+      'Mais de 1.200m² com equipamentos biomecânicos de última geração',
+      'Estúdio dedicado de Spinning com som e iluminação imersiva',
+      'Área ampla de Treinamento Funcional e peso livre',
+      'Vestiários premium com duchas aquecidas e lockers privativos'
+    ],
+    specialties: [
+      { name: 'Musculação Personalizada', desc: 'Fichas digitais no aplicativo e acompanhamento próximo dos instrutores.' },
+      { name: 'Power Spinning Indoor', desc: 'Aulas dinâmicas que queimam até 700 kcal com muita música e energia.' },
+      { name: 'Treinamento Funcional & HIIT', desc: 'Circuitos dinâmicos para ganho de resistência, agilidade e tônus muscular.' }
+    ],
+    coupon: {
+      active: true,
+      code: 'LIFEFITVIP',
+      discount: 'Matrícula Grátis + 1ª Semana Cortesia',
+      description: 'Mencione o código Hoje Eu Vou na recepção ou no WhatsApp para isenção total de matrícula e 7 dias de treino livre.',
+      rules: 'Válido para novos alunos mediante apresentação deste cupom.',
+      expiryText: 'Exclusivo Portal Hoje Eu Vou'
+    }
+  },
+  {
+    id: 'ct-redskull-crossfit',
+    slug: 'ct-redskull-crossfit',
+    name: 'CT RedSkull Cross Training',
+    segment: 'Saúde, Cross Training & Esportes',
+    tagline: 'Superação Diária, Comunidade Unida e Condicionamento de Alto Nível',
+    badge: 'Box Oficial',
+    heroImage: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1600&auto=format&fit=crop',
+    logo: '/logos/redskull-logo.svg',
+    whatsapp: '5551999335566',
+    whatsappMessage: 'Olá! Vi o CT RedSkull no Portal Hoje Eu Vou e gostaria de agendar um WOD experimental de Cross Training!',
+    phone: '(51) 3719-5566',
+    address: 'Avenida Independência, 1420 - Universitário, Santa Cruz do Sul - RS',
+    mapsUrl: 'https://maps.google.com/?q=Crossfit+Santa+Cruz+do+Sul',
+    hours: 'Segunda a Sexta das 06h30 às 21h30 • Sábados das 09h00 às 12h00',
+    priceRange: '$$',
+    internalVideo: {
+      videoId: 'dQw4w9WgXcQ',
+      title: 'A Energia de um WOD no CT RedSkull Santa Cruz',
+      description: 'Treinos intensos, levantamento de peso olímpico, ginástica e a comunidade mais acolhedora da região.',
+      thumbnail: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop'
+    },
+    gallery: [
+      'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=800&auto=format&fit=crop'
+    ],
+    about: `O CT RedSkull é o principal centro de Cross Training e condicionamento físico do Bairro Universitário em Santa Cruz do Sul. Nossos WODs (Workouts of the Day) são adaptáveis para todas as idades e níveis de condicionamento, desde quem nunca praticou esportes até competidores de ponta. Venha superar seus limites em um ambiente colaborativo e sem rotina monótona.`,
+    highlights: [
+      'Metodologia oficial de Cross Training com coaches certificados',
+      'Equipamentos de padrão competitivo (barras olímpicas, rigs, kettlebells e cordas)',
+      'Aulas experimentais gratuitas e acompanhamento de mobilidade',
+      'Comunidade vibrante com torneios internos e confraternizações'
+    ],
+    specialties: [
+      { name: 'WOD em Grupo', desc: 'Aulas de 1 hora com aquecimento, técnica de força e circuito de alta intensidade.' },
+      { name: 'LPO (Levantamento de Peso Olímpico)', desc: 'Técnica apurada de Snatch e Clean & Jerk para ganho de potência.' },
+      { name: 'Gymnastics & Core', desc: 'Treinamento de controle corporal na barra fixa, argolas e paradas de mão.' }
+    ],
+    coupon: {
+      active: true,
+      code: 'REDSKULLWOD',
+      discount: '1º WOD Grátis + 15% OFF no 1º Mês',
+      description: 'Apresente este código no WhatsApp para agendar sua aula prática cortesia e garantir 15% de desconto no primeiro mês.',
+      rules: 'Válido para moradores de Santa Cruz do Sul e região que ainda não treinam no box.',
+      expiryText: 'Exclusivo Portal Hoje Eu Vou'
+    }
+  },
+  {
+    id: 'clinica-vitalita',
+    slug: 'clinica-vitalita',
+    name: 'Clínica Vitalità • Saúde Integrada & Pilates',
+    segment: 'Saúde, Fisioterapia & Bem-Estar',
+    tagline: 'Reabilitação Esportiva, Pilates Clínico e Nutrição para Atletas e Família',
+    badge: 'Clínica Especializada',
+    heroImage: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1600&auto=format&fit=crop',
+    logo: '/logos/vitalita-logo.svg',
+    whatsapp: '5551999447788',
+    whatsappMessage: 'Olá! Encontrei a Clínica Vitalità no Portal Hoje Eu Vou e gostaria de agendar uma avaliação de Pilates / Fisioterapia.',
+    phone: '(51) 3717-7788',
+    address: 'Rua Fernando Abott, 350 - Centro, Santa Cruz do Sul - RS',
+    mapsUrl: 'https://maps.google.com/?q=Pilates+Santa+Cruz+do+Sul',
+    hours: 'Segunda a Sexta das 07h30 às 20h00',
+    priceRange: '$$',
+    internalVideo: {
+      videoId: 'dQw4w9WgXcQ',
+      title: 'Conheça o Espaço de Pilates & Fisioterapia da Clínica Vitalità',
+      description: 'Aparelhos clássicos de Pilates, macas de terapia manual e consultórios de nutrição esportiva.',
+      thumbnail: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1000&auto=format&fit=crop'
+    },
+    gallery: [
+      'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800&auto=format&fit=crop'
+    ],
+    about: `A Clínica Vitalità oferece atendimento multidisciplinar focado em prevenção de lesões, alívio de dores crônicas e otimização do rendimento físico. Contamos com estúdio de Pilates em aparelhos, recovery para corredores e ciclistas, fisioterapia ortopédica e consultoria nutricional personalizada para todas as etapas da vida.`,
+    highlights: [
+      'Estúdio de Pilates com no máximo 3 alunos por fisioterapeuta',
+      'Recovery muscular pós-treino (botas de compressão pneumática e liberação miofascial)',
+      'Avaliação postural por bioimpedância computadorizada',
+      'Atendimento individualizado para gestantes, idosos e atletas'
+    ],
+    specialties: [
+      { name: 'Pilates Clínico & Postural', desc: 'Fortalecimento profundo do core, melhora da postura e flexibilidade.' },
+      { name: 'Recovery Esportivo para Corredores', desc: 'Protocolos de recuperação acelerada para quem treina corrida e ciclismo.' },
+      { name: 'Nutrição Esportiva & Funcional', desc: 'Planos alimentares sob medida para queima de gordura e hipertrofia.' }
+    ],
+    coupon: {
+      active: true,
+      code: 'VITALITA20',
+      discount: '20% OFF na Primeira Avaliação Postural & Bioimpedância',
+      description: 'Agende pelo WhatsApp informando o código Hoje Eu Vou para ganhar 20% de desconto na consulta inicial com bioimpedância.',
+      rules: 'Válido para novos pacientes com agendamento prévio.',
+      expiryText: 'Exclusivo Portal Hoje Eu Vou'
+    }
   }
 ];

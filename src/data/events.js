@@ -521,5 +521,101 @@ export const EVENTS = [
     views: '11.890',
     interestedCount: 1420,
     city: 'Vera Cruz'
+  },
+  {
+    id: 'meia-maratona-santa-cruz',
+    title: 'Meia Maratona de Santa Cruz do Sul • 21k, 10k & 5k',
+    slug: 'meia-maratona-santa-cruz',
+    subtitle: 'O Maior Desafio de Corrida de Rua do Vale do Rio Pardo com Percurso pelo Túnel Verde',
+    category: 'esportes',
+    categoryName: 'Esportes & Corrida de Rua',
+    badge: 'Corrida Oficial',
+    dateLabel: '15 de Novembro de 2026',
+    dateBadge: 'Novembro',
+    isoDate: '2026-11-15',
+    endDate: '2026-11-15',
+    time: '06:30 (Largada Oficial)',
+    location: 'Parque da Oktoberfest (Largada & Chegada)',
+    address: 'Rua Galvão Costa, 755 - Centro, Santa Cruz do Sul - RS',
+    price: 'R$ 75 (5k e 10k) • R$ 95 (21k com Kit Atleta Completo)',
+    isFree: false,
+    isFeatured: true,
+    isHeroVideo: false,
+    coverImage: 'https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?q=80&w=1200&auto=format&fit=crop',
+    gallery: [
+      'https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?q=80&w=800&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=800&auto=format&fit=crop'
+    ],
+    description: `A Meia Maratona de Santa Cruz do Sul reúne mais de 2.000 corredores amadores e de elite de todo o Brasil para uma prova espetacular pelo coração histórico e turístico da cidade.\n\nCom largada e chegada na arena do Parque da Oktoberfest, os percursos de 5km, 10km e 21.097m passam sob a sombra histórica do Túnel Verde, contornam a monumental Catedral São João Batista e oferecem altimetria rápida com postos de hidratação e isotônicos a cada 2,5 km.\n\nTodos os atletas inscritos recebem o Kit Oficial (camiseta tecnológica dry-fit de alta performance, número de peito com chip eletrônico descartável, sacochila esportiva e brindes), além de medalha de participação finisher e mesa de frutas na chegada.`,
+    lineup: [
+      { time: '05:30', title: 'Abertura da Arena dos Atletas no Parque da Oktoberfest' },
+      { time: '06:15', title: 'Aquecimento Coletivo com Treinadores da Cidade' },
+      { time: '06:30', title: 'Largada Oficial da Meia Maratona (21k)' },
+      { time: '06:45', title: 'Largada das Provas de 10k e 5k e Caminhada da Família' },
+      { time: '09:30', title: 'Cerimônia de Premiação com Troféus e Pódio Geral' }
+    ],
+    highlights: [
+      'Percurso plano e homologado para busca de recorde pessoal (RP)',
+      'Passagem exclusiva pelo Túnel Verde da Marechal Floriano',
+      'Kit Atleta Premium com camiseta tecnológica e número de peito',
+      'Ambulâncias com UTI móvel e segurança total pela Guarda Municipal'
+    ],
+    videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    videoTeaserId: 'dQw4w9WgXcQ',
+    videoConviteNote: 'Atletas campeões e a organização convidam todos os corredores e assessorias esportivas para cruzar a linha de chegada em Santa Cruz do Sul!',
+    ticketUrl: 'https://www.sympla.com.br/meia-maratona-santa-cruz',
+    organizer: 'Federação Gaúcha de Atletismo & Prefeitura de Santa Cruz do Sul',
+    sponsored: true,
+    sponsorName: 'Sicredi Vale do Rio Pardo & Academia Life Fit',
+    views: '32.400',
+    interestedCount: 3890,
+    city: 'Santa Cruz do Sul'
+  },
+  {
+    id: 'santa-cruz-night-run',
+    title: 'Santa Cruz Night Run • Corrida Noturna 5k & 10k',
+    slug: 'santa-cruz-night-run',
+    subtitle: 'A Prova Noturna Mais Animada com Pulseiras Neon, DJs no Percurso e Chopp Artesanal na Chegada',
+    category: 'esportes',
+    categoryName: 'Esportes & Corrida Noturna',
+    badge: 'Corrida Noturna & Festa',
+    dateLabel: '28 de Novembro de 2026',
+    dateBadge: 'Novembro',
+    isoDate: '2026-11-28',
+    endDate: '2026-11-28',
+    time: '20:00 (Largada Noturna)',
+    location: 'Avenida do Imigrante',
+    address: 'Avenida do Imigrante, Centro, Santa Cruz do Sul - RS',
+    price: 'R$ 65,00 (Kit Neon com Camiseta Fluorescente)',
+    isFree: false,
+    isFeatured: true,
+    isHeroVideo: false,
+    coverImage: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=1200&auto=format&fit=crop',
+    gallery: [
+      'https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=800&auto=format&fit=crop'
+    ],
+    description: `A corrida mais divertida do ano chega para iluminar a noite de Santa Cruz do Sul! A Santa Cruz Night Run combina esporte, saúde e entretenimento em um circuito urbano de 5km e 10km totalmente sinalizado com iluminação especial, DJs tocando nos pontos de hidratação e um super happy hour esportivo com chopp artesanal e food trucks após a prova.`,
+    lineup: [
+      { time: '18:30', title: 'Concentração com DJ ao vivo e pintura facial neon' },
+      { time: '19:45', title: 'Aquecimento guiado com luzes negras' },
+      { time: '20:00', title: 'Largada da Corrida Noturna 5k e 10k' },
+      { time: '21:30', title: 'Show de Rock Acústico e Chopp Fest Finisher' }
+    ],
+    highlights: [
+      'Kit Neon com camiseta fluorescente, pulseiras luminosas e squeeze',
+      'Medalha colecionável de metal pesado com abridor de chopp integrado',
+      'DJ ao longo de todo o circuito para animar cada quilômetro',
+      'Primeiro chopp artesanal cortesia na linha de chegada para os atletas'
+    ],
+    videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    videoTeaserId: 'dQw4w9WgXcQ',
+    videoConviteNote: 'Venha correr sob as luzes de Santa Cruz do Sul e celebrar no happy hour esportivo oficial!',
+    ticketUrl: 'https://www.sympla.com.br/santa-cruz-night-run',
+    organizer: 'Circuito Gaúcho Night Run & Hoje Eu Vou',
+    sponsored: true,
+    sponsorName: 'Heilige Pocket Pub & CT RedSkull',
+    views: '19.750',
+    interestedCount: 2210,
+    city: 'Santa Cruz do Sul'
   }
 ];

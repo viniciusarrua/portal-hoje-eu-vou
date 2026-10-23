@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { VideoHeroSlider } from '../components/VideoHeroSlider';
+import { HomeAboutPortalSection } from '../components/HomeAboutPortalSection';
 import { EventCard } from '../components/EventCard';
 import { InFeedNativeAd, AdBoxCard, MiddlePageBanner } from '../components/AdBanner';
 import { YouTubeReel } from '../components/YouTubeReel';
@@ -85,6 +86,9 @@ export const HomePage = ({ onPlayVideo }) => {
       
       {/* 1. Sun-Drenched Kinetic Hero Cover (Video + High-Impact Photography) */}
       <VideoHeroSlider onPlayVideo={onPlayVideo} />
+
+      {/* 1.5. SOBRE O PORTAL HOJE EU VOU - SENTIMENTO, BAIRRISMO & PROPÓSITO */}
+      <HomeAboutPortalSection />
 
       {/* 2. É HOJE QUE EU VOU - SEÇÃO DE ALTO IMPACTO (Destaques do Dia) */}
       <TodayEventsSection title={siteTexts?.todayTitle} subtitle={siteTexts?.todaySubtitle} />

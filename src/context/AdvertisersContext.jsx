@@ -56,6 +56,11 @@ export const AdvertisersProvider = ({ children }) => {
           }
           return adv;
         });
+        DEFAULT_ADVERTISERS.forEach(d => {
+          if (!merged.some(m => m.id === d.id)) {
+            merged.push(d);
+          }
+        });
         setAdvertisers(merged);
       }
       if (serverData?.advStats && typeof serverData.advStats === 'object') {

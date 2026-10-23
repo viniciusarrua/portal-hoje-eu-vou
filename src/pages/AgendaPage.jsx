@@ -283,6 +283,7 @@ export const AgendaPage = ({ onPlayVideo }) => {
             {[
               { id: 'todos', label: 'Todos os Eventos' },
               { id: 'shows', label: '🎵 Shows & Festivais' },
+              { id: 'esportes', label: '🏃 Esportes & Corridas' },
               { id: 'palestras', label: '🎤 Palestras & Workshops' },
               { id: 'acoes-sociais', label: '❤️ Ações Sociais & Doações' },
               { id: 'cultura', label: '🎭 Teatro & Cultura' },

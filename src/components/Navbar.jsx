@@ -17,7 +17,11 @@ import {
   Film,
   Drama,
   Beer,
-  Gift
+  Gift,
+  Trophy,
+  Activity,
+  HeartHandshake,
+  Presentation
 } from 'lucide-react';
 
 export const Navbar = () => {
@@ -40,6 +44,9 @@ export const Navbar = () => {
   const agendaSubItems = [
     { name: 'Todos os Eventos', path: '/agenda', icon: Sparkles, desc: 'Programação completa da região' },
     { name: 'Música & Shows', path: '/agenda?cat=show', icon: Music, desc: 'Apresentações e bandas ao vivo' },
+    { name: 'Esportes & Corridas', path: '/agenda?cat=esportes', icon: Trophy, desc: 'Corridas de rua, rústicas e maratonas' },
+    { name: 'Palestras & Workshops', path: '/agenda?cat=palestras', icon: Presentation, desc: 'Negócios e desenvolvimento pessoal' },
+    { name: 'Ações Sociais & Doações', path: '/agenda?cat=acoes-sociais', icon: HeartHandshake, desc: 'Doação de sangue e causas solidárias' },
     { name: 'Cinema & Filmes em Cartaz', path: '/cinema', icon: Film, desc: 'Lançamentos e salas de cinema' },
     { name: 'Teatro & Stand Up', path: '/teatro', icon: Drama, desc: 'Peças, comédia e palcos' },
     { name: 'Oktoberfest & Tradição', path: '/categorias/oktoberfest-tradicao', icon: Beer, desc: 'A maior festa alemã do RS' },
@@ -50,6 +57,7 @@ export const Navbar = () => {
   const mainNavItems = [
     { name: 'Pontos Turísticos', path: '/pontos-turisticos' },
     { name: 'Gastronomia', path: '/gastronomia' },
+    { name: 'Saúde', path: '/saude' },
     { name: 'Estadia', path: '/estadia' },
     { name: 'Podcast', path: '/podcast' },
     { name: 'Anuncie Aqui', path: '/anuncie' },

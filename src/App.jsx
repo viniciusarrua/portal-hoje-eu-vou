@@ -25,6 +25,7 @@ import { EventDetailPage } from './pages/EventDetailPage';
 import { CategoryPage } from './pages/CategoryPage';
 import { TouristGuidePage } from './pages/TouristGuidePage';
 import { GastronomyGuidePage } from './pages/GastronomyGuidePage';
+import { HealthGuidePage } from './pages/HealthGuidePage';
 import { StaysPage } from './pages/StaysPage';
 import { StayDetailPage } from './pages/StayDetailPage';
 import { AdvertiserDetailPage } from './pages/AdvertiserDetailPage';
@@ -88,6 +89,8 @@ export function App() {
                                 <Route path="/categorias/:slug" element={<CategoryPage onPlayVideo={handlePlayVideo} />} />
                                 <Route path="/estabelecimentos" element={<AdvertisersDirectoryPage onPlayVideo={handlePlayVideo} />} />
                                 <Route path="/gastronomia" element={<AdvertisersDirectoryPage onPlayVideo={handlePlayVideo} />} />
+                                <Route path="/saude" element={<HealthGuidePage onPlayVideo={handlePlayVideo} />} />
+                                <Route path="/academias" element={<HealthGuidePage onPlayVideo={handlePlayVideo} />} />
                                 <Route path="/anunciantes" element={<AdvertisersDirectoryPage onPlayVideo={handlePlayVideo} />} />
                                 <Route path="/anunciante/:id" element={<AdvertiserDetailPage onPlayVideo={handlePlayVideo} />} />
                                 <Route path="/pontos-turisticos" element={<TouristGuidePage />} />
@@ -101,6 +104,8 @@ export function App() {
                                 <Route path="/teatro/:id" element={<TheaterDetailPage onPlayVideo={handlePlayVideo} />} />
                                 <Route path="/espetaculo/:id" element={<TheaterDetailPage onPlayVideo={handlePlayVideo} />} />
                                 <Route path="/palestras" element={<AgendaPage onPlayVideo={handlePlayVideo} />} />
+                                <Route path="/esportes" element={<AgendaPage onPlayVideo={handlePlayVideo} />} />
+                                <Route path="/corridas" element={<AgendaPage onPlayVideo={handlePlayVideo} />} />
                                 <Route path="/palestra/:id" element={<LectureDetailPage onPlayVideo={handlePlayVideo} />} />
                                 <Route path="/palestrante/:id" element={<LectureDetailPage onPlayVideo={handlePlayVideo} />} />
                                 <Route path="/acoes-sociais" element={<AgendaPage onPlayVideo={handlePlayVideo} />} />

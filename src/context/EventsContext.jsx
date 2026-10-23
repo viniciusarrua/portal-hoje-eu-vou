@@ -27,7 +27,13 @@ export const EventsProvider = ({ children }) => {
   useEffect(() => {
     fetchPortalData().then(serverData => {
       if (serverData?.events && Array.isArray(serverData.events) && serverData.events.length > 0) {
-        setEvents(serverData.events);
+        const merged = [...serverData.events];
+        DEFAULT_EVENTS.forEach(d => {
+          if (!merged.some(m => m.id === d.id)) {
+            merged.push(d);
+          }
+        });
+        setEvents(merged);
       }
       isLoadedFromServer.current = true;
     });
