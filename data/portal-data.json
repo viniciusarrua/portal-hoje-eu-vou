@@ -1422,7 +1422,15 @@
           "name": "Tábua de Salsichas Germânicas",
           "desc": "Bock e Weisswurst servidas com mostarda escura artesanal e pão de centeio."
         }
-      ]
+      ],
+      "coupon": {
+        "active": true,
+        "code": "HEILIGE10",
+        "discount": "10% OFF no Chopp Artesanal & Petiscos",
+        "description": "Apresente este código no balcão do Pocket Pub ou mencione no WhatsApp para ganhar 10% de desconto na sua régua de chopes ou no primeiro chopp.",
+        "rules": "Válido de terça a sexta-feira para consumo no local. Não cumulativo com outras promoções.",
+        "expiryText": "Exclusivo Portal Hoje Eu Vou"
+      }
     },
     {
       "id": "hotel-aguas-claras",
@@ -1472,7 +1480,15 @@
           "name": "Espaço Spa & Bem-Estar",
           "desc": "Tratamentos de massagem terapêutica e relaxamento com agendamento privativo."
         }
-      ]
+      ],
+      "coupon": {
+        "active": true,
+        "code": "AGUAS15",
+        "discount": "15% OFF em Diárias com Café Colonial",
+        "description": "Garanta 15% de desconto em diárias reservando diretamente pelo WhatsApp com o código Hoje Eu Vou.",
+        "rules": "Válido para reservas antecipadas com café colonial incluído. Sujeito à disponibilidade.",
+        "expiryText": "Exclusivo Portal Hoje Eu Vou"
+      }
     },
     {
       "id": "restaurante-centenario",
@@ -1522,7 +1538,15 @@
           "name": "Apfelstrudel com Nata Fresca",
           "desc": "Torta folhada de maçã com canela, passas ao rum e bola de sorvete de baunilha."
         }
-      ]
+      ],
+      "coupon": {
+        "active": true,
+        "code": "CENTENARIOTORTE",
+        "discount": "Sobremesa Colonial de Cortesia",
+        "description": "Ganhe um Apfelstrudel artesanal com nata fresca ou Torta Alemã ao pedir 2 pratos principais no restaurante.",
+        "rules": "Apresente este cupom ao garçom no momento do pedido. Válido para consumo no salão.",
+        "expiryText": "Cortesia Especial"
+      }
     },
     {
       "id": "hunsruck-taproom",
@@ -1571,7 +1595,15 @@
           "name": "Schnitzel à Vienense",
           "desc": "Filé de lombo finamente empanado e crocante com molho de páprica e limão siciliano."
         }
-      ]
+      ],
+      "coupon": {
+        "active": true,
+        "code": "HUNSRUCK2X1",
+        "discount": "Double Chopp no Happy Hour",
+        "description": "Na compra de 1 caneco de Chopp Artesanal Hunsrück, ganhe o segundo por conta da casa até as 20h.",
+        "rules": "Válido de quarta a sexta-feira das 18h às 20h. Apresente o código na hora do pedido.",
+        "expiryText": "Happy Hour Exclusivo"
+      }
     },
     {
       "id": "sicredi-vale",
@@ -1619,7 +1651,15 @@
           "name": "Investimentos com Propósito",
           "desc": "Aplicações financeiras que fomentam o crescimento do Vale do Rio Pardo."
         }
-      ]
+      ],
+      "coupon": {
+        "active": true,
+        "code": "SICREDICULTURA",
+        "discount": "Isenção de Tarifas + Vantagens em Shows",
+        "description": "Abra sua conta pelo app ou agência informando o código Hoje Eu Vou e ganhe 6 meses de isenção e descontos em ingressos da região.",
+        "rules": "Válido para novos associados pessoa física ou jurídica no Vale do Rio Pardo.",
+        "expiryText": "Parceria Oficial"
+      }
     }
   ],
   "advStats": {
@@ -1648,7 +1688,7 @@
       "whatsappClicks": 0
     },
     "eugen-roblox-6175": {
-      "views": 5,
+      "views": 7,
       "whatsappClicks": 0
     }
   },
@@ -1968,6 +2008,286 @@
       "cast": "Cia Encantada de Teatro Musical",
       "ticketPrice": "R$ 25 (Crianças/Meia) • R$ 50 (Adultos)",
       "ticketUrl": "https://minhaentrada.com.br"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "marcos-piangers-o-poder-do-entusiasmo",
+      "slug": "marcos-piangers-palestra",
+      "speakerSlug": "marcos-piangers",
+      "title": "O Poder do Entusiasmo & A Magia das Conexões Humanas",
+      "theme": "Desenvolvimento Pessoal, Futuro do Trabalho e Relações Humanas",
+      "badge": "Palestra Magna • Vagas Limitadas",
+      "category": "palestras",
+      "date": "18 de Novembro de 2026",
+      "isoDate": "2026-11-18",
+      "time": "19:30",
+      "venue": "Auditório Central da UNISC (Universidade de Santa Cruz do Sul)",
+      "address": "Av. Independência, 2293 - Bairro Universitário, Santa Cruz do Sul - RS",
+      "city": "Santa Cruz do Sul",
+      "ticketPrice": "R$ 85 (Promocional) • R$ 120 (Inteira)",
+      "ticketUrl": "https://sympla.com.br/marcos-piangers-santa-cruz",
+      "certificate": "Certificado oficial de 4 horas para estudantes e profissionais",
+      "targetAudience": "Empresários, gestores de equipes, educadores, universitários e público geral.",
+      "coverImage": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200&auto=format&fit=crop",
+      "synopsis": "Uma das palestras mais aplaudidas do Brasil desembarca no palco da UNISC em Santa Cruz do Sul! Marcos Piangers propõe uma reflexão profunda e bem-humorada sobre presença genuína, propósito de vida, impacto da tecnologia nas relações humanas e o segredo das equipes e famílias verdadeiramente felizes.",
+      "topics": [
+        "Como cultivar entusiasmo sustentável no ambiente de trabalho e nos desafios diários",
+        "Inteligência emocional e presença real na era da inteligência artificial",
+        "A arte da presença: construindo conexões significativas com clientes, colegas e família",
+        "Liderança empática e motivação autêntica em tempos de hiperconexão"
+      ],
+      "speakerName": "Marcos Piangers",
+      "speakerRole": "Autor do best-seller \"O Papai é Pop\" & 4x Palestrante TEDx",
+      "speakerPhoto": "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop",
+      "speakerBio": "Marcos Piangers é autor do best-seller \"O Papai é Pop\", com mais de 500 mil exemplares vendidos e adaptação para o cinema. Já subiu quatro vezes no palco do TEDx, alcançando dezenas de milhões de visualizações com suas falas sobre futuro, inovação, relações humanas e paternidade ativa.",
+      "speakerCredentials": [
+        "Autor best-seller publicado no Brasil, Portugal, Espanha e Inglaterra",
+        "4 palestras no palco oficial do TEDx somando mais de 50 milhões de views",
+        "Eleito um dos palestrantes mais inspiradores do país pelas maiores entidades empresariais"
+      ],
+      "speakerContact": {
+        "whatsapp": "5551999887766",
+        "email": "palestras@piangers.com.br",
+        "instagram": "@piangers",
+        "website": "https://piangers.com.br",
+        "bookingInfo": "Representação comercial disponível para convenções corporativas, semanas acadêmicas e eventos no RS."
+      },
+      "videoConviteUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "videoConviteId": "dQw4w9WgXcQ",
+      "videoConviteNote": "Marcos Piangers gravou um recado especial convidando você, sua equipe e sua família para esta noite inesquecível em Santa Cruz do Sul!",
+      "organizer": "Assemp & ACI Santa Cruz do Sul"
+    },
+    {
+      "id": "camila-farani-inovacao-lideranca",
+      "slug": "camila-farani-palestra",
+      "speakerSlug": "camila-farani",
+      "title": "Mentalidade Empreendedora & Estratégias de Crescimento Exponencial",
+      "theme": "Empreendedorismo, Liderança Feminina e Inovação nos Negócios",
+      "badge": "Evento Corporativo • Networking VIP",
+      "category": "palestras",
+      "date": "03 de Dezembro de 2026",
+      "isoDate": "2026-12-03",
+      "time": "20:00",
+      "venue": "Teatro Mauá",
+      "address": "Rua Cristóvão Colombo, 367 - Centro, Santa Cruz do Sul - RS",
+      "city": "Santa Cruz do Sul",
+      "ticketPrice": "R$ 95 (Solidário) • R$ 140 (Plateia VIP)",
+      "ticketUrl": "https://sympla.com.br/camila-farani-santa-cruz",
+      "certificate": "Certificado de participação e acesso a rodada de networking",
+      "targetAudience": "Empreendedores, líderes de vendas, diretores e novas lideranças.",
+      "coverImage": "https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=1200&auto=format&fit=crop",
+      "synopsis": "Camila Farani, um dos maiores nomes do empreendedorismo e investimento anjo do Brasil, chega a Santa Cruz do Sul para compartilhar táticas práticas de escala comercial, inovação de processos e como liderar com coragem em mercados competitivos.",
+      "topics": [
+        "Os 5 pilares das empresas que prosperam em cenários imprevisíveis",
+        "Como atrair e reter talentos com visão de crescimento exponencial",
+        "Liderança feminina e quebra de barreiras no mercado corporativo",
+        "Negociação de alto impacto e posicionamento de marca de alto valor"
+      ],
+      "speakerName": "Camila Farani",
+      "speakerRole": "Investidora do Shark Tank Brasil, Empresária & Fundadora da G2 Capital",
+      "speakerPhoto": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop",
+      "speakerBio": "Camila Farani é uma das investidoras-anjo mais premiadas do Brasil, presente em seis temporadas do reality Shark Tank Brasil. Sócia-fundadora da G2 Capital, é membro do Conselho de Administração de grandes corporações e colunista de negócios na Forbes Brasil e Estadão.",
+      "speakerCredentials": [
+        "Tricampeã consecutiva do prêmio de Melhor Investidora-Anjo do Brasil pelo Startup Awards",
+        "Investidora em mais de 45 empresas de tecnologia e varejo inovador",
+        "Mais de 2 milhões de seguidores somados nas redes sociais"
+      ],
+      "speakerContact": {
+        "whatsapp": "5511988887766",
+        "email": "contato@camilafarani.com.br",
+        "instagram": "@camilafarani",
+        "website": "https://camilafarani.com.br",
+        "bookingInfo": "Contratações abertas para conferências empresariais, fóruns econômicos e workshops executivos."
+      },
+      "videoConviteUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "videoConviteId": "dQw4w9WgXcQ",
+      "videoConviteNote": "Camila Farani convida todos os empresários e líderes do Vale do Rio Pardo para uma noite de estratégias diretas ao ponto!",
+      "organizer": "CDL & Sebrae Vale do Rio Pardo"
+    },
+    {
+      "id": "dado-schneider-futuro-das-profissoes",
+      "slug": "dado-schneider-palestra",
+      "speakerSlug": "dado-schneider",
+      "title": "O Futuro das Profissões e o Choque das Gerações no Trabalho",
+      "theme": "Cultura Organizacional, Geração Z e Transformação Digital",
+      "badge": "Palestra Dinâmica • Formato Inovador",
+      "category": "palestras",
+      "date": "10 de Dezembro de 2026",
+      "isoDate": "2026-12-10",
+      "time": "19:00",
+      "venue": "Espaço Assemp • Parque da Oktoberfest",
+      "address": "Rua Galvão Costa, 755 - Centro, Santa Cruz do Sul - RS",
+      "city": "Santa Cruz do Sul",
+      "ticketPrice": "R$ 70 (Meia/Estudante) • R$ 90 (Geral)",
+      "ticketUrl": "https://sympla.com.br/dado-schneider-santacruz",
+      "certificate": "Certificado de 3 horas",
+      "targetAudience": "Profissionais de RH, professores, gestores e jovens profissionais.",
+      "coverImage": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=1200&auto=format&fit=crop",
+      "synopsis": "Criador da marca Claro e doutor em comunicação, Dado Schneider traz sua famosa palestra no formato mudo/dinâmico que revolucionou convenções mundiais, destrinchando como Baby Boomers, Geração X, Millennials e Geração Z podem trabalhar juntos em harmonia.",
+      "topics": [
+        "A coexistência pacífica e produtiva de quatro gerações na mesma empresa",
+        "Por que os jovens pensam diferente e como tirar o melhor da Geração Z",
+        "Desaprender para reaprender: o mindset do profissional do futuro"
+      ],
+      "speakerName": "Dado Schneider",
+      "speakerRole": "Doutor em Comunicação, Criador da marca Claro e Consultor Global",
+      "speakerPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop",
+      "speakerBio": "Dado Schneider é doutor em Comunicação pela PUCRS, publicitário com passagens pelas maiores agências do Brasil e o criador da marca Claro.",
+      "speakerCredentials": [
+        "Doutor em Comunicação com mais de 30 anos de docência e consultoria",
+        "Palestrante convidado de gigantes como Google, Itaú, Ambev e Embraer"
+      ],
+      "speakerContact": {
+        "whatsapp": "5551997776655",
+        "email": "contato@dadoschneider.com.br",
+        "instagram": "@dadoschneider",
+        "website": "https://dadoschneider.com.br",
+        "bookingInfo": "Disponível para convenções anuais de vendas, kick-offs empresariais e simpósios universitários."
+      },
+      "videoConviteUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "videoConviteId": "dQw4w9WgXcQ",
+      "videoConviteNote": "Dado Schneider faz uma convocação aos empresários e jovens de Santa Cruz do Sul para repensarem o futuro do trabalho juntos!",
+      "organizer": "Univates & Núcleo Jovem Empreendedor ACI"
+    }
+  ],
+  "socialActions": [
+    {
+      "id": "doacao-de-sangue-hemovida",
+      "slug": "doacao-de-sangue-hemovida",
+      "title": "Campanha de Doação de Sangue • Cada Gota Salva Vidas",
+      "shortTitle": "Doação de Sangue Hemovida",
+      "organization": "Hemovida • Hospital Santa Cruz (HSC)",
+      "cause": "Doação de Sangue & Cadastro de Medula Óssea",
+      "category": "acoes-sociais",
+      "badge": "Ação Social Urgente • Estoque Crítico O- e A-",
+      "urgencyLevel": "Urgente • Estoque Crítico",
+      "dateLabel": "Atendimento Contínuo • Segunda a Sábado",
+      "city": "Santa Cruz do Sul",
+      "coverImage": "https://images.unsplash.com/photo-1615461066841-6116e61058f4?q=80&w=1200&auto=format&fit=crop",
+      "synopsis": "O Hemovida convoca a comunidade de Santa Cruz do Sul, Vera Cruz e Vale do Rio Pardo para reforçar os estoques sanguíneos. Uma única doação de 450ml pode salvar a vida de até 4 pessoas que estão passando por cirurgias, tratamentos oncológicos ou acidentes graves nos hospitais da região.",
+      "description": "O Serviço de Hemoterapia do Hospital Santa Cruz (Hemovida) é responsável pelo fornecimento seguro de sangue e hemoderivados para pacientes atendidos no Hospital Santa Cruz, Hospital Ana Nery e maternidades conveniadas.\n\nDiariamente, dezenas de pacientes necessitam de transfusões de emergência, suporte em leitos de UTI, cirurgias eletivas de alta complexidade e tratamentos oncológicos. A sua doação é insubstituível — não existe sangue artificial.\n\nDoe sangue com regularidade e ajude a manter a esperança viva em nossa comunidade!",
+      "requirements": [
+        "Ter entre 16 e 69 anos de idade (menores de 18 precisam de autorização dos pais/responsáveis)",
+        "Pesar no mínimo 50 kg e estar em bom estado de saúde geral",
+        "Apresentar documento de identificação oficial com foto (RG, CNH, Passaporte)",
+        "Estar alimentado: fazer refeições leves antes de doar (evitar gorduras nas 4 horas anteriores)",
+        "Ter dormido no mínimo 6 horas na noite anterior à doação"
+      ],
+      "donationLocations": [
+        {
+          "place": "Hemovida Santa Cruz (Hospital Santa Cruz)",
+          "address": "Rua Fernando Abott, 174 - Centro, Santa Cruz do Sul - RS",
+          "schedule": "Segunda a Sexta das 07:30 às 13:00 • Sábados alternados com agendamento prévio",
+          "phone": "(51) 3713-7400",
+          "whatsapp": "5551999881122"
+        }
+      ],
+      "howToHelp": [
+        "Agende sua doação pelo telefone ou WhatsApp oficial do Hemovida",
+        "Compartilhe esta página em grupos de família e no trabalho para inspirar mais doadores",
+        "Organize um grupo solidário na sua empresa ou faculdade (o Hemovida oferece apoio)"
+      ],
+      "contact": {
+        "phone": "(51) 3713-7400",
+        "whatsapp": "5551999881122",
+        "email": "hemovida@hospitalstacruz.com.br",
+        "instagram": "@hospitalstacruz"
+      },
+      "videoConviteUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "videoConviteId": "dQw4w9WgXcQ",
+      "videoConviteNote": "A equipe médica do Hemovida gravou um recado de coração aberto convidando você a estender o braço e salvar vidas em Santa Cruz do Sul!"
+    },
+    {
+      "id": "copame-apadrinhamento-acolhimento",
+      "slug": "copame-santa-cruz",
+      "title": "COPAME • Acolhimento, Amor & Futuro para Crianças e Bebês",
+      "shortTitle": "Campanha Solidária COPAME",
+      "organization": "Associação Comunitária Pró-Amparo do Menor (COPAME)",
+      "cause": "Proteção à Infância, Acolhimento Institucional & Doações",
+      "category": "acoes-sociais",
+      "badge": "Apoio Social Permanente • Santa Cruz do Sul",
+      "urgencyLevel": "Campanha Contínua • Necessidade de Fraldas e Alimentos",
+      "dateLabel": "Doações Recebidas Diariamente",
+      "city": "Santa Cruz do Sul",
+      "coverImage": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1200&auto=format&fit=crop",
+      "synopsis": "A COPAME acolhe com amor e dignidade bebês e crianças em situação de vulnerabilidade social em Santa Cruz do Sul. Conheça as formas de doar fraldas, itens de higiene, leite especial e apoiar os programas de apadrinhamento afetivo.",
+      "description": "Fundada em 1984, a COPAME (Associação Comunitária Pró-Amparo do Menor) é uma entidade sem fins lucrativos que presta serviço de acolhimento institucional provisório e excepcional para crianças de zero a doze anos em situação de risco pessoal ou social no município de Santa Cruz do Sul.\n\nCom equipe multidisciplinar composta por psicólogos, assistentes sociais, enfermeiros, cuidadores e voluntários, a instituição zela pela garantia integral dos direitos da criança enquanto se trabalha a reintegração familiar ou a colocação em família adotiva.",
+      "requirements": [
+        "Doações de fraldas descartáveis (tamanhos G, GG e XG são as de maior demanda)",
+        "Leites especiais em pó e fórmulas infantis indicadas pelo pediatra",
+        "Produtos de higiene pessoal infantil (shampoo neutro, sabonete líquido, lenços umedecidos)",
+        "Alimentos não perecíveis para a cozinha comunitária"
+      ],
+      "donationLocations": [
+        {
+          "place": "Sede Institucional COPAME",
+          "address": "Rua Dom Pedro II, 990 - Bairro Senai, Santa Cruz do Sul - RS",
+          "schedule": "Segunda a Sexta-feira das 08:00 às 17:30",
+          "phone": "(51) 3717-3800",
+          "whatsapp": "5551999772233"
+        }
+      ],
+      "howToHelp": [
+        "Faça um PIX Solidário de qualquer valor diretamente para a chave CNPJ da COPAME",
+        "Entregue doações físicas de fraldas ou alimentos na sede da instituição",
+        "Cadastre-se para ser um Padrinho Afetivo ou Financeiro"
+      ],
+      "pixKey": "90.170.218/0001-90 (CNPJ)",
+      "contact": {
+        "phone": "(51) 3717-3800",
+        "whatsapp": "5551999772233",
+        "email": "copame@copame.org.br",
+        "instagram": "@copamesantacruz"
+      },
+      "videoConviteUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "videoConviteId": "dQw4w9WgXcQ",
+      "videoConviteNote": "A direção e as cuidadoras da COPAME convidam você para conhecer o trabalho que transforma o destino de dezenas de pequenos em Santa Cruz do Sul!"
+    },
+    {
+      "id": "banco-de-alimentos-mesa-brasil",
+      "slug": "banco-de-alimentos-vale-do-rio-pardo",
+      "title": "Banco de Alimentos & Mesa Brasil • Combate à Fome no Vale do Rio Pardo",
+      "shortTitle": "Banco de Alimentos Solidário",
+      "organization": "Banco de Alimentos de Santa Cruz do Sul & Sesc Mesa Brasil",
+      "cause": "Segurança Alimentar & Combate ao Desperdício",
+      "category": "acoes-sociais",
+      "badge": "Campanha Prato Cheio • Apoio a 42 Entidades",
+      "urgencyLevel": "Arrecadação de Cestas Básicas",
+      "dateLabel": "Postos de Coleta Permanentes nos Supermercados",
+      "city": "Santa Cruz do Sul",
+      "coverImage": "https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=1200&auto=format&fit=crop",
+      "synopsis": "Arrecadação solidária de alimentos não perecíveis para abastecer cozinhas comunitárias, lares de idosos e creches assistenciais em bairros periféricos de Santa Cruz do Sul e região.",
+      "description": "O Banco de Alimentos de Santa Cruz do Sul atua em sinergia com o Sesc Mesa Brasil para arrecadar alimentos onde sobra e distribuir onde falta.\n\nTodos os meses, toneladas de grãos, farinhas, azeite, leite e enlatados são triados com rigor nutricional e entregues pontualmente a mais de 40 entidades cadastradas que alimentam crianças, idosos e famílias em vulnerabilidade extrema.",
+      "requirements": [
+        "Alimentos não perecíveis (arroz, feijão, massa, óleo, leite em pó, farinha de trigo/milho)",
+        "Verificar data de validade com pelo menos 60 dias de margem",
+        "Embalagens lacradas e intactas"
+      ],
+      "donationLocations": [
+        {
+          "place": "Pontos de Coleta Supermercados Miller, Zaffari e Imec",
+          "address": "Diversas unidades em Santa Cruz do Sul",
+          "schedule": "Durante o horário comercial dos supermercados participantes",
+          "phone": "(51) 3715-1222",
+          "whatsapp": "5551999663344"
+        }
+      ],
+      "howToHelp": [
+        "Deixe sua doação nos caixas identificados dos supermercados da cidade",
+        "Contribua financeiramente para a compra de cestas básicas via PIX solidário",
+        "Voluntarie-se nos sábados de mutirão de triagem e pesagem de alimentos"
+      ],
+      "pixKey": "bancodealimentos@santacruz.org.br",
+      "contact": {
+        "phone": "(51) 3715-1222",
+        "whatsapp": "5551999663344",
+        "email": "contato@bancodealimentos.org.br",
+        "instagram": "@bancodealimentos_scs"
+      },
+      "videoConviteUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "videoConviteId": "dQw4w9WgXcQ",
+      "videoConviteNote": "Voluntários do Banco de Alimentos convidam os moradores do Vale do Rio Pardo a se unirem na luta contra a fome e a desigualdade."
     }
   ]
 }

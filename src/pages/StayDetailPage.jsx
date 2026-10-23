@@ -20,12 +20,15 @@ import {
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/SocialIcons';
 
-export const StayDetailPage = () => {
-  const { id } = useParams();
+export const StayDetailPage = ({ forcedId }) => {
+  const params = useParams();
+  const id = forcedId || params.id || params.slug;
   const navigate = useNavigate();
   const { stays, getStayById } = useStays();
 
-  const stay = getStayById(id) || stays[0];
+  const stay = getStayById(id) || stays.find(s => s.id === id || s.slug === id) || stays[0];
+  const directShareUrl = `${window.location.origin}/${stay?.slug || stay?.id || 'estadia'}`;
+
   const [selectedImage, setSelectedImage] = useState(stay.coverImage);
   const [isSaved, setIsSaved] = useState(() => {
     return localStorage.getItem(`saved_stay_${stay.id}`) === 'true';
@@ -41,8 +44,16 @@ export const StayDetailPage = () => {
   };
 
   const handleShare = () => {
-    const text = `Confira essa hospedagem em Santa Cruz do Sul no Portal Hoje Eu Vou: *${stay.name}* (${stay.pricePerNight} ${stay.priceNote})! Acesse: ${window.location.href}`;
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+    if (navigator.share) {
+      navigator.share({
+        title: `${stay.name} - Hospedagem em Santa Cruz do Sul`,
+        text: `Confira essa hospedagem em Santa Cruz do Sul no Portal Hoje Eu Vou: *${stay.name}*`,
+        url: directShareUrl,
+      }).catch(() => {});
+    } else {
+      const text = `Confira essa hospedagem em Santa Cruz do Sul no Portal Hoje Eu Vou: *${stay.name}* (${stay.pricePerNight} ${stay.priceNote})! Acesse: ${directShareUrl}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+    }
   };
 
   const relatedStays = stays.filter(s => s.id !== stay.id && (s.type === stay.type || s.isFeatured)).slice(0, 3);

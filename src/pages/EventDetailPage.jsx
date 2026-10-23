@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useEvents } from '../context/EventsContext';
 import { EVENTS } from '../data/events';
 import { EventCard } from '../components/EventCard';
+import { VideoConviteSection } from '../components/VideoConviteSection';
 import { 
   Calendar, 
   MapPin, 
@@ -19,12 +20,15 @@ import {
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/SocialIcons';
 
-export const EventDetailPage = ({ onPlayVideo }) => {
-  const { id } = useParams();
+export const EventDetailPage = ({ onPlayVideo, forcedId }) => {
+  const params = useParams();
+  const id = forcedId || params.id || params.slug;
   const navigate = useNavigate();
   const { events } = useEvents();
   const allEvents = events && events.length > 0 ? events : EVENTS;
   const event = allEvents.find(e => e.id === id || e.slug === id) || allEvents[0];
+
+  const directShareUrl = `${window.location.origin}/${event?.slug || event?.id || 'evento'}`;
 
   const [isSaved, setIsSaved] = useState(() => {
     return localStorage.getItem(`saved_event_${event.id}`) === 'true';
@@ -40,8 +44,16 @@ export const EventDetailPage = ({ onPlayVideo }) => {
   };
 
   const handleShare = () => {
-    const shareText = `Olha esse evento incrível em Santa Cruz do Sul: *${event.title}* no dia ${event.dateLabel}! Acesse: ${window.location.href}`;
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
+    if (navigator.share) {
+      navigator.share({
+        title: `${event.title} - Santa Cruz do Sul`,
+        text: `Olha esse evento incrível em Santa Cruz do Sul: *${event.title}* no dia ${event.dateLabel}!`,
+        url: directShareUrl,
+      }).catch(() => {});
+    } else {
+      const shareText = `Olha esse evento incrível em Santa Cruz do Sul: *${event.title}* no dia ${event.dateLabel}! Acesse: ${directShareUrl}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
+    }
   };
 
   const handleAddToCalendar = () => {
@@ -177,6 +189,20 @@ export const EventDetailPage = ({ onPlayVideo }) => {
                 <span className="text-xs text-slate-500">Disponibilidade confirmada</span>
               </div>
             </div>
+
+            {/* Vídeo Convite Oficial do Evento */}
+            <VideoConviteSection
+              videoUrl={event.videoUrl || event.videoTeaserId}
+              videoId={event.videoTeaserId || event.videoId}
+              title={event.title}
+              subtitle={event.videoConviteNote || `Confira a chamada especial em vídeo convidando o público de Santa Cruz do Sul e região para ${event.title}!`}
+              inviterName={event.organizer || event.title}
+              eventDate={event.dateLabel}
+              eventVenue={event.location}
+              shareUrl={directShareUrl}
+              onPlayVideo={onPlayVideo}
+              theme="light"
+            />
 
             {/* Editorial Overview */}
             <div className="p-8 rounded-2xl bg-white border border-slate-200/90 shadow-subtle space-y-4">

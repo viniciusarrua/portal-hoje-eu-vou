@@ -83,6 +83,26 @@ export const CATEGORIES = [
     description: 'Congresso de inovação, feiras empresariais e encontros de fomento econômico.'
   },
   {
+    id: 'palestras',
+    slug: 'palestras-workshops',
+    name: 'Palestras & Workshops',
+    shortName: 'Palestras & Negócios',
+    icon: 'Presentation',
+    color: 'from-orange-500 to-amber-600',
+    badge: 'Negócios & Carreira',
+    description: 'Encontros de liderança, desenvolvimento pessoal, inovação, marketing e palestras corporativas.'
+  },
+  {
+    id: 'acoes-sociais',
+    slug: 'acoes-sociais-solidariedade',
+    name: 'Ações Sociais & Solidariedade',
+    shortName: 'Ações Sociais',
+    icon: 'HeartHandshake',
+    color: 'from-rose-500 to-pink-600',
+    badge: 'Comunidade & Amor',
+    description: 'Doação de sangue (Hemovida), Copame, campanhas do agasalho e voluntariado em Santa Cruz do Sul.'
+  },
+  {
     id: 'familia',
     slug: 'familia-infantil',
     name: 'Família & Crianças',

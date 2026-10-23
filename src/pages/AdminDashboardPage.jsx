@@ -7,6 +7,8 @@ import { useEvents } from '../context/EventsContext';
 import { useStays } from '../context/StaysContext';
 import { useTouristSpots } from '../context/TouristSpotsContext';
 import { useTheater } from '../context/TheaterContext';
+import { useLectures } from '../context/LecturesContext';
+import { useSocialActions } from '../context/SocialActionsContext';
 import { EVENTS } from '../data/events';
 import { ADVERTISEMENTS } from '../data/advertisements';
 import { 
@@ -55,7 +57,15 @@ import {
   Disc3,
   Trees,
   Utensils,
-  Compass
+  Compass,
+  Presentation,
+  HeartHandshake,
+  User,
+  GraduationCap,
+  Copy,
+  Gift,
+  Heart,
+  Info
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { getYouTubeId, getYouTubeThumbnail, getYouTubeStartTime } from '../utils/youtube';
@@ -465,6 +475,211 @@ export const AdminDashboardPage = () => {
     if (window.confirm(`Deseja realmente remover o espetáculo "${title}"?`)) {
       deleteTheaterShow(id);
       setSuccessToast(`Espetáculo "${title}" removido com sucesso.`);
+      setTimeout(() => setSuccessToast(''), 3000);
+    }
+  };
+
+  // Lectures Management State
+  const {
+    lectures,
+    addLecture,
+    updateLecture,
+    deleteLecture,
+    resetToDefaults: resetLecturesToDefaults
+  } = useLectures();
+
+  const [isLectureModalOpen, setIsLectureModalOpen] = useState(false);
+  const [editingLectureId, setEditingLectureId] = useState(null);
+
+  const emptyLectureForm = {
+    title: '',
+    theme: '',
+    slug: '',
+    badge: 'Palestra Magna • Vagas Limitadas',
+    date: '18 de Novembro de 2026',
+    time: '19:30',
+    venue: 'Auditório Central UNISC',
+    address: 'Av. Independência, 2293 - Bairro Universitário',
+    city: 'Santa Cruz do Sul',
+    ticketPrice: 'R$ 80 (Promocional) • R$ 120 (Inteira)',
+    ticketUrl: 'https://sympla.com.br',
+    certificate: 'Certificado oficial de 4 horas',
+    targetAudience: 'Empresários, líderes e universitários',
+    coverImage: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200&auto=format&fit=crop',
+    synopsis: '',
+    topics: '',
+    speakerName: '',
+    speakerRole: '',
+    speakerPhoto: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop',
+    speakerBio: '',
+    speakerCredentials: '',
+    whatsapp: '5551999887766',
+    email: '',
+    instagram: '',
+    website: '',
+    videoConviteUrl: '',
+    videoConviteNote: '',
+    organizer: 'Assemp & ACI Santa Cruz'
+  };
+
+  const [lectureFormData, setLectureFormData] = useState(emptyLectureForm);
+
+  const handleOpenCreateLecture = () => {
+    setEditingLectureId(null);
+    setLectureFormData(emptyLectureForm);
+    setIsLectureModalOpen(true);
+  };
+
+  const handleEditLecture = (lec) => {
+    setEditingLectureId(lec.id);
+    setLectureFormData({
+      title: lec.title || '',
+      theme: lec.theme || '',
+      slug: lec.slug || '',
+      badge: lec.badge || '',
+      date: lec.date || '',
+      time: lec.time || '19:30',
+      venue: lec.venue || '',
+      address: lec.address || '',
+      city: lec.city || 'Santa Cruz do Sul',
+      ticketPrice: lec.ticketPrice || '',
+      ticketUrl: lec.ticketUrl || '',
+      certificate: lec.certificate || '',
+      targetAudience: lec.targetAudience || '',
+      coverImage: lec.coverImage || '',
+      synopsis: lec.synopsis || '',
+      topics: Array.isArray(lec.topics) ? lec.topics.join('\n') : (lec.topics || ''),
+      speakerName: lec.speakerName || '',
+      speakerRole: lec.speakerRole || '',
+      speakerPhoto: lec.speakerPhoto || '',
+      speakerBio: lec.speakerBio || '',
+      speakerCredentials: Array.isArray(lec.speakerCredentials) ? lec.speakerCredentials.join('\n') : (lec.speakerCredentials || ''),
+      whatsapp: lec.speakerContact?.whatsapp || '',
+      email: lec.speakerContact?.email || '',
+      instagram: lec.speakerContact?.instagram || '',
+      website: lec.speakerContact?.website || '',
+      videoConviteUrl: lec.videoConviteUrl || '',
+      videoConviteNote: lec.videoConviteNote || '',
+      organizer: lec.organizer || ''
+    });
+    setIsLectureModalOpen(true);
+  };
+
+  const handleSaveLecture = (e) => {
+    e.preventDefault();
+    if (editingLectureId) {
+      updateLecture(editingLectureId, lectureFormData);
+      setSuccessToast(`Palestra de "${lectureFormData.speakerName}" atualizada com sucesso!`);
+    } else {
+      addLecture(lectureFormData);
+      setSuccessToast(`Palestra de "${lectureFormData.speakerName}" cadastrada com sucesso!`);
+    }
+    setIsLectureModalOpen(false);
+    setTimeout(() => setSuccessToast(''), 3500);
+  };
+
+  const handleDeleteLecture = (id, speaker) => {
+    if (window.confirm(`Deseja realmente remover a palestra de "${speaker}"?`)) {
+      deleteLecture(id);
+      setSuccessToast(`Palestra removida com sucesso.`);
+      setTimeout(() => setSuccessToast(''), 3000);
+    }
+  };
+
+  // Social Actions Management State
+  const {
+    socialActions,
+    addSocialAction,
+    updateSocialAction,
+    deleteSocialAction,
+    resetToDefaults: resetSocialActionsToDefaults
+  } = useSocialActions();
+
+  const [isSocialModalOpen, setIsSocialModalOpen] = useState(false);
+  const [editingSocialId, setEditingSocialId] = useState(null);
+
+  const emptySocialForm = {
+    title: '',
+    shortTitle: '',
+    slug: '',
+    organization: '',
+    cause: 'Solidariedade & Apoio Comunitário',
+    urgencyLevel: 'Urgente • Participe',
+    dateLabel: 'Atendimento Permanente',
+    city: 'Santa Cruz do Sul',
+    coverImage: 'https://images.unsplash.com/photo-1615461066841-6116e61058f4?q=80&w=1200&auto=format&fit=crop',
+    synopsis: '',
+    description: '',
+    requirements: '',
+    howToHelp: '',
+    locationPlace: 'Sede da Entidade',
+    locationAddress: 'Santa Cruz do Sul - RS',
+    locationSchedule: 'Segunda a Sexta-feira em horário comercial',
+    phone: '',
+    whatsapp: '',
+    email: '',
+    instagram: '',
+    pixKey: '',
+    videoConviteUrl: '',
+    videoConviteNote: ''
+  };
+
+  const [socialFormData, setSocialFormData] = useState(emptySocialForm);
+
+  const handleOpenCreateSocial = () => {
+    setEditingSocialId(null);
+    setSocialFormData(emptySocialForm);
+    setIsSocialModalOpen(true);
+  };
+
+  const handleEditSocial = (act) => {
+    setEditingSocialId(act.id);
+    const primaryLoc = Array.isArray(act.donationLocations) && act.donationLocations[0] ? act.donationLocations[0] : {};
+    setSocialFormData({
+      title: act.title || '',
+      shortTitle: act.shortTitle || '',
+      slug: act.slug || '',
+      organization: act.organization || '',
+      cause: act.cause || '',
+      urgencyLevel: act.urgencyLevel || '',
+      dateLabel: act.dateLabel || '',
+      city: act.city || 'Santa Cruz do Sul',
+      coverImage: act.coverImage || '',
+      synopsis: act.synopsis || '',
+      description: act.description || '',
+      requirements: Array.isArray(act.requirements) ? act.requirements.join('\n') : (act.requirements || ''),
+      howToHelp: Array.isArray(act.howToHelp) ? act.howToHelp.join('\n') : (act.howToHelp || ''),
+      locationPlace: primaryLoc.place || '',
+      locationAddress: primaryLoc.address || '',
+      locationSchedule: primaryLoc.schedule || '',
+      phone: act.contact?.phone || primaryLoc.phone || '',
+      whatsapp: act.contact?.whatsapp || primaryLoc.whatsapp || '',
+      email: act.contact?.email || '',
+      instagram: act.contact?.instagram || '',
+      pixKey: act.pixKey || '',
+      videoConviteUrl: act.videoConviteUrl || '',
+      videoConviteNote: act.videoConviteNote || ''
+    });
+    setIsSocialModalOpen(true);
+  };
+
+  const handleSaveSocial = (e) => {
+    e.preventDefault();
+    if (editingSocialId) {
+      updateSocialAction(editingSocialId, socialFormData);
+      setSuccessToast(`Campanha "${socialFormData.title}" atualizada com sucesso!`);
+    } else {
+      addSocialAction(socialFormData);
+      setSuccessToast(`Nova ação social "${socialFormData.title}" cadastrada com sucesso!`);
+    }
+    setIsSocialModalOpen(false);
+    setTimeout(() => setSuccessToast(''), 3500);
+  };
+
+  const handleDeleteSocial = (id, title) => {
+    if (window.confirm(`Deseja realmente remover a campanha "${title}"?`)) {
+      deleteSocialAction(id);
+      setSuccessToast(`Campanha removida com sucesso.`);
       setTimeout(() => setSuccessToast(''), 3000);
     }
   };
@@ -1160,9 +1375,11 @@ export const AdminDashboardPage = () => {
                   else if (activeTab === 'podcast') handleOpenCreateEpisode();
                   else if (activeTab === 'touristSpots') handleOpenCreateTouristSpot();
                   else if (activeTab === 'theater') handleOpenCreateTheater();
+                  else if (activeTab === 'lectures') handleOpenCreateLecture();
+                  else if (activeTab === 'socialActions') handleOpenCreateSocial();
                   else handleOpenCreateModal();
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-extrabold shadow-sm hover:shadow-md transition-all active:scale-95"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-extrabold shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>
@@ -1172,6 +1389,8 @@ export const AdminDashboardPage = () => {
                    activeTab === 'podcast' ? '+ Novo Episódio' :
                    activeTab === 'touristSpots' ? '+ Novo Ponto Turístico' :
                    activeTab === 'theater' ? '+ Novo Espetáculo' :
+                   activeTab === 'lectures' ? '+ Nova Palestra' :
+                   activeTab === 'socialActions' ? '+ Nova Ação Social' :
                    '+ Novo Anunciante'}
                 </span>
               </button>
@@ -1182,7 +1401,7 @@ export const AdminDashboardPage = () => {
           <div className="flex items-center gap-1 sm:gap-2 mt-6 border-t border-slate-100 pt-3 overflow-x-auto no-scrollbar">
             <button
               onClick={() => setActiveTab('advertisers')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                 activeTab === 'advertisers'
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100'
@@ -1194,7 +1413,7 @@ export const AdminDashboardPage = () => {
 
             <button
               onClick={() => setActiveTab('events')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                 activeTab === 'events'
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100'
@@ -1206,7 +1425,7 @@ export const AdminDashboardPage = () => {
 
             <button
               onClick={() => setActiveTab('stays')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                 activeTab === 'stays'
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100'
@@ -1218,7 +1437,7 @@ export const AdminDashboardPage = () => {
 
             <button
               onClick={() => setActiveTab('banners')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                 activeTab === 'banners'
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100'
@@ -1230,7 +1449,7 @@ export const AdminDashboardPage = () => {
 
             <button
               onClick={() => setActiveTab('podcast')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                 activeTab === 'podcast'
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100'
@@ -1242,7 +1461,7 @@ export const AdminDashboardPage = () => {
 
             <button
               onClick={() => setActiveTab('touristSpots')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                 activeTab === 'touristSpots'
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100'
@@ -1254,7 +1473,7 @@ export const AdminDashboardPage = () => {
 
             <button
               onClick={() => setActiveTab('theater')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                 activeTab === 'theater'
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100'
@@ -1262,6 +1481,30 @@ export const AdminDashboardPage = () => {
             >
               <Ticket className="w-3.5 h-3.5 text-[#FF6D00]" />
               <span>Peças &amp; Espetáculos ({theaterShows.length})</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('lectures')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                activeTab === 'lectures'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              <Presentation className="w-3.5 h-3.5 text-amber-500" />
+              <span>Palestras &amp; Workshops ({lectures.length})</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('socialActions')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                activeTab === 'socialActions'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              <HeartHandshake className="w-3.5 h-3.5 text-rose-500" />
+              <span>Ações Sociais ({socialActions.length})</span>
             </button>
           </div>
         </div>
@@ -1440,7 +1683,23 @@ export const AdminDashboardPage = () => {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
+                      <div className="flex flex-wrap items-center gap-2 shrink-0 self-end md:self-center">
+                        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-200/60 text-[#FF6D00] text-[11px] font-mono">
+                          <span className="truncate max-w-[150px] sm:max-w-[200px]">hjeuvou.com.br/{adv.slug || adv.id}</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard.writeText(`${window.location.origin}/${adv.slug || adv.id}`);
+                              setSuccessToast(`Link direto copiado: /${adv.slug || adv.id}`);
+                              setTimeout(() => setSuccessToast(''), 3000);
+                            }}
+                            title="Copiar URL única"
+                            className="hover:text-black cursor-pointer"
+                          >
+                            <Copy className="w-3 h-3" />
+                          </button>
+                        </div>
+
                         <a
                           href={whatsappTestUrl}
                           target="_blank"
@@ -1453,7 +1712,7 @@ export const AdminDashboardPage = () => {
                         </a>
 
                         <Link
-                          to={`/anunciante/${adv.id}`}
+                          to={`/${adv.slug || adv.id}`}
                           target="_blank"
                           className="p-2 rounded-lg text-slate-600 hover:text-[#FF6D00] hover:bg-slate-100 transition-colors border border-slate-200"
                           title="Abrir Página Pública Oficial"
@@ -3290,9 +3549,26 @@ export const AdminDashboardPage = () => {
                       </div>
 
                       {/* Card Footer Actions */}
-                      <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                      <div className="p-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-orange-50 border border-orange-200/60 text-[#FF6D00] text-[11px] font-mono">
+                          <span className="truncate max-w-[120px]">hjeuvou.com.br/{show.slug || show.id}</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard.writeText(`${window.location.origin}/${show.slug || show.id}`);
+                              setSuccessToast(`Link direto copiado: /${show.slug || show.id}`);
+                              setTimeout(() => setSuccessToast(''), 3000);
+                            }}
+                            className="hover:text-black cursor-pointer"
+                            title="Copiar URL única"
+                          >
+                            <Copy className="w-3 h-3" />
+                          </button>
+                        </div>
+
                         <Link
-                          to={`/teatro/${show.id}`}
+                          to={`/${show.slug || show.id}`}
+                          target="_blank"
                           className="px-3 py-1.5 rounded-xl bg-[#FF6D00] hover:bg-orange-600 text-white text-xs font-bold transition-colors flex items-center gap-1 shadow-2xs"
                         >
                           <Ticket className="w-3 h-3" />
@@ -3318,6 +3594,313 @@ export const AdminDashboardPage = () => {
                       </div>
                     </div>
                   ))}
+              </div>
+
+            </div>
+          </div>
+        )}
+
+        {/* TAB 8: GESTÃO DE PALESTRAS, WORKSHOPS & PALESTRANTES */}
+        {activeTab === 'lectures' && (
+          <div className="space-y-6">
+            <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
+              
+              {/* Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" />
+                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-600">
+                      Negócios, Carreira &amp; Desenvolvimento Pessoal
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-black text-slate-900 tracking-tight mt-1">
+                    Gestão de Palestras, Workshops &amp; Palestrantes
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Cadastre eventos corporativos, perfil profissional dos palestrantes, canais de contratação e vídeo convite oficial com URL única direta.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    onClick={resetLecturesToDefaults}
+                    className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+                    title="Restaurar palestras padrão"
+                  >
+                    Restaurar Padrões
+                  </button>
+                  <button
+                    onClick={handleOpenCreateLecture}
+                    className="px-5 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-extrabold shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>+ Nova Palestra</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Lectures Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {lectures.map((lec) => (
+                  <div
+                    key={lec.id}
+                    className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                  >
+                    <div>
+                      {/* Speaker Photo */}
+                      <div className="relative aspect-[16/10] w-full bg-slate-950 overflow-hidden group">
+                        <img
+                          src={lec.speakerPhoto}
+                          alt={lec.speakerName}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-orange-500 text-white text-[10px] font-black uppercase tracking-wider">
+                          Palestrante
+                        </span>
+                        {lec.videoConviteUrl && (
+                          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center gap-1 shadow-sm">
+                            <Video className="w-3 h-3" />
+                            <span>Vídeo Convite</span>
+                          </span>
+                        )}
+                        <div className="absolute bottom-3 left-3 right-3 text-white text-xs">
+                          <span className="text-[10px] font-bold text-amber-300 block uppercase tracking-wider">
+                            {lec.speakerRole}
+                          </span>
+                          <h4 className="text-sm font-black truncate">{lec.speakerName}</h4>
+                        </div>
+                      </div>
+
+                      {/* Info */}
+                      <div className="p-5 space-y-3">
+                        <span className="text-[10px] font-bold text-[#FF6D00] uppercase tracking-wider block">
+                          {lec.theme}
+                        </span>
+                        <h4 className="text-base font-bold text-slate-900 leading-snug line-clamp-2">
+                          {lec.title}
+                        </h4>
+                        <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                          {lec.synopsis}
+                        </p>
+
+                        <div className="space-y-1.5 pt-2 border-t border-slate-100 text-xs text-slate-600">
+                          <div className="flex items-center gap-1.5">
+                            <Calendar className="w-3.5 h-3.5 text-[#FF6D00] shrink-0" />
+                            <span>{lec.date} às {lec.time}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                            <span className="truncate">{lec.venue}</span>
+                          </div>
+                        </div>
+
+                        {/* Direct Friendly Slug URL Pill */}
+                        <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-200/60 text-[#FF6D00] text-[11px] font-mono truncate">
+                            <span className="truncate">hjeuvou.com.br/{lec.slug || lec.id}</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard.writeText(`${window.location.origin}/${lec.slug || lec.id}`);
+                              setSuccessToast(`Link direto copiado: /${lec.slug || lec.id}`);
+                              setTimeout(() => setSuccessToast(''), 3000);
+                            }}
+                            className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
+                            title="Copiar URL única"
+                          >
+                            <Copy className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Footer Actions */}
+                    <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                      <Link
+                        to={`/${lec.slug || lec.id}`}
+                        target="_blank"
+                        className="px-3 py-1.5 rounded-xl bg-[#FF6D00] hover:bg-orange-600 text-white text-xs font-bold transition-colors flex items-center gap-1 shadow-2xs"
+                      >
+                        <User className="w-3 h-3" />
+                        <span>Ver Página</span>
+                      </Link>
+
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={() => handleEditLecture(lec)}
+                          className="p-2 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition-colors cursor-pointer"
+                          title="Editar palestra"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={() => handleDeleteLecture(lec.id, lec.speakerName)}
+                          className="p-2 rounded-xl bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 transition-colors cursor-pointer"
+                          title="Excluir palestra"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          </div>
+        )}
+
+        {/* TAB 9: GESTÃO DE AÇÕES SOCIAIS & SOLIDARIEDADE */}
+        {activeTab === 'socialActions' && (
+          <div className="space-y-6">
+            <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
+              
+              {/* Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
+                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-rose-600">
+                      Solidariedade, Saúde Comunitária &amp; Amparo
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-black text-slate-900 tracking-tight mt-1">
+                    Gestão de Ações Sociais &amp; Campanhas Solidárias
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Mapeie campanhas sociais (Doação de sangue Hemovida, Copame, alimentos), requisitos, postos de coleta e vídeo convite com link único direto.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    onClick={resetSocialActionsToDefaults}
+                    className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+                    title="Restaurar ações sociais padrão"
+                  >
+                    Restaurar Padrões
+                  </button>
+                  <button
+                    onClick={handleOpenCreateSocial}
+                    className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>+ Nova Ação Social</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Social Actions Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {socialActions.map((act) => (
+                  <div
+                    key={act.id}
+                    className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                  >
+                    <div>
+                      {/* Cover Photo */}
+                      <div className="relative aspect-[16/10] w-full bg-slate-950 overflow-hidden group">
+                        <img
+                          src={act.coverImage}
+                          alt={act.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
+                          <Heart className="w-3 h-3 fill-current" />
+                          <span>{act.cause}</span>
+                        </span>
+                        {act.videoConviteUrl && (
+                          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center gap-1 shadow-sm">
+                            <Video className="w-3 h-3" />
+                            <span>Vídeo Convite</span>
+                          </span>
+                        )}
+                        <div className="absolute bottom-3 left-3 right-3 text-white text-xs">
+                          <span className="text-[10px] font-bold text-amber-300 block uppercase tracking-wider">
+                            {act.organization}
+                          </span>
+                          <h4 className="text-sm font-black truncate">{act.shortTitle || act.title}</h4>
+                        </div>
+                      </div>
+
+                      {/* Info */}
+                      <div className="p-5 space-y-3">
+                        <span className="text-[10px] font-bold text-rose-600 uppercase tracking-wider block">
+                          {act.urgencyLevel}
+                        </span>
+                        <h4 className="text-base font-bold text-slate-900 leading-snug line-clamp-2">
+                          {act.title}
+                        </h4>
+                        <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                          {act.synopsis}
+                        </p>
+
+                        <div className="space-y-1.5 pt-2 border-t border-slate-100 text-xs text-slate-600">
+                          <div className="flex items-center gap-1.5">
+                            <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <span>{act.dateLabel}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                            <span className="truncate">{act.city}</span>
+                          </div>
+                        </div>
+
+                        {/* Direct Friendly Slug URL Pill */}
+                        <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200/60 text-rose-600 text-[11px] font-mono truncate">
+                            <span className="truncate">hjeuvou.com.br/{act.slug || act.id}</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard.writeText(`${window.location.origin}/${act.slug || act.id}`);
+                              setSuccessToast(`Link direto copiado: /${act.slug || act.id}`);
+                              setTimeout(() => setSuccessToast(''), 3000);
+                            }}
+                            className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
+                            title="Copiar URL única"
+                          >
+                            <Copy className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Footer Actions */}
+                    <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                      <Link
+                        to={`/${act.slug || act.id}`}
+                        target="_blank"
+                        className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors flex items-center gap-1 shadow-2xs"
+                      >
+                        <Heart className="w-3 h-3 fill-current" />
+                        <span>Ver Campanha</span>
+                      </Link>
+
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={() => handleEditSocial(act)}
+                          className="p-2 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition-colors cursor-pointer"
+                          title="Editar ação social"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={() => handleDeleteSocial(act.id, act.title)}
+                          className="p-2 rounded-xl bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 transition-colors cursor-pointer"
+                          title="Excluir ação social"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
 
             </div>
@@ -5960,6 +6543,684 @@ export const AdminDashboardPage = () => {
                   className="px-6 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-bold shadow-md transition-all"
                 >
                   {editingTheaterId ? 'Salvar Alterações do Espetáculo' : 'Publicar Espetáculo'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+      {/* MODAL DE CRIAÇÃO / EDIÇÃO DE PALESTRAS & PALESTRANTES */}
+      {isLectureModalOpen && (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto">
+            
+            {/* Modal Header */}
+            <div className="p-6 border-b border-slate-100 sticky top-0 bg-white z-10 flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-extrabold text-[#FF6D00] uppercase tracking-wider block">
+                  Negócios &amp; Desenvolvimento Pessoal • Santa Cruz do Sul
+                </span>
+                <h3 className="text-lg font-black text-slate-900">
+                  {editingLectureId ? `Editar Palestra: ${lectureFormData.speakerName}` : '+ Cadastrar Nova Palestra & Palestrante'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsLectureModalOpen(false)}
+                className="p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+              >
+                <XCircle className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Form */}
+            <form onSubmit={handleSaveLecture} className="p-6 sm:p-8 space-y-6">
+              
+              {/* SEÇÃO 1: PERFIL DO PALESTRANTE */}
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                <div className="flex items-center gap-2">
+                  <User className="w-4 h-4 text-[#FF6D00]" />
+                  <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                    1. Perfil Profissional do Palestrante
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Nome Completo do Palestrante *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Ex: Marcos Piangers"
+                      value={lectureFormData.speakerName}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, speakerName: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Cargo / Especialidade / Credencial Resumida *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Ex: Autor best-seller & 4x Palestrante TEDx"
+                      value={lectureFormData.speakerRole}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, speakerRole: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">URL da Foto Profissional do Palestrante *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="https://..."
+                      value={lectureFormData.speakerPhoto}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, speakerPhoto: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">WhatsApp para Contratação Comercial</label>
+                    <input
+                      type="text"
+                      placeholder="Ex: 5551999887766 (apenas dígitos)"
+                      value={lectureFormData.whatsapp}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, whatsapp: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">E-mail para Contratação</label>
+                    <input
+                      type="email"
+                      placeholder="contato@palestrante.com.br"
+                      value={lectureFormData.email}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, email: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Site Oficial</label>
+                    <input
+                      type="text"
+                      placeholder="https://palestrante.com.br"
+                      value={lectureFormData.website}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, website: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Instagram</label>
+                    <input
+                      type="text"
+                      placeholder="@usuario"
+                      value={lectureFormData.instagram}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, instagram: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Biografia Completa do Palestrante *</label>
+                  <textarea
+                    rows={3}
+                    required
+                    placeholder="Histórico, publicações, prêmios e trajetória profissional..."
+                    value={lectureFormData.speakerBio}
+                    onChange={(e) => setLectureFormData({ ...lectureFormData, speakerBio: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Credenciais &amp; Conquistas (1 por linha)</label>
+                  <textarea
+                    rows={2}
+                    placeholder="Autor best-seller com mais de 500 mil cópias&#10;Mais de 50 milhões de views no TEDx&#10;Consultor corporativo de grandes marcas"
+                    value={lectureFormData.speakerCredentials}
+                    onChange={(e) => setLectureFormData({ ...lectureFormData, speakerCredentials: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                  />
+                </div>
+              </div>
+
+              {/* SEÇÃO 2: DADOS DA PALESTRA & TEMA */}
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                <div className="flex items-center gap-2">
+                  <Presentation className="w-4 h-4 text-amber-500" />
+                  <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                    2. Dados da Palestra &amp; Informações de Ingressos
+                  </span>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Título da Palestra *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Ex: O Poder do Entusiasmo & A Magia das Conexões Humanas"
+                    value={lectureFormData.title}
+                    onChange={(e) => setLectureFormData({ ...lectureFormData, title: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Tema / Eixo Central *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Ex: Liderança, Futuro do Trabalho & Relações Humanas"
+                      value={lectureFormData.theme}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, theme: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">
+                      Slug Único Direto (ex: /marcos-piangers-palestra) *
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        placeholder="marcos-piangers-palestra"
+                        value={lectureFormData.slug}
+                        onChange={(e) => setLectureFormData({ ...lectureFormData, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') })}
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00] font-mono text-[#FF6D00]"
+                      />
+                    </div>
+                    <span className="text-[10px] text-slate-500 mt-1 block">
+                      URL Direta: <strong>hjeuvou.com.br/{lectureFormData.slug || 'sua-palestra'}</strong>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Data *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="18 de Novembro de 2026"
+                      value={lectureFormData.date}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, date: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Horário *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="19:30"
+                      value={lectureFormData.time}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, time: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Valores de Ingressos *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="R$ 85 (Promocional) • R$ 120 (Inteira)"
+                      value={lectureFormData.ticketPrice}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, ticketPrice: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Local da Palestra *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Auditório Central UNISC"
+                      value={lectureFormData.venue}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, venue: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Endereço Completo</label>
+                    <input
+                      type="text"
+                      placeholder="Av. Independência, 2293 - Bairro Universitário"
+                      value={lectureFormData.address}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, address: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Link para Compra de Ingressos (Sympla, etc.)</label>
+                    <input
+                      type="text"
+                      placeholder="https://sympla.com.br/sua-palestra"
+                      value={lectureFormData.ticketUrl}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, ticketUrl: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Realização / Entidades Organizadoras</label>
+                    <input
+                      type="text"
+                      placeholder="Ex: Assemp & ACI Santa Cruz do Sul"
+                      value={lectureFormData.organizer}
+                      onChange={(e) => setLectureFormData({ ...lectureFormData, organizer: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Sinopse da Palestra *</label>
+                  <textarea
+                    rows={3}
+                    required
+                    placeholder="Descrição detalhada sobre os aprendizados que o público terá..."
+                    value={lectureFormData.synopsis}
+                    onChange={(e) => setLectureFormData({ ...lectureFormData, synopsis: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Tópicos Abordados (1 por linha)</label>
+                  <textarea
+                    rows={3}
+                    placeholder="Como cultivar entusiasmo genuíno nas equipes&#10;Inteligência emocional frente à IA&#10;Liderança humanizada e engajamento"
+                    value={lectureFormData.topics}
+                    onChange={(e) => setLectureFormData({ ...lectureFormData, topics: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                  />
+                </div>
+              </div>
+
+              {/* SEÇÃO 3: VÍDEO CONVITE OFICIAL */}
+              <div className="p-5 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-4">
+                <div className="flex items-center gap-2">
+                  <Video className="w-4 h-4 text-[#FF6D00]" />
+                  <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                    3. Vídeo Convite Oficial para Santa Cruz do Sul
+                  </span>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">
+                    URL do Vídeo Convite (YouTube ou link)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex: https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                    value={lectureFormData.videoConviteUrl}
+                    onChange={(e) => setLectureFormData({ ...lectureFormData, videoConviteUrl: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Recado / Mensagem do Palestrante para a Região</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Marcos Piangers gravou um recado especial convidando você e sua equipe para esta noite inesquecível em Santa Cruz do Sul!"
+                    value={lectureFormData.videoConviteNote}
+                    onChange={(e) => setLectureFormData({ ...lectureFormData, videoConviteNote: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#FF6D00]"
+                  />
+                </div>
+              </div>
+
+              {/* Modal Buttons */}
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3 sticky bottom-0 bg-white py-3">
+                <button
+                  type="button"
+                  onClick={() => setIsLectureModalOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-bold shadow-md transition-all cursor-pointer"
+                >
+                  {editingLectureId ? 'Salvar Alterações da Palestra' : 'Publicar Palestra'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL DE CRIAÇÃO / EDIÇÃO DE AÇÕES SOCIAIS */}
+      {isSocialModalOpen && (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto">
+            
+            {/* Modal Header */}
+            <div className="p-6 border-b border-slate-100 sticky top-0 bg-white z-10 flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-extrabold text-rose-600 uppercase tracking-wider block">
+                  Ações Comunitárias &amp; Saúde Social • Santa Cruz do Sul
+                </span>
+                <h3 className="text-lg font-black text-slate-900">
+                  {editingSocialId ? `Editar Campanha: ${socialFormData.title}` : '+ Cadastrar Nova Campanha Solidária'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsSocialModalOpen(false)}
+                className="p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+              >
+                <XCircle className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Form */}
+            <form onSubmit={handleSaveSocial} className="p-6 sm:p-8 space-y-6">
+              
+              {/* SEÇÃO 1: CAUSA & ENTIDADE */}
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                <div className="flex items-center gap-2">
+                  <Heart className="w-4 h-4 text-rose-600 fill-current" />
+                  <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                    1. Identificação da Causa &amp; Entidade
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Título da Campanha Solidária *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Ex: Campanha de Doação de Sangue • Cada Gota Salva Vidas"
+                      value={socialFormData.title}
+                      onChange={(e) => setSocialFormData({ ...socialFormData, title: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Nome Curto *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Ex: Doação de Sangue Hemovida"
+                      value={socialFormData.shortTitle}
+                      onChange={(e) => setSocialFormData({ ...socialFormData, shortTitle: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Entidade Responsável *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Ex: Hemovida • Hospital Santa Cruz"
+                      value={socialFormData.organization}
+                      onChange={(e) => setSocialFormData({ ...socialFormData, organization: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Causa / Área *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Ex: Doação de Sangue & Medula Óssea"
+                      value={socialFormData.cause}
+                      onChange={(e) => setSocialFormData({ ...socialFormData, cause: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Nível de Urgência / Status *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Ex: Urgente • Estoque Crítico O- e A-"
+                      value={socialFormData.urgencyLevel}
+                      onChange={(e) => setSocialFormData({ ...socialFormData, urgencyLevel: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">
+                      Slug Único Direto (ex: /doacao-de-sangue-hemovida) *
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="doacao-de-sangue-hemovida"
+                      value={socialFormData.slug}
+                      onChange={(e) => setSocialFormData({ ...socialFormData, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500 font-mono text-rose-600"
+                    />
+                    <span className="text-[10px] text-slate-500 mt-1 block">
+                      URL Direta: <strong>hjeuvou.com.br/{socialFormData.slug || 'sua-campanha'}</strong>
+                    </span>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">URL da Foto de Capa *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="https://..."
+                      value={socialFormData.coverImage}
+                      onChange={(e) => setSocialFormData({ ...socialFormData, coverImage: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* SEÇÃO 2: LOCAIS DE DOAÇÃO & ATENDIMENTO */}
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-emerald-600" />
+                  <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                    2. Postos de Doação, Horários &amp; Contatos
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Nome do Local / Ponto de Coleta *</label>
+                    <input
+                      type="text"
+                      placeholder="Ex: Hemovida Santa Cruz (Hospital Santa Cruz)"
+                      value={socialFormData.locationPlace}
+                      onChange={(e) => setSocialFormData({ ...socialFormData, locationPlace: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Endereço Completo *</label>
+                    <input
+                      type="text"
+                      placeholder="Ex: Rua Fernando Abott, 174 - Centro"
+                      value={socialFormData.locationAddress}
+                      onChange={(e) => setSocialFormData({ ...socialFormData, locationAddress: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Horário de Atendimento *</label>
+                    <input
+                      type="text"
+                      placeholder="Ex: Segunda a Sexta das 07:30 às 13:00"
+                      value={socialFormData.locationSchedule}
+                      onChange={(e) => setSocialFormData({ ...socialFormData, locationSchedule: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">Telefone Oficial</label>
+                    <input
+                      type="text"
+                      placeholder="(51) 3713-7400"
+                      value={socialFormData.phone}
+                      onChange={(e) => setSocialFormData({ ...socialFormData, phone: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-900 mb-1">WhatsApp</label>
+                    <input
+                      type="text"
+                      placeholder="5551999881122"
+                      value={socialFormData.whatsapp}
+                      onChange={(e) => setSocialFormData({ ...socialFormData, whatsapp: e.target.value })}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Chave PIX Solidária (opcional)</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: 90.170.218/0001-90 (CNPJ) ou email"
+                    value={socialFormData.pixKey}
+                    onChange={(e) => setSocialFormData({ ...socialFormData, pixKey: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500 font-mono"
+                  />
+                </div>
+              </div>
+
+              {/* SEÇÃO 3: REQUISITOS & COMO AJUDAR */}
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                    3. Detalhamento &amp; Requisitos para a População
+                  </span>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Resumo do Apelo Solidário *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Frase curta chamando a comunidade para ajudar..."
+                    value={socialFormData.synopsis}
+                    onChange={(e) => setSocialFormData({ ...socialFormData, synopsis: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Texto Completo da Causa &amp; Importância *</label>
+                  <textarea
+                    rows={3}
+                    required
+                    placeholder="História da entidade e para onde vão as doações..."
+                    value={socialFormData.description}
+                    onChange={(e) => setSocialFormData({ ...socialFormData, description: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Requisitos para Participar / Doar (1 por linha)</label>
+                  <textarea
+                    rows={3}
+                    placeholder="Ter entre 16 e 69 anos de idade&#10;Pesar no mínimo 50 kg&#10;Estar alimentado e bem hidratado&#10;Apresentar documento oficial com foto"
+                    value={socialFormData.requirements}
+                    onChange={(e) => setSocialFormData({ ...socialFormData, requirements: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Passo a Passo de Como Ajudar (1 por linha)</label>
+                  <textarea
+                    rows={2}
+                    placeholder="Agende sua doação pelo WhatsApp&#10;Compartilhe esta página nos seus grupos de família&#10;Mobilize seus colegas de trabalho"
+                    value={socialFormData.howToHelp}
+                    onChange={(e) => setSocialFormData({ ...socialFormData, howToHelp: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                  />
+                </div>
+              </div>
+
+              {/* SEÇÃO 4: VÍDEO CONVITE */}
+              <div className="p-5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-4">
+                <div className="flex items-center gap-2">
+                  <Video className="w-4 h-4 text-rose-600" />
+                  <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                    4. Vídeo Convite Oficial da Ação Social
+                  </span>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">URL do Vídeo Convite (YouTube ou link)</label>
+                  <input
+                    type="text"
+                    placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                    value={socialFormData.videoConviteUrl}
+                    onChange={(e) => setSocialFormData({ ...socialFormData, videoConviteUrl: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-900 mb-1">Mensagem de Convocação da Equipe</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: A equipe médica do Hemovida gravou um recado de coração aberto convidando você a estender o braço e salvar vidas em Santa Cruz do Sul!"
+                    value={socialFormData.videoConviteNote}
+                    onChange={(e) => setSocialFormData({ ...socialFormData, videoConviteNote: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                  />
+                </div>
+              </div>
+
+              {/* Modal Buttons */}
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3 sticky bottom-0 bg-white py-3">
+                <button
+                  type="button"
+                  onClick={() => setIsSocialModalOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md transition-all cursor-pointer"
+                >
+                  {editingSocialId ? 'Salvar Alterações da Campanha' : 'Publicar Ação Social'}
                 </button>
               </div>
             </form>

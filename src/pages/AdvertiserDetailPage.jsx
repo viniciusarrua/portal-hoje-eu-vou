@@ -27,13 +27,16 @@ import {
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/SocialIcons';
 
-export const AdvertiserDetailPage = ({ onPlayVideo }) => {
+export const AdvertiserDetailPage = ({ onPlayVideo, forcedId }) => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { advertisers, trackWhatsAppClick, trackPageView } = useAdvertisers();
 
+  const lookupId = forcedId || id;
   // Find advertiser by id or slug
-  const advertiser = advertisers.find(a => a.id === id || a.slug === id) || advertisers[0];
+  const advertiser = advertisers.find(a => a.id === lookupId || a.slug === lookupId) || advertisers[0];
+
+  const directShareUrl = `${window.location.origin}/${advertiser?.slug || advertiser?.id || 'anunciante'}`;
 
   const [activePhoto, setActivePhoto] = useState(advertiser.heroImage);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -60,10 +63,10 @@ export const AdvertiserDetailPage = ({ onPlayVideo }) => {
       navigator.share({
         title: `${advertiser.name} - Portal Santa Cruz do Sul`,
         text: advertiser.tagline,
-        url: window.location.href,
+        url: directShareUrl,
       }).catch(() => {});
     } else {
-      navigator.clipboard.writeText(window.location.href);
+      navigator.clipboard.writeText(directShareUrl);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 3000);
     }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useTheater } from '../context/TheaterContext';
+import { VideoConviteSection } from '../components/VideoConviteSection';
 import { 
   ArrowLeft, 
   Calendar, 
@@ -22,15 +23,18 @@ import {
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/SocialIcons';
 
-export const TheaterDetailPage = () => {
-  const { id } = useParams();
+export const TheaterDetailPage = ({ onPlayVideo, forcedId }) => {
+  const params = useParams();
+  const id = forcedId || params.id || params.slug;
   const navigate = useNavigate();
   const { theaterShows, getShowById } = useTheater();
 
-  const show = getShowById(id) || theaterShows.find(s => s.id === id) || theaterShows[0];
+  const show = getShowById(id) || theaterShows.find(s => s.id === id || s.slug === id) || theaterShows[0];
 
   const [copiedLink, setCopiedLink] = useState(false);
   const [activePhoto, setActivePhoto] = useState(show?.poster);
+
+  const directShareUrl = `${window.location.origin}/${show?.slug || show?.id || 'teatro'}`;
 
   if (!show) {
     return (
@@ -49,10 +53,10 @@ export const TheaterDetailPage = () => {
       navigator.share({
         title: `${show.title} - Teatro em Santa Cruz do Sul`,
         text: show.synopsis,
-        url: window.location.href,
+        url: directShareUrl,
       }).catch(() => {});
     } else {
-      navigator.clipboard.writeText(window.location.href);
+      navigator.clipboard.writeText(directShareUrl);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 3000);
     }
@@ -230,6 +234,20 @@ export const TheaterDetailPage = () => {
           {/* Left Column (8 cols): Synopsis, Cast, Rehearsal Gallery */}
           <div className="lg:col-span-8 space-y-8">
             
+            {/* Vídeo Convite Oficial do Espetáculo */}
+            <VideoConviteSection
+              videoUrl={show.videoUrl || show.videoTeaserId}
+              videoId={show.videoId || show.videoTeaserId}
+              title={show.title}
+              subtitle={show.videoConviteNote || `O elenco e a produção de "${show.title}" gravaram um convite especial para o público de Santa Cruz do Sul e região!`}
+              inviterName={show.shortTitle || show.producerName || 'Elenco Teatral'}
+              eventDate={show.date}
+              eventVenue={show.theater}
+              shareUrl={directShareUrl}
+              onPlayVideo={onPlayVideo}
+              theme="dark"
+            />
+
             {/* Sinopse Oficial */}
             <div className="bg-[#111827] rounded-3xl border border-slate-800 p-6 sm:p-8 space-y-4 shadow-xl">
               <span className="text-[11px] font-bold uppercase tracking-widest text-[#FF6D00] block">
