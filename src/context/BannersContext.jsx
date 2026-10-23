@@ -297,6 +297,15 @@ export const BannersProvider = ({ children }) => {
     }
   });
 
+  const [palestrasTopBanner, setPalestrasTopBanner] = useState(() => {
+    try {
+      const saved = localStorage.getItem(`${STORAGE_KEY}_palestras_top`);
+      return saved ? { ...DEFAULT_PALESTRAS_TOP_BANNER, ...JSON.parse(saved) } : DEFAULT_PALESTRAS_TOP_BANNER;
+    } catch {
+      return DEFAULT_PALESTRAS_TOP_BANNER;
+    }
+  });
+
   const isLoadedFromServer = useRef(false);
 
   // Initial fetch from disk API to ensure 100% persistence across browsers and Cloudflare tunnels
@@ -323,6 +332,9 @@ export const BannersProvider = ({ children }) => {
         }
         if (serverData.agendaTopBanner) {
           setAgendaTopBanner(serverData.agendaTopBanner);
+        }
+        if (serverData.palestrasTopBanner) {
+          setPalestrasTopBanner(serverData.palestrasTopBanner);
         }
       }
       isLoadedFromServer.current = true;
@@ -353,6 +365,9 @@ export const BannersProvider = ({ children }) => {
       }
       if (e.key === `${STORAGE_KEY}_agenda_top` && e.newValue) {
         try { setAgendaTopBanner(JSON.parse(e.newValue)); } catch (err) {}
+      }
+      if (e.key === `${STORAGE_KEY}_palestras_top` && e.newValue) {
+        try { setPalestrasTopBanner(JSON.parse(e.newValue)); } catch (err) {}
       }
     };
 
