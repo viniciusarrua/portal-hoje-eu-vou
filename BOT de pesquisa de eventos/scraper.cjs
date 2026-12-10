@@ -26,7 +26,6 @@ const DEFAULT_SOURCES = [
     id: 'prefeitura',
     name: 'Prefeitura de Santa Cruz do Sul',
     urls: [
-      'https://www.santacruz.rs.gov.br/noticias',
       'https://www.santacruz.rs.gov.br/'
     ],
     trustLevel: 'Oficial',
@@ -343,9 +342,8 @@ function isEventRelevant(title, description, url) {
     'exposição', 'exposicao', 'concerto', 'orquestra', 'música', 'musica',
     'entrada franca', 'gratuito', 'ingressos', 'teatro mauá', 'teatro maua',
     'lago dourado', 'parque da oktoberfest', 'túnel verde', 'tunel verde',
-    'unisc', 'ação social', 'acao social', 'doação', 'doacao',
     'cinema', 'filme', 'em cartaz', 'estreia', 'sessão', 'sessao', 'cinemark', 'cine santa cruz',
-    'lançamento', 'lancamento', 'rodeio', 'festa', 'baile', 'encontro', 'aci'
+    'lançamento', 'lancamento', 'rodeio', 'festa', 'baile', 'oficina'
   ];
 
   const negativeKeywords = [
@@ -353,7 +351,9 @@ function isEventRelevant(title, description, url) {
     'assalto', 'prisão', 'prisao', 'óbito', 'obito', 'falecimento', 'luto', 'despedida',
     'morta', 'morto', 'vítima', 'vitima', 'incêndio', 'incendio', 'previsão do tempo',
     'defesa civil', 'temporal', 'loteria', 'mega-sena', 'concurso público',
-    'licitaç', 'licitac', 'acessibilidade no site', 'certificados', 'arauto repórter'
+    'licitaç', 'licitac', 'acessibilidade no site', 'certificados', 'arauto repórter',
+    'decreto', 'prefeito', 'vereador', 'câmara de vereadores', 'camara de vereadores',
+    'projeto caminhos', 'balanço', 'balanco', 'relembre', 'saiba como foi', 'encerrou-se'
   ];
 
   if (negativeKeywords.some(k => haystack.includes(k))) {
@@ -361,6 +361,42 @@ function isEventRelevant(title, description, url) {
   }
 
   return positiveKeywords.some(k => haystack.includes(k));
+}
+
+function isStrictlyAnEvent(title, fullText, url, eventLd, sourceInfo) {
+  const lower = `${title} ${fullText}`.toLowerCase();
+
+  // Reject news recaps, crime, politics, institutional notices
+  const strictNewsOrNonEvent = [
+    /\b(homic[ií]dio|feminic[ií]dio|acidente|colis[aã]o|assalto|preso|pris[aã]o|delegacia|brigada militar)\b/i,
+    /\b(licita[çc][aã]o|preg[aã]o|edital de contrata[çc][aã]o|di[aá]rio oficial|decreto municipal)\b/i,
+    /\b(falecimento|vel[oó]rio|sepultamento|despedida de)\b/i,
+    /\b(alerta para temporal|defesa civil|previs[aã]o do tempo|estiagem)\b/i,
+    /\b(como foi|relembre|balan[çc]o da edi[çc][aã]o|encerrou ontem|aconteceu no [uú]ltimo)\b/i,
+    /^(eventos\s*\/\s*certificados|acessibilidade no site|cultura)$/i
+  ];
+  if (strictNewsOrNonEvent.some(re => re.test(lower))) {
+    return false;
+  }
+
+  // Structured Event / Movie JSON-LD or dedicated ticketing/cinema pages are trusted
+  if (eventLd || ['sympla', 'cinema-ingresso'].includes(sourceInfo?.id)) {
+    return true;
+  }
+
+  // Must match an explicit event/activity type relevant to the portal
+  const hasEventActivity = /\b(show|espet[aá]culo|pe[çc]a teatral|teatro|stand-up|palestra|workshop|oficina|capacita[çc][aã]o|semin[aá]rio|festival|feira|exposi[çc][aã]o|corrida|maratona|campeonato|torneio|filme|cinema|em cartaz|sess[aã]o|estreia|oktoberfest|concerto|baile|rodeio|a[çc][aã]o social|mutir[aã]o de ado[çc][aã]o)\b/i.test(lower);
+  if (!hasEventActivity) {
+    return false;
+  }
+
+  // Must provide at least 2 practical details so the public can attend
+  const hasExplicitDate = /(\d{1,2}\s+de\s+(?:janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)|\b\d{2}\/\d{2}\/\d{4}\b)/i.test(fullText);
+  const hasExplicitTime = /\b([01]?\d|2[0-3])[h:](\d{2})\b|\b([01]?\d|2[0-3])h\b/i.test(fullText);
+  const hasAccessOrVenue = /(teatro mau[aá]|sesc|cine santa cruz|cinemark|sebrae|parque da oktoberfest|lago dourado|unisc|pra[çc]a|audit[oó]rio|entrada franca|gratuito|gratuita|ingressos|inscri[çc][õo]es|R\$\s*\d+)/i.test(fullText);
+
+  const score = (hasExplicitDate ? 1 : 0) + (hasExplicitTime ? 1 : 0) + (hasAccessOrVenue ? 1 : 0);
+  return score >= 2;
 }
 
 function detectCategory(text) {
@@ -449,9 +485,10 @@ function extractDateAndTime(text, jsonLdDate) {
   const mIdx = Math.max(0, Math.min(11, parseInt(m, 10) - 1));
   dateLabel = `${parseInt(d, 10)} de ${monthNames[mIdx]} de ${y}`;
 
-  const hourMatch = text.match(/\b([01]?\d|2[0-3])[h:](\d{2})\b/i);
-  if (hourMatch) {
-    time = `${hourMatch[1].padStart(2, '0')}:${hourMatch[2]}`;
+  const hourMatches = [...text.matchAll(/\b([01]?\d|2[0-3])[h:](\d{2})\b/gi)];
+  if (hourMatches.length > 0) {
+    const uniqueTimes = Array.from(new Set(hourMatches.map(m => `${m[1].padStart(2, '0')}:${m[2]}`)));
+    time = uniqueTimes.slice(0, 4).join(' • ');
   }
 
   return { isoDate, dateLabel, time };
@@ -542,7 +579,7 @@ function findFirstBodyImage(html, pageUrl) {
 }
 
 async function extractEventFromUrl(url, sourceInfo) {
-  const html = await fetchText(url, 12000);
+  const html = await fetchText(url, 20000);
   const jsonLdItems = extractJsonLd(html);
   const eventLd = jsonLdItems.find(item => {
     const t = String(item?.['@type'] || '').toLowerCase();
@@ -576,7 +613,7 @@ async function extractEventFromUrl(url, sourceInfo) {
   const description = decodeHtmlEntities(metaDesc || bodyParagraphs.slice(0, 2).join(' ')).slice(0, 420);
   const fullContext = `${cleanTitle} ${description} ${bodyParagraphs.join(' ')}`;
 
-  if (!eventLd && !isEventRelevant(cleanTitle, description, url)) {
+  if (!isStrictlyAnEvent(cleanTitle, fullContext, url, eventLd, sourceInfo)) {
     return null;
   }
 
@@ -590,21 +627,35 @@ async function extractEventFromUrl(url, sourceInfo) {
     : (typeof eventLd?.location?.address === 'string' ? eventLd.location.address : '');
 
   const detectedLoc = detectLocation(fullContext);
-  const location = ldLocationName || detectedLoc.location;
+  const location = category === 'cinema' && !ldLocationName ? 'Cinema Santa Cruz' : (ldLocationName || detectedLoc.location);
   const address = ldAddress || detectedLoc.address;
   const city = sourceInfo.defaultCity || detectedLoc.city;
 
   const { isoDate, dateLabel, time } = extractDateAndTime(fullContext, eventLd?.startDate);
 
+  // Skip clearly old/previous-year archive articles (e.g., 2018-05-16)
+  const minAllowedDate = `${new Date().getFullYear()}-01-01`;
+  if (isoDate && isoDate < minAllowedDate) {
+    return null;
+  }
+
   const isFree = /entrada franca|gratuito|gratuita|gr[aá]tis|sem custo|aberto ao p[uú]blico/i.test(fullContext);
-  let price = isFree ? 'Entrada Franca' : 'Consulte ingressos / valores';
+  let price = isFree ? 'Entrada Franca' : 'Consulte valores / bilheteria';
   if (eventLd?.offers?.price) {
     price = `R$ ${eventLd.offers.price}`;
   } else {
-    const priceMatch = fullContext.match(/R\$\s*\d+(?:[.,]\d{2})?/i);
-    if (priceMatch && !isFree) {
-      price = `A partir de ${priceMatch[0]}`;
+    const priceMatches = [...fullContext.matchAll(/R\$\s*\d+(?:[.,]\d{2})?/gi)].map(m => m[0]);
+    const uniquePrices = Array.from(new Set(priceMatches)).slice(0, 2);
+    if (uniquePrices.length > 0 && !isFree) {
+      price = uniquePrices.length === 2 ? `${uniquePrices[0]} a ${uniquePrices[1]}` : `A partir de ${uniquePrices[0]}`;
     }
+  }
+
+  let accessInfo = isFree ? 'Entrada gratuita no local' : 'Ingressos pelo site ou bilheteria';
+  if (/inscri[çc][õo]es|inscreva-se|sympla/i.test(fullContext)) {
+    accessInfo = isFree ? 'Gratuito mediante inscrição prévia' : 'Ingressos/inscrição pelo link oficial';
+  } else if (category === 'cinema') {
+    accessInfo = 'Ingressos na bilheteria do cinema ou Ingresso.com';
   }
 
   let rawImageUrl = '';
@@ -634,6 +685,7 @@ async function extractEventFromUrl(url, sourceInfo) {
     address,
     city,
     price,
+    accessInfo,
     isFree,
     isFeatured: false,
     coverImage: downloadedImg ? downloadedImg.localRelativePath : '',
@@ -693,9 +745,12 @@ async function scanAllSources(existingQueue = [], onProgress = () => {}) {
     const candidateUrls = new Set();
     for (const entryUrl of source.urls || []) {
       try {
-        const html = await fetchText(entryUrl, 10000);
+        const html = await fetchText(entryUrl, 20000);
         const links = extractCandidateLinks(html, entryUrl);
         for (const item of links) {
+          if (source.id === 'sympla' && !/\/evento\//i.test(item.url)) {
+            continue;
+          }
           if (isEventRelevant(item.anchorText, '', item.url)) {
             candidateUrls.add(item.url);
           }
@@ -706,7 +761,7 @@ async function scanAllSources(existingQueue = [], onProgress = () => {}) {
       }
     }
 
-    const urlsToInspect = Array.from(candidateUrls).slice(0, 5);
+    const urlsToInspect = Array.from(candidateUrls).slice(0, 8);
     for (const url of urlsToInspect) {
       if (existingSignatures.has(url)) continue;
       try {

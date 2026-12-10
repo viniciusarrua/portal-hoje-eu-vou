@@ -152,6 +152,7 @@ function formatEventForPortal(ev) {
     address: String(ev.address || 'Santa Cruz do Sul - RS').trim(),
     city: String(ev.city || 'Santa Cruz do Sul').trim(),
     price: ev.isFree ? 'Entrada Franca' : String(ev.price || 'Consulte valores').trim(),
+    accessInfo: String(ev.accessInfo || '').trim(),
     isFree: Boolean(ev.isFree),
     isFeatured: Boolean(ev.isFeatured),
     coverImage: String(publicCover || './hoje-eu-vou-logo.png').trim(),
