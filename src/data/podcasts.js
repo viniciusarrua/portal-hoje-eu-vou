@@ -20,16 +20,18 @@ export const PODCAST_SHOW = {
 export const PODCAST_EPISODES = [
   {
     id: 'ep-05-oktoberfest-bastidores',
-    number: '05',
-    title: 'Bastidores da 39ª Oktoberfest: Chopp Artesanal, Soberanas e os Grandes Shows Nacionais',
+    number: '01',
+    title: 'A reinvenção da Oktoberfest de Santa Cruz',
     summary: 'Mergulhe no planejamento da maior festa alemã do RS! Entrevistamos a coordenação geral dos pavilhões, as soberanas eleitas e mestres cervejeiros para revelar novidades, horários dos shows e o que você não pode perder.',
     date: '15 de Outubro de 2026',
-    duration: '48 min',
+    duration: '07 min',
     guests: 'Coordenação da Assemp & Mestres Cervejeiros Locais',
     city: 'Santa Cruz do Sul',
     category: 'Oktoberfest & Shows',
     coverImage: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    audioUrl: './podcasts/a-reinvencao-da-oktoberfest-de-santa-cruz.mp3',
+    mediaType: 'audio',
+    mediaFormat: 'mp3',
     youtubeUrl: 'https://www.youtube.com/watch?v=fJ9rUzIMcZQ',
     spotifyUrl: 'https://open.spotify.com',
     topics: [
@@ -37,6 +39,29 @@ export const PODCAST_EPISODES = [
       'Mais de 40 estilos de chopp artesanal e industrial',
       'Desfiles alegóricos no Túnel Verde',
       'Segurança e acessibilidade no Parque da Oktoberfest'
+    ],
+    isFeatured: true
+  },
+  {
+    id: 'ep-engenharia-invisivel-oktoberfest',
+    number: '02',
+    title: 'A engenharia invisível da Oktoberfest',
+    summary: 'Os bastidores de infraestrutura, logística, operação de palco e organização que fazem a maior festa alemã do RS acontecer todos os anos.',
+    date: '20 de Outubro de 2026',
+    duration: '06 min',
+    guests: 'Equipe Técnica e Organização da Oktoberfest',
+    city: 'Santa Cruz do Sul',
+    category: 'Oktoberfest & Bastidores',
+    coverImage: 'https://images.unsplash.com/photo-1575444758702-4a6b9222336e?q=80&w=800&auto=format&fit=crop',
+    audioUrl: './podcasts/a-engenharia-invisivel-da-oktoberfest.mp3',
+    mediaType: 'audio',
+    mediaFormat: 'mp3',
+    youtubeUrl: '',
+    spotifyUrl: 'https://open.spotify.com',
+    topics: [
+      'Planejamento operacional do Parque da Oktoberfest',
+      'Logística de abastecimento, segurança e energia',
+      'Montagem da arena de shows e pavilhões típicos'
     ],
     isFeatured: true
   },
