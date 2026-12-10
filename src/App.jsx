@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { BrandingProvider } from './context/BrandingContext';
 import { AdvertisersProvider } from './context/AdvertisersContext';
 import { BannersProvider } from './context/BannersContext';
@@ -77,7 +77,7 @@ export function App() {
                   <LecturesProvider>
                     <SocialActionsProvider>
                       <PodcastProvider>
-                        <BrowserRouter>
+                        <HashRouter>
                           <ScrollToTop />
                           <div className="min-h-screen flex flex-col bg-[#FFFFFF] font-sans text-slate-900 selection:bg-[#FF6D00] selection:text-white">
                             {/* Header */}
@@ -145,7 +145,7 @@ export function App() {
                             <PodcastGlobalPlayer />
                             <PodcastVideoModal />
                           </div>
-                        </BrowserRouter>
+                        </HashRouter>
                       </PodcastProvider>
                     </SocialActionsProvider>
                   </LecturesProvider>

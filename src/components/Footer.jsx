@@ -40,7 +40,7 @@ export const Footer = () => {
               title="Respira Comunicação • Realização & Gestão"
             >
               <img
-                src="/respira-logo.svg"
+                src="./respira-logo.svg"
                 alt="Respira Comunicação"
                 className="h-10 sm:h-12 md:h-14 max-w-[190px] sm:max-w-[230px] object-contain brightness-0 invert opacity-80 group-hover:opacity-100 transition-all duration-300"
               />
@@ -55,7 +55,7 @@ export const Footer = () => {
               title="Sebrae RS • Parceria Estratégica"
             >
               <img
-                src="/logos-apoiadores/sebrae.svg"
+                src="./logos-apoiadores/sebrae.svg"
                 alt="Sebrae RS"
                 className="h-9 sm:h-11 md:h-13 max-w-[140px] sm:max-w-[170px] object-contain brightness-0 invert opacity-80 group-hover:opacity-100 transition-all duration-300"
               />
@@ -70,7 +70,7 @@ export const Footer = () => {
               title="CDL Santa Cruz do Sul • Apoio ao Comércio"
             >
               <img
-                src="/logos-apoiadores/cdl-santa-cruz.webp"
+                src="./logos-apoiadores/cdl-santa-cruz.webp"
                 alt="CDL Santa Cruz do Sul"
                 className="h-10 sm:h-12 md:h-14 max-w-[190px] sm:max-w-[230px] object-contain brightness-0 invert opacity-80 group-hover:opacity-100 transition-all duration-300"
               />
@@ -85,7 +85,7 @@ export const Footer = () => {
               title="Prefeitura Municipal de Santa Cruz do Sul • Apoio Institucional"
             >
               <img
-                src="/logos-apoiadores/prefeitura-santa-cruz.png"
+                src="./logos-apoiadores/prefeitura-santa-cruz.png"
                 alt="Prefeitura Municipal de Santa Cruz do Sul"
                 className="h-11 sm:h-13 md:h-15 max-w-[220px] sm:max-w-[260px] object-contain brightness-0 invert opacity-80 group-hover:opacity-100 transition-all duration-300"
               />

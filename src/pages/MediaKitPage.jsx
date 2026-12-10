@@ -166,7 +166,7 @@ export const MediaKitPage = () => {
         <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-subtle grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-4 flex flex-col items-center text-center p-6 bg-slate-50 rounded-2xl border border-slate-200">
             <img
-              src="/respira-logo-dark.svg"
+              src="./respira-logo-dark.svg"
               alt="Logo Respira Comunicação"
               className="h-9 object-contain mb-3"
             />

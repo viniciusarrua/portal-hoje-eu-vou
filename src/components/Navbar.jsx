@@ -240,7 +240,7 @@ export const Navbar = () => {
                 title="Respira Comunicação - Criação e Gestão Oficial"
               >
                 <img
-                  src="/respira-logo.svg"
+                  src="./respira-logo.svg"
                   alt="Respira Comunicação"
                   className="h-6 sm:h-7 w-auto object-contain hover:scale-105 transition-transform"
                 />

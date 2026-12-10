@@ -49,7 +49,7 @@ export const CategoryPage = ({ onPlayVideo }) => {
           <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-orange-500/70 bg-slate-950 text-white ring-4 ring-orange-500/10">
             <div className="absolute inset-0 z-0">
               <img
-                src={palestrasTopBanner.image || '/palestras/lucia-helena-galvao.jpg'}
+                src={palestrasTopBanner.image || './palestras/lucia-helena-galvao.jpg'}
                 alt={palestrasTopBanner.title}
                 className="w-full h-full object-cover opacity-35 object-top sm:object-center"
               />

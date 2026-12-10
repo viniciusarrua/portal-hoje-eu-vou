@@ -575,7 +575,7 @@
     "badge": "Patrocinador Master",
     "bgGradient": "from-amber-950/90 via-slate-900 to-amber-900/80",
     "borderColor": "border-amber-500/40",
-    "logo": "/logos/heilige-logo.svg",
+    "logo": "./logos/heilige-logo.svg",
     "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=600&auto=format&fit=crop",
     "impressions": "124.500+",
     "ctr": "4.8%"
@@ -650,7 +650,7 @@
       "sponsored": true,
       "videoUrl": "https://www.youtube.com/embed/l03Ph0bR6N4",
       "videoTeaserId": "l03Ph0bR6N4",
-      "coverImage": "/palestras/lucia-helena-galvao.jpg",
+      "coverImage": "./palestras/lucia-helena-galvao.jpg",
       "ticketUrl": "https://sympla.com.br/lucia-helena-galvao-santa-cruz",
       "description": "Produzida e realizada com a curadoria oficial da Agência Respira Comunicação, a aclamada filósofa e escritora Prof.ª Lúcia Helena Galvão sobe ao palco do tradicional Teatro Mauá em Santa Cruz do Sul para uma conferência transformadora.",
       "organizer": "Agência Respira Comunicação"
@@ -1849,7 +1849,7 @@
       "tagline": "Musculação de Alta Tecnologia, Estúdio de Spinning & Funcional no Centro de Santa Cruz",
       "badge": "Saúde & Performance",
       "heroImage": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1600&auto=format&fit=crop",
-      "logo": "/logos/lifefit-logo.svg",
+      "logo": "./logos/lifefit-logo.svg",
       "whatsapp": "5551999223344",
       "whatsappMessage": "Olá! Vi a Academia Life Fit no Portal Hoje Eu Vou e gostaria de agendar uma aula experimental gratuita de musculação/funcional!",
       "phone": "(51) 3715-3344",
@@ -1906,7 +1906,7 @@
       "tagline": "Superação Diária, Comunidade Unida e Condicionamento de Alto Nível",
       "badge": "Box Oficial",
       "heroImage": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1600&auto=format&fit=crop",
-      "logo": "/logos/redskull-logo.svg",
+      "logo": "./logos/redskull-logo.svg",
       "whatsapp": "5551999335566",
       "whatsappMessage": "Olá! Vi o CT RedSkull no Portal Hoje Eu Vou e gostaria de agendar um WOD experimental de Cross Training!",
       "phone": "(51) 3719-5566",
@@ -1962,7 +1962,7 @@
       "tagline": "Reabilitação Esportiva, Pilates Clínico e Nutrição para Atletas e Família",
       "badge": "Clínica Especializada",
       "heroImage": "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1600&auto=format&fit=crop",
-      "logo": "/logos/vitalita-logo.svg",
+      "logo": "./logos/vitalita-logo.svg",
       "whatsapp": "5551999447788",
       "whatsappMessage": "Olá! Encontrei a Clínica Vitalità no Portal Hoje Eu Vou e gostaria de agendar uma avaliação de Pilates / Fisioterapia.",
       "phone": "(51) 3717-7788",
@@ -2037,7 +2037,7 @@
       "whatsappClicks": 0
     },
     "eugen-roblox-6175": {
-      "views": 15,
+      "views": 17,
       "whatsappClicks": 0
     }
   },
@@ -2380,7 +2380,7 @@
       "ticketUrl": "https://sympla.com.br/lucia-helena-galvao-santa-cruz",
       "certificate": "Certificado oficial de participação (4 horas) e credenciamento VIP",
       "targetAudience": "Empresários, líderes, educadores, estudantes universitários e todos que buscam profundidade, clareza mental e sentido em suas jornadas.",
-      "coverImage": "/palestras/lucia-helena-galvao.jpg",
+      "coverImage": "./palestras/lucia-helena-galvao.jpg",
       "synopsis": "Uma noite histórica em Santa Cruz do Sul! Produzida e realizada com a curadoria oficial da Agência Respira Comunicação, a aclamada filósofa, escritora e palestrante internacional Prof.ª Lúcia Helena Galvão sobe ao palco do tradicional Teatro Mauá para uma conferência transformadora sobre superação de barreiras internas, inteligência estoica e construção de um propósito genuíno em tempos velozes.",
       "topics": [
         "A arte de vencer a si mesmo: superando medos, procrastinação e sabotadores internos",
@@ -2390,7 +2390,7 @@
       ],
       "speakerName": "Prof.ª Lúcia Helena Galvão",
       "speakerRole": "Filósofa, Escritora, Poetisa & Professora da Nova Acrópole há mais de 35 anos",
-      "speakerPhoto": "/palestras/lucia-helena-galvao.jpg",
+      "speakerPhoto": "./palestras/lucia-helena-galvao.jpg",
       "speakerBio": "Prof.ª Lúcia Helena Galvão é uma das pensadoras mais queridas e ouvidas do Brasil contemporâneo. Professora voluntária da Nova Acrópole há mais de três décadas, é autora de inúmeros livros e peças teatrais filosóficas, acumulando mais de 100 milhões de visualizações em suas aulas e palestras. Sua voz serena e profunda inspira multidões a alinharem reflexão e ação no dia a dia.",
       "speakerCredentials": [
         "Mais de 35 anos dedicados ao ensino da filosofia clássica à maneira oriental e ocidental",
@@ -2698,7 +2698,7 @@
     "subtitle": "Filosofia prática para a vida e os negócios. Uma noite histórica em Santa Cruz do Sul com a curadoria e produção oficial da Agência Respira Comunicação.",
     "dateLabel": "26 de Novembro de 2026 às 19h30",
     "venue": "Teatro Mauá, Santa Cruz do Sul - RS",
-    "image": "/palestras/lucia-helena-galvao.jpg",
+    "image": "./palestras/lucia-helena-galvao.jpg",
     "videoId": "l03Ph0bR6N4",
     "ctaText": "Garantir Ingresso / Ver Página",
     "ctaUrl": "/lucia-helena-galvao-palestra",

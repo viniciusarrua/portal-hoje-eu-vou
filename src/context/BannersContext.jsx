@@ -211,7 +211,7 @@ export const DEFAULT_PALESTRAS_TOP_BANNER = {
   subtitle: 'Filosofia prática para a vida e os negócios. Uma noite histórica em Santa Cruz do Sul com a curadoria e produção oficial da Agência Respira Comunicação.',
   dateLabel: '26 de Novembro de 2026 às 19h30',
   venue: 'Teatro Mauá, Santa Cruz do Sul - RS',
-  image: '/palestras/lucia-helena-galvao.jpg',
+  image: './palestras/lucia-helena-galvao.jpg',
   videoId: 'l03Ph0bR6N4',
   ctaText: 'Garantir Ingresso / Ver Página',
   ctaUrl: '/lucia-helena-galvao-palestra',

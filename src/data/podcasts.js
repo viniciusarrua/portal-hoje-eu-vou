@@ -3,7 +3,7 @@ export const PODCAST_SHOW = {
   tagline: 'Os bastidores dos eventos, roteiros e histórias de Santa Cruz do Sul, Vera Cruz e Região',
   host: 'Produção e Curadoria Oficial: Agência Respira Comunicação',
   description: 'Toda semana um novo episódio conectando você aos bastidores dos grandes shows, festivais, roteiro do Lago Dourado, novidades de Vera Cruz e a vida cultural do Vale do Rio Pardo. Conversas descontraídas com quem faz a nossa região acontecer.',
-  coverImage: '/hoje-eu-vou-logo.png',
+  coverImage: './hoje-eu-vou-logo.png',
   stats: {
     episodes: 5,
     listeners: '14.8k+',

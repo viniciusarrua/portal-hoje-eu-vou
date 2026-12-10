@@ -525,7 +525,7 @@ export const AdvertiserDetailPage = ({ onPlayVideo, forcedId }) => {
               <div className="bg-slate-950 text-white rounded-2xl p-6 border border-slate-800 space-y-4 shadow-xl">
                 <div className="flex items-center gap-2">
                   <img
-                    src="/respira-logo.svg"
+                    src="./respira-logo.svg"
                     alt="Respira Comunicação"
                     className="h-4 object-contain brightness-200"
                   />

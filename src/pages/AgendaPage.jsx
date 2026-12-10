@@ -119,7 +119,7 @@ export const AgendaPage = ({ onPlayVideo }) => {
               {/* Background image & deep gradients */}
               <div className="absolute inset-0 z-0">
                 <img
-                  src={palestrasTopBanner.image || '/palestras/lucia-helena-galvao.jpg'}
+                  src={palestrasTopBanner.image || './palestras/lucia-helena-galvao.jpg'}
                   alt={palestrasTopBanner.title}
                   className="w-full h-full object-cover opacity-35 object-top sm:object-center"
                 />

@@ -13,7 +13,7 @@ export const ADVERTISEMENTS = {
     badge: 'Patrocinador Master',
     bgGradient: 'from-amber-950/90 via-slate-900 to-amber-900/80',
     borderColor: 'border-amber-500/40',
-    logo: '/logos/heilige-logo.svg',
+    logo: './logos/heilige-logo.svg',
     image: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=600&auto=format&fit=crop',
     impressions: '124.500+',
     ctr: '4.8%'

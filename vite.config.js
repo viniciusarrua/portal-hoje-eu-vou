@@ -70,11 +70,18 @@ function portalDataPlugin() {
 
         next();
       });
+    },
+    closeBundle() {
+      const distDir = path.resolve(__dirname, 'dist');
+      if (fs.existsSync(dataFile) && fs.existsSync(distDir)) {
+        fs.copyFileSync(dataFile, path.join(distDir, 'portal-data.json'));
+      }
     }
   };
 }
 
 export default defineConfig({
+  base: './',
   plugins: [react(), portalDataPlugin()],
   server: {
     port: 5173,

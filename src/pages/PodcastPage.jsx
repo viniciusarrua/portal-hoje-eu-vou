@@ -118,7 +118,7 @@ export const PodcastPage = () => {
               {/* Official Brand Logo Centered */}
               <div className="py-6 flex items-center justify-center">
                 <img
-                  src="/hoje-eu-vou-logo-white.png"
+                  src="./hoje-eu-vou-logo-white.png"
                   alt="Podcast Hoje Eu Vou"
                   className="max-h-24 w-auto object-contain group-hover:scale-105 transition-transform duration-500"
                 />

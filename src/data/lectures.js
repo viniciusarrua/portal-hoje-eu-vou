@@ -19,7 +19,7 @@ export const LECTURES = [
     ticketUrl: 'https://sympla.com.br/lucia-helena-galvao-santa-cruz',
     certificate: 'Certificado oficial de participação (4 horas) e credenciamento VIP',
     targetAudience: 'Empresários, líderes, educadores, estudantes universitários e todos que buscam profundidade, clareza mental e sentido em suas jornadas.',
-    coverImage: '/palestras/lucia-helena-galvao.jpg',
+    coverImage: './palestras/lucia-helena-galvao.jpg',
     synopsis: 'Uma noite histórica em Santa Cruz do Sul! Produzida e realizada com a curadoria oficial da Agência Respira Comunicação, a aclamada filósofa, escritora e palestrante internacional Prof.ª Lúcia Helena Galvão sobe ao palco do tradicional Teatro Mauá para uma conferência transformadora sobre superação de barreiras internas, inteligência estoica e construção de um propósito genuíno em tempos velozes.',
     topics: [
       'A arte de vencer a si mesmo: superando medos, procrastinação e sabotadores internos',
@@ -30,7 +30,7 @@ export const LECTURES = [
     // Perfil do Palestrante
     speakerName: 'Prof.ª Lúcia Helena Galvão',
     speakerRole: 'Filósofa, Escritora, Poetisa & Professora da Nova Acrópole há mais de 35 anos',
-    speakerPhoto: '/palestras/lucia-helena-galvao.jpg',
+    speakerPhoto: './palestras/lucia-helena-galvao.jpg',
     speakerBio: 'Prof.ª Lúcia Helena Galvão é uma das pensadoras mais queridas e ouvidas do Brasil contemporâneo. Professora voluntária da Nova Acrópole há mais de três décadas, é autora de inúmeros livros e peças teatrais filosóficas, acumulando mais de 100 milhões de visualizações em suas aulas e palestras. Sua voz serena e profunda inspira multidões a alinharem reflexão e ação no dia a dia.',
     speakerCredentials: [
       'Mais de 35 anos dedicados ao ensino da filosofia clássica à maneira oriental e ocidental',

@@ -1091,7 +1091,7 @@ export const AdminDashboardPage = () => {
     badge: 'Parceiro Oficial Respira',
     priceRange: '$$',
     heroImage: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop',
-    logo: '/logos/heilige-logo.svg',
+    logo: './logos/heilige-logo.svg',
     whatsapp: '5551999998888',
     whatsappMessage: 'Olá! Encontrei seu estabelecimento no Portal Santa Cruz e gostaria de informações sobre mesas e reservas.',
     phone: '(51) 3715-0000',
@@ -1485,7 +1485,7 @@ export const AdminDashboardPage = () => {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <Link to="/" title="Ir para o Portal Hoje Eu Vou.">
-                <img src="/hoje-eu-vou-logo.png" alt="Hoje Eu Vou." className="h-10 sm:h-12 w-auto object-contain" />
+                <img src="./hoje-eu-vou-logo.png" alt="Hoje Eu Vou." className="h-10 sm:h-12 w-auto object-contain" />
               </Link>
               <div className="h-10 w-px bg-slate-200 hidden sm:block" />
               <div>
@@ -3327,7 +3327,7 @@ export const AdminDashboardPage = () => {
                       <span className="text-xs font-bold text-slate-700 block">Prévia em Tempo Real (Banner Palestras):</span>
                       <div className="relative rounded-2xl overflow-hidden shadow-xl border-2 border-orange-500/70 bg-slate-950 text-white p-6">
                         <img
-                          src={palestrasBannerFormData.image || '/palestras/lucia-helena-galvao.jpg'}
+                          src={palestrasBannerFormData.image || './palestras/lucia-helena-galvao.jpg'}
                           alt="Preview Palestras"
                           className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
                         />
@@ -3435,7 +3435,7 @@ export const AdminDashboardPage = () => {
                             value={palestrasBannerFormData.image || ''}
                             onChange={(e) => setPalestrasBannerFormData({ ...palestrasBannerFormData, image: e.target.value })}
                             className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white font-mono"
-                            placeholder="/palestras/lucia-helena-galvao.jpg"
+                            placeholder="./palestras/lucia-helena-galvao.jpg"
                           />
                         </div>
 

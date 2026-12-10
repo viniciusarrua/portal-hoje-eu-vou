@@ -808,7 +808,7 @@ export const HomePage = ({ onPlayVideo }) => {
                   <span>Episódio em Destaque</span>
                 </div>
                 <img
-                  src="/hoje-eu-vou-logo-white.png"
+                  src="./hoje-eu-vou-logo-white.png"
                   alt="Hoje Eu Vou"
                   className="h-5 w-auto object-contain opacity-90"
                 />

@@ -10,7 +10,7 @@ export const BrandLogo = ({
   onDark = false, 
   className = '' 
 }) => {
-  const logoSrc = onDark ? '/hoje-eu-vou-logo-white.png' : '/hoje-eu-vou-logo.png';
+  const logoSrc = onDark ? './hoje-eu-vou-logo-white.png' : './hoje-eu-vou-logo.png';
 
   if (variant === 'compact') {
     return (

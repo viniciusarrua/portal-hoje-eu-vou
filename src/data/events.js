@@ -19,7 +19,7 @@ export const EVENTS = [
     "sponsored": true,
     "videoUrl": "https://www.youtube.com/embed/l03Ph0bR6N4",
     "videoTeaserId": "l03Ph0bR6N4",
-    "coverImage": "/palestras/lucia-helena-galvao.jpg",
+    "coverImage": "./palestras/lucia-helena-galvao.jpg",
     "ticketUrl": "https://sympla.com.br/lucia-helena-galvao-santa-cruz",
     "description": "Produzida e realizada com a curadoria oficial da Agência Respira Comunicação, a aclamada filósofa e escritora Prof.ª Lúcia Helena Galvão sobe ao palco do tradicional Teatro Mauá em Santa Cruz do Sul para uma conferência transformadora.",
     "organizer": "Agência Respira Comunicação"

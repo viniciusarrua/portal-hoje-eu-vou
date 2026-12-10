@@ -9,11 +9,23 @@ export async function fetchPortalData() {
       headers: { 'Accept': 'application/json' },
       cache: 'no-store'
     });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data && typeof data === 'object' ? data : null;
+    if (res.ok) {
+      const data = await res.json();
+      if (data && typeof data === 'object') return data;
+    }
   } catch (err) {
-    // If running in an environment without server endpoint, fail silently
+    // Fallback to static bundled portal-data.json (e.g. GitHub Pages)
+  }
+
+  try {
+    const staticRes = await fetch('./portal-data.json', {
+      headers: { 'Accept': 'application/json' },
+      cache: 'no-store'
+    });
+    if (!staticRes.ok) return null;
+    const staticData = await staticRes.json();
+    return staticData && typeof staticData === 'object' ? staticData : null;
+  } catch (err) {
     return null;
   }
 }
