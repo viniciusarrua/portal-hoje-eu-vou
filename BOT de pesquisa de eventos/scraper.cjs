@@ -75,10 +75,11 @@ const DEFAULT_SOURCES = [
   },
   {
     id: 'cinema-ingresso',
-    name: 'Cinema Santa Cruz (Ingresso.com / Cine)',
+    name: 'Cinema Santa Cruz (Cine Santa Cruz e Cine Max)',
     urls: [
-      'https://www.ingresso.com/santa-cruz-do-sul/home',
-      'https://www.cinesantacruz.com.br/'
+      'https://www.filmesnocinema.com.br/cinemas/cine-santa-cruz',
+      'https://www.filmesnocinema.com.br/cinemas/cine-max',
+      'https://www.filmesnocinema.com.br/santa-cruz-do-sul-rs'
     ],
     trustLevel: 'Cinema em Cartaz',
     segment: 'Cinema',
@@ -618,7 +619,7 @@ async function extractEventFromUrl(url, sourceInfo) {
   }
 
   const slug = slugify(cleanTitle);
-  const category = detectCategory(fullContext);
+  const category = sourceInfo?.id === 'cinema-ingresso' ? 'cinema' : detectCategory(fullContext);
   const categoryName = CATEGORY_MAP[category] || 'Shows & Música';
 
   const ldLocationName = typeof eventLd?.location === 'object' ? eventLd.location?.name : '';
@@ -751,7 +752,10 @@ async function scanAllSources(existingQueue = [], onProgress = () => {}) {
           if (source.id === 'sympla' && !/\/evento\//i.test(item.url)) {
             continue;
           }
-          if (isEventRelevant(item.anchorText, '', item.url)) {
+          if (source.id === 'cinema-ingresso' && !/\/filmes\//i.test(item.url)) {
+            continue;
+          }
+          if (source.id === 'cinema-ingresso' || isEventRelevant(item.anchorText, '', item.url)) {
             candidateUrls.add(item.url);
           }
         }
