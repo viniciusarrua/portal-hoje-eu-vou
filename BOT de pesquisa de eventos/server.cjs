@@ -4,19 +4,25 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 const {
-  SOURCES,
+  TEMPS_DIR,
+  TEMP_IMAGES_DIR,
   CATEGORY_MAP,
   PUBLIC_BOT_IMAGES_DIR,
   PORTAL_DATA_PATH,
+  getSources,
+  saveSources,
   slugify,
   downloadEventImage,
+  promoteTempImageToPublic,
+  cleanupTempImage,
   scanAllSources,
   scrapeSingleUrl
 } = require('./scraper.cjs');
 
 const PORT = 3333;
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const QUEUE_FILE = path.join(__dirname, 'queue.json');
+const QUEUE_FILE = path.join(TEMPS_DIR, 'queue.json');
+const SCAN_LOGS_FILE = path.join(TEMPS_DIR, 'scan-logs.json');
 const CONFIG_FILE = path.join(__dirname, '.bot-config.json');
 const UI_HTML = path.join(__dirname, 'public', 'index.html');
 
@@ -50,6 +56,13 @@ function readQueue() {
 
 function writeQueue(data) {
   fs.writeFileSync(QUEUE_FILE, JSON.stringify(data, null, 2), 'utf-8');
+}
+
+function writeScanLogs(report) {
+  fs.writeFileSync(SCAN_LOGS_FILE, JSON.stringify({
+    updatedAt: new Date().toISOString(),
+    report
+  }, null, 2), 'utf-8');
 }
 
 function sendJson(res, status, data) {
@@ -122,6 +135,7 @@ function checkLiveUrl(url) {
 
 function formatEventForPortal(ev) {
   const category = CATEGORY_MAP[ev.category] ? ev.category : 'show';
+  const publicCover = promoteTempImageToPublic(ev.coverImage);
   return {
     id: ev.id || `ev-${slugify(ev.title)}-${Date.now().toString().slice(-4)}`,
     title: String(ev.title || '').trim(),
@@ -140,7 +154,7 @@ function formatEventForPortal(ev) {
     price: ev.isFree ? 'Entrada Franca' : String(ev.price || 'Consulte valores').trim(),
     isFree: Boolean(ev.isFree),
     isFeatured: Boolean(ev.isFeatured),
-    coverImage: String(ev.coverImage || './hoje-eu-vou-logo.png').trim(),
+    coverImage: String(publicCover || './hoje-eu-vou-logo.png').trim(),
     ticketUrl: String(ev.ticketUrl || ev.sourceUrl || '').trim(),
     description: String(ev.description || '').trim(),
     organizer: String(ev.organizer || ev.sourceName || 'Curadoria Hoje Eu Vou').trim(),
@@ -174,9 +188,11 @@ function publishApprovedEvents(idsToPublish = null) {
 
   const existingSlugs = new Set(portalData.events.map(e => e.slug || slugify(e.title)));
   const added = [];
+  const promotedMap = new Map();
 
   for (const item of targets) {
     const formatted = formatEventForPortal(item);
+    promotedMap.set(item.id, formatted.coverImage);
     if (!existingSlugs.has(formatted.slug)) {
       portalData.events.unshift(formatted);
       existingSlugs.add(formatted.slug);
@@ -186,7 +202,6 @@ function publishApprovedEvents(idsToPublish = null) {
 
   fs.writeFileSync(PORTAL_DATA_PATH, JSON.stringify(portalData, null, 2), 'utf-8');
 
-  // Git commit & push to viniciusarrua GitHub
   let gitResult = { pushed: false, message: 'Salvo localmente em data/portal-data.json.' };
   if (cfg.githubToken && cfg.githubOwner && cfg.githubRepo) {
     try {
@@ -214,7 +229,12 @@ function publishApprovedEvents(idsToPublish = null) {
   const publishedIds = new Set(targets.map(t => t.id));
   queue.items = queue.items.map(item =>
     publishedIds.has(item.id)
-      ? { ...item, status: 'published', publishedAt: new Date().toISOString() }
+      ? {
+          ...item,
+          coverImage: promotedMap.get(item.id) || item.coverImage,
+          status: 'published',
+          publishedAt: new Date().toISOString()
+        }
       : item
   );
   writeQueue(queue);
@@ -229,14 +249,27 @@ function publishApprovedEvents(idsToPublish = null) {
 const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
-  // Serve Bot UI
   if (req.method === 'GET' && (urlPath === '/' || urlPath === '/index.html')) {
     const html = fs.readFileSync(UI_HTML, 'utf-8');
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     return res.end(html);
   }
 
-  // Serve downloaded bot images from project public/eventos-bot
+  // Serve temporary staged images from temps/images/
+  if (req.method === 'GET' && urlPath.startsWith('/temp-images/')) {
+    const safeName = path.basename(urlPath);
+    const imgPath = path.join(TEMP_IMAGES_DIR, safeName);
+    if (fs.existsSync(imgPath)) {
+      const ext = path.extname(safeName).toLowerCase();
+      const mime = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : ext === '.gif' ? 'image/gif' : 'image/jpeg';
+      res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-store' });
+      return fs.createReadStream(imgPath).pipe(res);
+    }
+    res.writeHead(404);
+    return res.end('Temp image not found');
+  }
+
+  // Serve promoted/published images from public/eventos-bot/
   if (req.method === 'GET' && urlPath.startsWith('/eventos-bot/')) {
     const safeName = path.basename(urlPath);
     const imgPath = path.join(PUBLIC_BOT_IMAGES_DIR, safeName);
@@ -250,7 +283,6 @@ const server = http.createServer(async (req, res) => {
     return res.end('Image not found');
   }
 
-  // Serve portal logo
   if (req.method === 'GET' && urlPath === '/hoje-eu-vou-logo-white.png') {
     const logoPath = path.join(PROJECT_ROOT, 'public', 'hoje-eu-vou-logo-white.png');
     if (fs.existsSync(logoPath)) {
@@ -259,7 +291,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // GET /api/status — GitHub + Live Site connection indicator
+  // GET /api/status
   if (req.method === 'GET' && urlPath === '/api/status') {
     const cfg = readConfig();
     let localBranch = 'main';
@@ -297,6 +329,7 @@ const server = http.createServer(async (req, res) => {
       localBranch,
       localCommit,
       portalEventsCount,
+      tempsDir: TEMPS_DIR,
       latestDeploy: latestRun
         ? {
             status: latestRun.status,
@@ -304,9 +337,70 @@ const server = http.createServer(async (req, res) => {
             updatedAt: latestRun.updated_at,
             url: latestRun.html_url
           }
-        : null,
-      sources: SOURCES.map(s => ({ id: s.id, name: s.name, trustLevel: s.trustLevel }))
+        : null
     });
+  }
+
+  // GET /api/sources — list all monitored sources + last scan status
+  if (req.method === 'GET' && urlPath === '/api/sources') {
+    const sources = getSources();
+    const queue = readQueue();
+    const lastReport = queue.lastReport || [];
+    const enriched = sources.map(s => {
+      const rep = lastReport.find(r => r.id === s.id);
+      return {
+        ...s,
+        lastStatus: rep?.status || null,
+        lastError: rep?.error || null,
+        lastFound: rep?.found ?? null,
+        lastCheckedAt: rep?.lastCheckedAt || null
+      };
+    });
+    return sendJson(res, 200, { sources: enriched, lastScanAt: queue.lastScanAt });
+  }
+
+  // POST /api/sources — add new custom trusted source
+  if (req.method === 'POST' && urlPath === '/api/sources') {
+    try {
+      const body = await readBody(req);
+      const name = String(body.name || '').trim();
+      const url = String(body.url || '').trim();
+      if (!name || !/^https?:\/\//i.test(url)) {
+        return sendJson(res, 400, { ok: false, error: 'Informe o nome e uma URL válida (http:// ou https://).' });
+      }
+      const sources = getSources();
+      const newSource = {
+        id: `custom-${slugify(name)}-${Date.now().toString().slice(-4)}`,
+        name,
+        urls: [url],
+        trustLevel: String(body.trustLevel || 'Fonte Personalizada').trim(),
+        segment: String(body.segment || 'Eventos & Agenda').trim(),
+        defaultCity: String(body.defaultCity || 'Santa Cruz do Sul').trim(),
+        active: true,
+        isDefault: false
+      };
+      sources.push(newSource);
+      saveSources(sources);
+      return sendJson(res, 200, { ok: true, source: newSource, sources });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  // POST /api/sources/:id/toggle
+  if (req.method === 'POST' && /^\/api\/sources\/[^/]+\/toggle$/.test(urlPath)) {
+    const id = decodeURIComponent(urlPath.split('/')[3]);
+    const sources = getSources().map(s => s.id === id ? { ...s, active: s.active === false } : s);
+    saveSources(sources);
+    return sendJson(res, 200, { ok: true, sources });
+  }
+
+  // DELETE /api/sources/:id
+  if (req.method === 'DELETE' && urlPath.startsWith('/api/sources/')) {
+    const id = decodeURIComponent(urlPath.replace('/api/sources/', ''));
+    const sources = getSources().filter(s => s.id !== id || s.isDefault);
+    saveSources(sources);
+    return sendJson(res, 200, { ok: true, sources });
   }
 
   // GET /api/queue
@@ -323,6 +417,7 @@ const server = http.createServer(async (req, res) => {
       queue.lastScanAt = new Date().toISOString();
       queue.lastReport = report;
       writeQueue(queue);
+      writeScanLogs(report);
       return sendJson(res, 200, {
         ok: true,
         newCount: discovered.length,
@@ -351,7 +446,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // POST /api/upload-image (PC upload in edit modal)
+  // POST /api/upload-image (staged in temps/images/)
   if (req.method === 'POST' && urlPath === '/api/upload-image') {
     try {
       const body = await readBody(req);
@@ -363,30 +458,30 @@ const server = http.createServer(async (req, res) => {
       const ext = match[1] === 'jpeg' ? 'jpg' : match[1].replace('+xml', '');
       const cleanSlug = slugify(slug || filename || 'evento');
       const finalName = `${cleanSlug}-${Date.now().toString().slice(-4)}.${ext}`;
-      const destPath = path.join(PUBLIC_BOT_IMAGES_DIR, finalName);
+      const destPath = path.join(TEMP_IMAGES_DIR, finalName);
       fs.writeFileSync(destPath, Buffer.from(match[2], 'base64'));
       return sendJson(res, 200, {
         ok: true,
-        coverImage: `./eventos-bot/${finalName}`,
-        previewUrl: `/eventos-bot/${finalName}`
+        coverImage: `./temps/images/${finalName}`,
+        previewUrl: `/temp-images/${finalName}`
       });
     } catch (err) {
       return sendJson(res, 500, { ok: false, error: err.message });
     }
   }
 
-  // POST /api/download-image-url (swap image by pasting URL and downloading locally)
+  // POST /api/download-image-url (staged in temps/images/)
   if (req.method === 'POST' && urlPath === '/api/download-image-url') {
     try {
       const body = await readBody(req);
-      const downloaded = await downloadEventImage(body.imageUrl, slugify(body.slug || 'evento'));
+      const downloaded = await downloadEventImage(body.imageUrl, slugify(body.slug || 'evento'), false);
       if (!downloaded) {
         return sendJson(res, 400, { ok: false, error: 'Não foi possível baixar a imagem desse link.' });
       }
       return sendJson(res, 200, {
         ok: true,
         coverImage: downloaded.localRelativePath,
-        previewUrl: `/${downloaded.localRelativePath.replace(/^\.\//, '')}`,
+        previewUrl: downloaded.previewUrl,
         sizeKb: downloaded.sizeKb
       });
     } catch (err) {
@@ -394,7 +489,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // PUT /api/queue/:id (edit event before publishing)
+  // PUT /api/queue/:id
   if (req.method === 'PUT' && urlPath.startsWith('/api/queue/')) {
     const id = decodeURIComponent(urlPath.replace('/api/queue/', ''));
     const body = await readBody(req);
@@ -423,12 +518,7 @@ const server = http.createServer(async (req, res) => {
 
     if (action === 'reject') {
       const target = queue.items.find(i => i.id === id);
-      if (target?.coverImage?.startsWith('./eventos-bot/')) {
-        const imgFile = path.join(PUBLIC_BOT_IMAGES_DIR, path.basename(target.coverImage));
-        if (fs.existsSync(imgFile)) {
-          try { fs.unlinkSync(imgFile); } catch {}
-        }
-      }
+      cleanupTempImage(target?.coverImage);
       queue.items = queue.items.filter(i => i.id !== id);
     } else {
       queue.items = queue.items.map(i =>
@@ -468,5 +558,6 @@ server.listen(PORT, '127.0.0.1', () => {
   console.log(`\n================================================================`);
   console.log(`  BOT DE PESQUISA DE EVENTOS - HOJE EU VOU`);
   console.log(`  Painel local ativo em: http://localhost:${PORT}`);
+  console.log(`  Pasta temporaria: ${TEMPS_DIR}`);
   console.log(`================================================================\n`);
 });

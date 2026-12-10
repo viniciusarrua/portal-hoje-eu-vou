@@ -3,11 +3,16 @@ const path = require('path');
 const { URL } = require('url');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
+const TEMPS_DIR = path.join(__dirname, 'temps');
+const TEMP_IMAGES_DIR = path.join(TEMPS_DIR, 'images');
+const SOURCES_FILE = path.join(TEMPS_DIR, 'sources.json');
 const PUBLIC_BOT_IMAGES_DIR = path.join(PROJECT_ROOT, 'public', 'eventos-bot');
 const PORTAL_DATA_PATH = path.join(PROJECT_ROOT, 'data', 'portal-data.json');
 
-if (!fs.existsSync(PUBLIC_BOT_IMAGES_DIR)) {
-  fs.mkdirSync(PUBLIC_BOT_IMAGES_DIR, { recursive: true });
+for (const dir of [TEMPS_DIR, TEMP_IMAGES_DIR, PUBLIC_BOT_IMAGES_DIR]) {
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
 }
 
 const HEADERS = {
@@ -16,7 +21,7 @@ const HEADERS = {
   'Accept-Language': 'pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7'
 };
 
-const SOURCES = [
+const DEFAULT_SOURCES = [
   {
     id: 'prefeitura',
     name: 'Prefeitura de Santa Cruz do Sul',
@@ -25,36 +30,74 @@ const SOURCES = [
       'https://www.santacruz.rs.gov.br/'
     ],
     trustLevel: 'Oficial',
-    defaultCity: 'Santa Cruz do Sul'
+    segment: 'Órgão Público',
+    defaultCity: 'Santa Cruz do Sul',
+    active: true,
+    isDefault: true
   },
   {
-    id: 'gaz',
-    name: 'Portal Gaz (Gazeta do Sul)',
+    id: 'sebrae',
+    name: 'Sebrae RS (Eventos e Capacitações)',
     urls: [
-      'https://www.gaz.com.br/feed/',
-      'https://www.gaz.com.br/editorias/cultura-lazer/feed/'
+      'https://sebraers.com.br/eventos/',
+      'https://sebraers.com.br/'
     ],
-    trustLevel: 'Imprensa Local',
-    defaultCity: 'Santa Cruz do Sul'
+    trustLevel: 'Sebrae / Negócios',
+    segment: 'Palestras & Workshops',
+    defaultCity: 'Santa Cruz do Sul',
+    active: true,
+    isDefault: true
   },
   {
-    id: 'arauto',
-    name: 'Portal Arauto',
+    id: 'aci',
+    name: 'ACI Santa Cruz do Sul',
     urls: [
-      'https://www.portalarauto.com.br/noticias/',
-      'https://www.portalarauto.com.br/'
+      'https://www.acisantacruz.com.br/eventos',
+      'https://www.acisantacruz.com.br/noticias'
     ],
-    trustLevel: 'Imprensa Regional',
-    defaultCity: 'Santa Cruz do Sul'
+    trustLevel: 'Entidade Empresarial',
+    segment: 'Palestras & Negócios',
+    defaultCity: 'Santa Cruz do Sul',
+    active: true,
+    isDefault: true
+  },
+  {
+    id: 'sesc',
+    name: 'Sesc Santa Cruz do Sul (Teatro e Cultura)',
+    urls: [
+      'https://www.sesc-rs.com.br/santa-cruz-do-sul/',
+      'https://www.sesc-rs.com.br/espetaculos/'
+    ],
+    trustLevel: 'Teatro & Cultura',
+    segment: 'Teatro & Cultura',
+    defaultCity: 'Santa Cruz do Sul',
+    active: true,
+    isDefault: true
+  },
+  {
+    id: 'cinema-ingresso',
+    name: 'Cinema Santa Cruz (Ingresso.com / Cine)',
+    urls: [
+      'https://www.ingresso.com/santa-cruz-do-sul/home',
+      'https://www.cinesantacruz.com.br/'
+    ],
+    trustLevel: 'Cinema em Cartaz',
+    segment: 'Cinema',
+    defaultCity: 'Santa Cruz do Sul',
+    active: true,
+    isDefault: true
   },
   {
     id: 'sympla',
-    name: 'Sympla Santa Cruz do Sul',
+    name: 'Sympla Santa Cruz do Sul (Shows e Teatro)',
     urls: [
       'https://www.sympla.com.br/eventos/santa-cruz-do-sul-rs'
     ],
     trustLevel: 'Bilheteria Oficial',
-    defaultCity: 'Santa Cruz do Sul'
+    segment: 'Shows & Teatro',
+    defaultCity: 'Santa Cruz do Sul',
+    active: true,
+    isDefault: true
   },
   {
     id: 'unisc',
@@ -64,14 +107,68 @@ const SOURCES = [
       'https://www.unisc.br/pt/noticias'
     ],
     trustLevel: 'Institucional',
-    defaultCity: 'Santa Cruz do Sul'
+    segment: 'Acadêmico & Cultura',
+    defaultCity: 'Santa Cruz do Sul',
+    active: true,
+    isDefault: true
+  },
+  {
+    id: 'arauto',
+    name: 'Portal Arauto',
+    urls: [
+      'https://www.portalarauto.com.br/noticias/'
+    ],
+    trustLevel: 'Imprensa Regional',
+    segment: 'Notícias & Agenda',
+    defaultCity: 'Santa Cruz do Sul',
+    active: true,
+    isDefault: true
+  },
+  {
+    id: 'gaz',
+    name: 'Portal Gaz (Gazeta do Sul)',
+    urls: [
+      'https://www.gaz.com.br/feed/',
+      'https://www.gaz.com.br/editorias/cultura-lazer/feed/'
+    ],
+    trustLevel: 'Imprensa Local',
+    segment: 'Notícias & Cultura',
+    defaultCity: 'Santa Cruz do Sul',
+    active: true,
+    isDefault: true
   }
 ];
+
+function getSources() {
+  try {
+    if (fs.existsSync(SOURCES_FILE)) {
+      const saved = JSON.parse(fs.readFileSync(SOURCES_FILE, 'utf-8'));
+      if (Array.isArray(saved) && saved.length > 0) {
+        // Ensure any new default sources are merged in
+        const existingIds = new Set(saved.map(s => s.id));
+        const merged = [...saved];
+        for (const def of DEFAULT_SOURCES) {
+          if (!existingIds.has(def.id)) {
+            merged.push(def);
+          }
+        }
+        return merged;
+      }
+    }
+  } catch {}
+  saveSources(DEFAULT_SOURCES);
+  return DEFAULT_SOURCES;
+}
+
+function saveSources(list) {
+  fs.writeFileSync(SOURCES_FILE, JSON.stringify(list, null, 2), 'utf-8');
+}
 
 const CATEGORY_MAP = {
   show: 'Shows & Música',
   palestras: 'Palestras & Workshops',
   cultura: 'Teatro & Cultura',
+  cinema: 'Cinema em Cartaz',
   esportes: 'Esportes & Corridas',
   gastronomia: 'Gastronomia & Feiras',
   oktoberfest: 'Oktoberfest & Tradição',
@@ -175,6 +272,26 @@ function resolveUrl(baseUrl, maybeRelative) {
 function extractCandidateLinks(html, baseUrl) {
   const base = new URL(baseUrl);
   const links = new Map();
+
+  // Support RSS <item><link>...</link><title>...</title></item> if XML feed
+  if (/<rss|<feed|<item>/i.test(html.slice(0, 1200))) {
+    const itemRegex = /<item>([\s\S]*?)<\/item>/gi;
+    let itemMatch;
+    while ((itemMatch = itemRegex.exec(html)) !== null) {
+      const block = itemMatch[1];
+      const titleM = block.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i);
+      const linkM = block.match(/<link>([\s\S]*?)<\/link>/i);
+      if (linkM && linkM[1]) {
+        const href = linkM[1].trim();
+        const title = titleM ? decodeHtmlEntities(titleM[1]) : '';
+        if (!links.has(href)) links.set(href, title);
+      }
+    }
+    if (links.size > 0) {
+      return Array.from(links.entries()).map(([url, anchorText]) => ({ url, anchorText }));
+    }
+  }
+
   const aRegex = /<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   let match;
 
@@ -189,7 +306,6 @@ function extractCandidateLinks(html, baseUrl) {
       continue;
     }
 
-    // Keep same domain links
     if (parsed.hostname.replace(/^www\./, '') !== base.hostname.replace(/^www\./, '')) {
       continue;
     }
@@ -204,7 +320,7 @@ function extractCandidateLinks(html, baseUrl) {
     }
 
     const text = stripTags(match[2]);
-    if (text.length < 18 && !/evento|show|agenda|feira|palestra|teatro|oktober/i.test(pathLower)) {
+    if (text.length < 15 && !/evento|show|agenda|feira|palestra|teatro|filme|cinema|oktober|espetaculo|curso|capacitacao/i.test(pathLower)) {
       continue;
     }
 
@@ -220,14 +336,16 @@ function isEventRelevant(title, description, url) {
   const haystack = `${title} ${description} ${url}`.toLowerCase();
   const positiveKeywords = [
     'evento', 'eventos', 'show', 'shows', 'festival', 'feira', 'palestra',
-    'workshop', 'seminário', 'seminario', 'teatro', 'espetáculo', 'espetaculo',
+    'workshop', 'seminário', 'seminario', 'capacitação', 'capacitacao', 'sebrae',
+    'teatro', 'espetáculo', 'espetaculo', 'peça', 'peca', 'sesc',
     'stand-up', 'comédia', 'comedia', 'corrida', 'maratona', 'campeonato',
     'torneio', 'oktoberfest', 'programação', 'programacao', 'agenda',
     'exposição', 'exposicao', 'concerto', 'orquestra', 'música', 'musica',
     'entrada franca', 'gratuito', 'ingressos', 'teatro mauá', 'teatro maua',
     'lago dourado', 'parque da oktoberfest', 'túnel verde', 'tunel verde',
-    'unisc', 'ação social', 'acao social', 'doação', 'doacao', 'cinema',
-    'lançamento', 'lancamento', 'rodeio', 'festa', 'baile', 'encontro'
+    'unisc', 'ação social', 'acao social', 'doação', 'doacao',
+    'cinema', 'filme', 'em cartaz', 'estreia', 'sessão', 'sessao', 'cinemark', 'cine santa cruz',
+    'lançamento', 'lancamento', 'rodeio', 'festa', 'baile', 'encontro', 'aci'
   ];
 
   const negativeKeywords = [
@@ -247,10 +365,11 @@ function isEventRelevant(title, description, url) {
 
 function detectCategory(text) {
   const lower = text.toLowerCase();
+  if (/cinema|filme|em cartaz|estreia|cinemark|cine santa cruz/i.test(lower)) return 'cinema';
   if (/oktoberfest|chopp|germânic|germanic|soberana/i.test(lower)) return 'oktoberfest';
-  if (/palestra|workshop|seminário|seminario|conferência|conferencia|fórum|forum|curso/i.test(lower)) return 'palestras';
+  if (/teatro|espetáculo|espetaculo|stand-up|comédia|comedia|peça|peca|exposição|exposicao|museu|sesc/i.test(lower)) return 'cultura';
+  if (/palestra|workshop|seminário|seminario|conferência|conferencia|fórum|forum|curso|sebrae|capacitação|capacitacao|empreendedor/i.test(lower)) return 'palestras';
   if (/corrida|caminhada|ciclismo|maratona|campeonato|torneio|futebol|basquete|vôlei|volei|esporte/i.test(lower)) return 'esportes';
-  if (/teatro|espetáculo|espetaculo|stand-up|comédia|comedia|peça|peca|exposição|exposicao|cinema|filme|museu/i.test(lower)) return 'cultura';
   if (/gastronomi|feira|cuca|cervej|café colonial|cafe colonial|almoço|almoco|jantar|food/i.test(lower)) return 'gastronomia';
   if (/doação|doacao|solidári|solidari|campanha|sangue|agasalho|social|beneficente/i.test(lower)) return 'acoes-sociais';
   return 'show';
@@ -259,6 +378,10 @@ function detectCategory(text) {
 function detectLocation(text) {
   const knownLocations = [
     { match: /teatro mau[aá]/i, location: 'Teatro Mauá', address: 'Rua Cristóvão Colombo, 367 - Centro, Santa Cruz do Sul - RS' },
+    { match: /sesc santa cruz|sesc/i, location: 'Sesc Santa Cruz do Sul', address: 'Rua Ernesto Alves, 1042 - Centro, Santa Cruz do Sul - RS' },
+    { match: /cine santa cruz|cinemark|shopping santa cruz/i, location: 'Cinema Santa Cruz', address: 'Rua Ernesto Alves, 730 - Centro, Santa Cruz do Sul - RS' },
+    { match: /sebrae/i, location: 'Sebrae Santa Cruz do Sul', address: 'Rua Ernesto Alves, 745 - Centro, Santa Cruz do Sul - RS' },
+    { match: /\baci\b/i, location: 'Auditório ACI Santa Cruz', address: 'Rua Venâncio Aires, 633 - Centro, Santa Cruz do Sul - RS' },
     { match: /parque da oktoberfest/i, location: 'Parque da Oktoberfest', address: 'Rua Galvão Costa, 755 - Centro, Santa Cruz do Sul - RS' },
     { match: /lago dourado/i, location: 'Lago Dourado', address: 'Parque Municipal Lago Dourado, Santa Cruz do Sul - RS' },
     { match: /unisc/i, location: 'Campus UNISC', address: 'Av. Independência, 2293 - Universitário, Santa Cruz do Sul - RS' },
@@ -303,7 +426,6 @@ function extractDateAndTime(text, jsonLdDate) {
     const timeMatch = jsonLdDate.match(/T(\d{2}:\d{2})/);
     if (timeMatch) time = timeMatch[1];
   } else {
-    // Match "15 de novembro de 2026" or "15 de novembro"
     const ptMatch = text.match(/(\d{1,2})\s+de\s+(janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)(?:\s+de\s+(\d{4}))?/i);
     if (ptMatch) {
       const day = ptMatch[1].padStart(2, '0');
@@ -311,7 +433,6 @@ function extractDateAndTime(text, jsonLdDate) {
       const year = ptMatch[3] || String(new Date().getFullYear());
       isoDate = `${year}-${month}-${day}`;
     } else {
-      // Match DD/MM/YYYY
       const slashMatch = text.match(/\b(\d{2})\/(\d{2})\/(\d{4})\b/);
       if (slashMatch) {
         isoDate = `${slashMatch[3]}-${slashMatch[2]}-${slashMatch[1]}`;
@@ -336,7 +457,7 @@ function extractDateAndTime(text, jsonLdDate) {
   return { isoDate, dateLabel, time };
 }
 
-async function downloadEventImage(imageUrl, slug) {
+async function downloadEventImage(imageUrl, slug, toPublicDirectly = false) {
   if (!imageUrl || !/^https?:\/\//i.test(imageUrl)) {
     return null;
   }
@@ -356,7 +477,7 @@ async function downloadEventImage(imageUrl, slug) {
     if (!contentType.startsWith('image/')) return null;
 
     const buffer = Buffer.from(await res.arrayBuffer());
-    if (buffer.length < 2048) return null; // skip tiny tracking pixels
+    if (buffer.length < 2048) return null;
 
     let ext = 'jpg';
     if (contentType.includes('png')) ext = 'png';
@@ -364,17 +485,42 @@ async function downloadEventImage(imageUrl, slug) {
     else if (contentType.includes('gif')) ext = 'gif';
 
     const filename = `${slug}-${Date.now().toString().slice(-4)}.${ext}`;
-    const destPath = path.join(PUBLIC_BOT_IMAGES_DIR, filename);
+    const targetDir = toPublicDirectly ? PUBLIC_BOT_IMAGES_DIR : TEMP_IMAGES_DIR;
+    const destPath = path.join(targetDir, filename);
     fs.writeFileSync(destPath, buffer);
 
     return {
-      localRelativePath: `./eventos-bot/${filename}`,
+      localRelativePath: toPublicDirectly ? `./eventos-bot/${filename}` : `./temps/images/${filename}`,
+      previewUrl: toPublicDirectly ? `/eventos-bot/${filename}` : `/temp-images/${filename}`,
       filename,
       sizeKb: Math.round(buffer.length / 1024),
       originalImageUrl: imageUrl
     };
   } catch {
     return null;
+  }
+}
+
+function promoteTempImageToPublic(coverImage) {
+  if (!coverImage) return './hoje-eu-vou-logo.png';
+  if (coverImage.startsWith('./temps/images/')) {
+    const filename = path.basename(coverImage);
+    const srcPath = path.join(TEMP_IMAGES_DIR, filename);
+    const destPath = path.join(PUBLIC_BOT_IMAGES_DIR, filename);
+    if (fs.existsSync(srcPath)) {
+      fs.copyFileSync(srcPath, destPath);
+      return `./eventos-bot/${filename}`;
+    }
+  }
+  return coverImage;
+}
+
+function cleanupTempImage(coverImage) {
+  if (coverImage && coverImage.startsWith('./temps/images/')) {
+    const srcPath = path.join(TEMP_IMAGES_DIR, path.basename(coverImage));
+    if (fs.existsSync(srcPath)) {
+      try { fs.unlinkSync(srcPath); } catch {}
+    }
   }
 }
 
@@ -400,7 +546,7 @@ async function extractEventFromUrl(url, sourceInfo) {
   const jsonLdItems = extractJsonLd(html);
   const eventLd = jsonLdItems.find(item => {
     const t = String(item?.['@type'] || '').toLowerCase();
-    return t.includes('event');
+    return t.includes('event') || t.includes('movie');
   });
 
   const rawTitle =
@@ -409,8 +555,8 @@ async function extractEventFromUrl(url, sourceInfo) {
     (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ? stripTags(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)[1]) : '') ||
     (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ? stripTags(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)[1]) : '');
 
-  const cleanTitle = decodeHtmlEntities(rawTitle).replace(/\s*[-|•]\s*(Portal Gaz|Gazeta do Sul|Prefeitura.*|Sympla|UNISC|Portal Arauto).*$/i, '').trim();
-  if (!cleanTitle || cleanTitle.length < 8) return null;
+  const cleanTitle = decodeHtmlEntities(rawTitle).replace(/\s*[-|•]\s*(Portal Gaz|Gazeta do Sul|Prefeitura.*|Sympla|UNISC|Portal Arauto|Sebrae.*|Sesc.*|Ingresso\.com).*$/i, '').trim();
+  if (!cleanTitle || cleanTitle.length < 6) return null;
 
   const metaDesc =
     eventLd?.description ||
@@ -446,7 +592,7 @@ async function extractEventFromUrl(url, sourceInfo) {
   const detectedLoc = detectLocation(fullContext);
   const location = ldLocationName || detectedLoc.location;
   const address = ldAddress || detectedLoc.address;
-  const city = detectedLoc.city;
+  const city = sourceInfo.defaultCity || detectedLoc.city;
 
   const { isoDate, dateLabel, time } = extractDateAndTime(fullContext, eventLd?.startDate);
 
@@ -470,7 +616,7 @@ async function extractEventFromUrl(url, sourceInfo) {
     rawImageUrl = findFirstBodyImage(html, url);
   }
 
-  const downloadedImg = await downloadEventImage(rawImageUrl, slug);
+  const downloadedImg = await downloadEventImage(rawImageUrl, slug, false);
 
   return {
     id: `bot-${slug}-${Date.now().toString().slice(-4)}`,
@@ -515,9 +661,7 @@ function getExistingEventSignatures() {
         if (ev.sourceUrl) signatures.add(ev.sourceUrl);
       }
     }
-  } catch {
-    // ignore
-  }
+  } catch {}
   return signatures;
 }
 
@@ -528,15 +672,26 @@ async function scanAllSources(existingQueue = [], onProgress = () => {}) {
     if (q.sourceUrl) existingSignatures.add(q.sourceUrl);
   }
 
+  const activeSources = getSources().filter(s => s.active !== false);
   const discovered = [];
   const report = [];
 
-  for (const source of SOURCES) {
-    const sourceLog = { id: source.id, name: source.name, found: 0, status: 'ok', error: null };
+  for (const source of activeSources) {
+    const sourceLog = {
+      id: source.id,
+      name: source.name,
+      urls: source.urls,
+      trustLevel: source.trustLevel,
+      segment: source.segment || 'Geral',
+      found: 0,
+      status: 'ok',
+      error: null,
+      lastCheckedAt: new Date().toISOString()
+    };
     onProgress({ stage: 'scanning', source: source.name });
 
     const candidateUrls = new Set();
-    for (const entryUrl of source.urls) {
+    for (const entryUrl of source.urls || []) {
       try {
         const html = await fetchText(entryUrl, 10000);
         const links = extractCandidateLinks(html, entryUrl);
@@ -551,7 +706,7 @@ async function scanAllSources(existingQueue = [], onProgress = () => {}) {
       }
     }
 
-    const urlsToInspect = Array.from(candidateUrls).slice(0, 6);
+    const urlsToInspect = Array.from(candidateUrls).slice(0, 5);
     for (const url of urlsToInspect) {
       if (existingSignatures.has(url)) continue;
       try {
@@ -587,13 +742,12 @@ async function scrapeSingleUrl(url) {
   };
   const ev = await extractEventFromUrl(url, sourceInfo);
   if (!ev) {
-    // Fallback extraction even if keyword filter didn't match
     const html = await fetchText(url, 12000);
     const title = extractMeta(html, ['og:title', 'twitter:title']) || stripTags(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || 'Evento Importado');
     const desc = extractMeta(html, ['og:description', 'description']) || '';
     const slug = slugify(title);
     const imgUrl = findFirstBodyImage(html, url);
-    const downloadedImg = await downloadEventImage(imgUrl, slug);
+    const downloadedImg = await downloadEventImage(imgUrl, slug, false);
     const { isoDate, dateLabel, time } = extractDateAndTime(`${title} ${desc}`, '');
     const loc = detectLocation(`${title} ${desc}`);
 
@@ -632,12 +786,18 @@ async function scrapeSingleUrl(url) {
 }
 
 module.exports = {
-  SOURCES,
+  TEMPS_DIR,
+  TEMP_IMAGES_DIR,
+  SOURCES_FILE,
   CATEGORY_MAP,
   PUBLIC_BOT_IMAGES_DIR,
   PORTAL_DATA_PATH,
+  getSources,
+  saveSources,
   slugify,
   downloadEventImage,
+  promoteTempImageToPublic,
+  cleanupTempImage,
   scanAllSources,
   scrapeSingleUrl
 };

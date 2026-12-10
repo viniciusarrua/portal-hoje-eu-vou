@@ -24,5 +24,6 @@ dist-ssr
 *.sw?
 cloudflared.exe
 **/.bot-config.json
+BOT de pesquisa de eventos/temps/
 BOT de pesquisa de eventos/queue.json
 BOT de pesquisa de eventos/logs/
