@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOT de Pesquisa de Eventos | Hoje Eu Vou</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+  <!-- Top Header + GitHub Connection Indicator -->
+  <header class="bg-[#002B49] text-white border-b border-[#05385C] sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <img src="/hoje-eu-vou-logo-white.png" alt="Hoje Eu Vou" class="h-8 w-auto object-contain" />
+        <div class="h-6 w-px bg-white/20 hidden sm:block"></div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight">BOT de Pesquisa de Eventos</h1>
+          <p class="text-[11px] text-slate-300">Santa Cruz do Sul, Vera Cruz e Região</p>
+        </div>
+      </div>
+
+      <!-- Indicador de Conexão com o GitHub do viniciusarrua -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div id="gh-indicator" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#001F35] border border-white/15 text-xs">
+          <span id="gh-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+          <div class="leading-tight">
+            <div id="gh-title" class="font-semibold text-white">Verificando conexão GitHub...</div>
+            <div id="gh-sub" class="text-[10px] text-slate-300">viniciusarrua/portal-hoje-eu-vou</div>
+          </div>
+        </div>
+
+        <a id="live-site-link" href="https://viniciusarrua.github.io/portal-hoje-eu-vou/" target="_blank" rel="noopener noreferrer"
+          class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors">
+          Abrir Site Online
+        </a>
+
+        <button onclick="openConfigModal()"
+          class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors">
+          Configurar Token
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Control Bar: Scan + Import URL + Publish Approved -->
+    <section class="bg-white rounded-lg border border-slate-200 p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Coleta e Curadoria Automática</h2>
+          <p class="text-xs text-slate-600 mt-0.5">
+            Fontes monitoradas: Prefeitura de Santa Cruz do Sul, Portal Gaz, Portal Arauto, Sympla e UNISC.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-scan" onclick="runScan()"
+            class="px-4 py-2.5 rounded-lg bg-[#002B49] hover:bg-[#05385C] text-white text-xs font-bold transition-colors flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+            <span>Pesquisar Eventos Agora</span>
+          </button>
+
+          <button id="btn-publish-all" onclick="publishApproved()"
+            class="px-4 py-2.5 rounded-lg bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-bold transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            <span>Enviar Aprovados para o Site (<span id="approved-count">0</span>)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Import Specific URL -->
+      <form onsubmit="importSingleUrl(event)" class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row gap-2.5">
+        <input id="manual-url-input" type="url" required
+          placeholder="Cole aqui o link de uma notícia ou evento específico de Santa Cruz do Sul para catalogar..."
+          class="flex-1 px-3.5 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-[#FF6D00]" />
+        <button id="btn-import-url" type="submit"
+          class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition-colors shrink-0 cursor-pointer">
+          Importar Link e Baixar Imagem
+        </button>
+      </form>
+
+      <!-- Feedback / Scan Report Banner -->
+      <div id="feedback-box" class="hidden p-3 rounded-lg text-xs font-medium border"></div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300 pb-2">
+      <div class="flex items-center gap-2">
+        <button onclick="setTab('pending')" id="tab-pending"
+          class="px-3.5 py-1.5 rounded-md text-xs font-bold bg-[#002B49] text-white cursor-pointer">
+          Aguardando Aprovação (<span id="count-pending">0</span>)
+        </button>
+        <button onclick="setTab('approved')" id="tab-approved"
+          class="px-3.5 py-1.5 rounded-md text-xs font-bold bg-white text-slate-700 border border-slate-300 cursor-pointer">
+          Aprovados para Envio (<span id="count-approved">0</span>)
+        </button>
+        <button onclick="setTab('published')" id="tab-published"
+          class="px-3.5 py-1.5 rounded-md text-xs font-bold bg-white text-slate-700 border border-slate-300 cursor-pointer">
+          Publicados no Site (<span id="count-published">0</span>)
+        </button>
+      </div>
+      <span id="portal-total-info" class="text-xs text-slate-600 font-medium"></span>
+    </div>
+
+    <!-- Events Grid -->
+    <section id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+
+  </main>
+
+  <!-- Edit / Swap Image Modal -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-lg border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto">
+      <div class="px-6 py-4 bg-[#002B49] text-white flex items-center justify-between sticky top-0 z-10">
+        <h3 class="text-sm font-bold">Editar Dados do Evento e Trocar Imagem</h3>
+        <button onclick="closeEditModal()" class="text-slate-300 hover:text-white text-sm font-bold cursor-pointer">Fechar</button>
+      </div>
+
+      <form id="edit-form" onsubmit="saveEdit(event)" class="p-6 space-y-4 text-xs">
+        <input type="hidden" id="edit-id" />
+
+        <!-- Image Preview + Swap Controls -->
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex flex-col sm:flex-row gap-4 items-start">
+            <img id="edit-img-preview" src="" alt="Preview"
+              class="w-full sm:w-44 aspect-[16/10] object-cover rounded-md bg-slate-200 border border-slate-300 shrink-0" />
+            <div class="flex-1 space-y-2.5 w-full">
+              <div class="font-bold text-slate-800">Imagem de Capa do Evento</div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Trocar enviando do computador:</label>
+                <input type="file" id="edit-img-file" accept="image/*" onchange="uploadNewImage(this.files[0])"
+                  class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#002B49] file:text-white hover:file:bg-[#05385C] cursor-pointer" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Ou colar novo link de imagem (baixa para o site):</label>
+                <div class="flex gap-2">
+                  <input type="text" id="edit-coverImage" class="flex-1 px-2.5 py-1.5 rounded-md border border-slate-300" placeholder="./eventos-bot/... ou https://..." />
+                  <button type="button" onclick="downloadImageFromInput()"
+                    class="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-900 text-white font-bold shrink-0 cursor-pointer">
+                    Baixar Link
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">Título do Evento *</label>
+            <input type="text" id="edit-title" required class="w-full px-3 py-2 rounded-md border border-slate-300" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Categoria *</label>
+            <select id="edit-category" class="w-full px-3 py-2 rounded-md border border-slate-300 bg-white">
+              <option value="show">Shows & Música</option>
+              <option value="palestras">Palestras & Workshops</option>
+              <option value="cultura">Teatro & Cultura</option>
+              <option value="esportes">Esportes & Corridas</option>
+              <option value="gastronomia">Gastronomia & Feiras</option>
+              <option value="oktoberfest">Oktoberfest & Tradição</option>
+              <option value="acoes-sociais">Ações Sociais & Doações</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Cidade</label>
+            <input type="text" id="edit-city" class="w-full px-3 py-2 rounded-md border border-slate-300" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Data Exibida (Ex: 25 de Novembro de 2026)</label>
+            <input type="text" id="edit-dateLabel" required class="w-full px-3 py-2 rounded-md border border-slate-300" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Data ISO</label>
+              <input type="date" id="edit-isoDate" required class="w-full px-2.5 py-2 rounded-md border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Horário</label>
+              <input type="text" id="edit-time" class="w-full px-2.5 py-2 rounded-md border border-slate-300" placeholder="19:30" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Local</label>
+            <input type="text" id="edit-location" required class="w-full px-3 py-2 rounded-md border border-slate-300" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Endereço Completo</label>
+            <input type="text" id="edit-address" class="w-full px-3 py-2 rounded-md border border-slate-300" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Preço / Ingresso</label>
+            <input type="text" id="edit-price" class="w-full px-3 py-2 rounded-md border border-slate-300" />
+          </div>
+
+          <div class="flex items-center gap-4 pt-5">
+            <label class="inline-flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="edit-isFree" class="rounded border-slate-300" />
+              <span>Entrada Gratuita (Rolê Free)</span>
+            </label>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">Link Oficial / Ingressos</label>
+            <input type="url" id="edit-ticketUrl" class="w-full px-3 py-2 rounded-md border border-slate-300" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">Descrição do Evento</label>
+            <textarea id="edit-description" rows="4" class="w-full px-3 py-2 rounded-md border border-slate-300"></textarea>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-md border border-slate-300 font-bold text-slate-700 cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-md bg-[#002B49] hover:bg-[#05385C] text-white font-bold cursor-pointer">
+            Salvar Alterações
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Config Modal -->
+  <div id="config-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4 text-xs">
+      <h3 class="text-sm font-bold text-slate-900">Conexão com o GitHub</h3>
+      <form onsubmit="saveConfigForm(event)" class="space-y-3">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Usuário GitHub</label>
+          <input type="text" id="cfg-owner" value="viniciusarrua" class="w-full px-3 py-2 rounded-md border border-slate-300" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Repositório</label>
+          <input type="text" id="cfg-repo" value="portal-hoje-eu-vou" class="w-full px-3 py-2 rounded-md border border-slate-300" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Token de Acesso (salvo apenas localmente)</label>
+          <input type="password" id="cfg-token" placeholder="ghp_..." class="w-full px-3 py-2 rounded-md border border-slate-300" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="document.getElementById('config-modal').classList.add('hidden')"
+            class="px-4 py-2 rounded-md border border-slate-300 font-bold cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-md bg-[#FF6D00] text-white font-bold cursor-pointer">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let currentTab = 'pending';
+    let queueState = { items: [] };
+
+    function showFeedback(message, type = 'info') {
+      const box = document.getElementById('feedback-box');
+      box.className = 'p-3 rounded-lg text-xs font-medium border ' + (
+        type === 'error' ? 'bg-red-50 border-red-200 text-red-800' :
+        type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' :
+        'bg-slate-50 border-slate-200 text-slate-800'
+      );
+      box.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    async function loadStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+        const dot = document.getElementById('gh-dot');
+        const title = document.getElementById('gh-title');
+        const sub = document.getElementById('gh-sub');
+
+        if (data.connected && data.liveOnline) {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+          title.textContent = 'Conectado ao GitHub • Site Online (HTTP ' + data.liveStatus + ')';
+        } else if (data.connected) {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+          title.textContent = 'Conectado ao GitHub • Verificando site';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 shrink-0';
+          title.textContent = 'Desconectado do GitHub (verifique o token)';
+        }
+
+        const deployInfo = data.latestDeploy
+          ? ` • Último deploy: ${data.latestDeploy.conclusion || data.latestDeploy.status}`
+          : '';
+        sub.textContent = `${data.githubOwner}/${data.githubRepo} (${data.localBranch} @ ${data.localCommit})${deployInfo}`;
+        document.getElementById('portal-total-info').textContent = `Eventos ativos hoje no site: ${data.portalEventsCount}`;
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function loadQueue() {
+      const res = await fetch('/api/queue');
+      queueState = await res.json();
+      renderQueue();
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      ['pending', 'approved', 'published'].forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        el.className = t === tab
+          ? 'px-3.5 py-1.5 rounded-md text-xs font-bold bg-[#002B49] text-white cursor-pointer'
+          : 'px-3.5 py-1.5 rounded-md text-xs font-bold bg-white text-slate-700 border border-slate-300 cursor-pointer';
+      });
+      renderQueue();
+    }
+
+    function resolvePreviewImg(coverImage) {
+      if (!coverImage) return '';
+      if (coverImage.startsWith('./eventos-bot/')) {
+        return '/' + coverImage.slice(2);
+      }
+      return coverImage;
+    }
+
+    function renderQueue() {
+      const items = queueState.items || [];
+      const counts = {
+        pending: items.filter(i => i.status === 'pending').length,
+        approved: items.filter(i => i.status === 'approved').length,
+        published: items.filter(i => i.status === 'published').length
+      };
+
+      document.getElementById('count-pending').textContent = counts.pending;
+      document.getElementById('count-approved').textContent = counts.approved;
+      document.getElementById('count-published').textContent = counts.published;
+      document.getElementById('approved-count').textContent = counts.approved;
+      document.getElementById('btn-publish-all').disabled = counts.approved === 0;
+
+      const filtered = items.filter(i => i.status === currentTab);
+      const grid = document.getElementById('events-grid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-lg border border-slate-200 p-10 text-center text-xs text-slate-500">
+            Nenhum evento nesta aba. Clique em <strong>Pesquisar Eventos Agora</strong> ou importe um link acima.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ev => {
+        const imgSrc = resolvePreviewImg(ev.coverImage);
+        return `
+          <article class="bg-white rounded-lg border border-slate-200 overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[16/10] bg-slate-200 overflow-hidden">
+                ${imgSrc
+                  ? `<img src="${imgSrc}" alt="${escapeHtml(ev.title)}" class="w-full h-full object-cover" />`
+                  : `<div class="w-full h-full flex items-center justify-center text-xs text-slate-500 font-semibold">Sem imagem baixada — clique em Editar para enviar</div>`
+                }
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-slate-900/90 text-white text-[10px] font-bold">
+                  ${escapeHtml(ev.sourceName || 'Fonte Local')}
+                </span>
+                ${ev.imageDownloaded ? `<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-bold">Imagem salva (${ev.imageSizeKb || 0} KB)</span>` : ''}
+              </div>
+
+              <div class="p-4 space-y-2">
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                  <span class="text-[#FF6D00] uppercase">${escapeHtml(ev.categoryName || ev.category)}</span>
+                  <span class="text-slate-500">${escapeHtml(ev.dateLabel)}</span>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900 leading-snug line-clamp-2">${escapeHtml(ev.title)}</h3>
+                <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(ev.description)}</p>
+                <div class="text-[11px] text-slate-500 space-y-0.5 pt-1">
+                  <div><strong>Local:</strong> ${escapeHtml(ev.location)} • ${escapeHtml(ev.time || '19:00')}</div>
+                  <div><strong>Valor:</strong> ${escapeHtml(ev.price || 'Consulte')}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs">
+              <button onclick="openEditModal('${ev.id}')"
+                class="px-3 py-1.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold cursor-pointer">
+                Editar / Imagem
+              </button>
+
+              ${ev.status === 'pending' ? `
+                <button onclick="setItemStatus('${ev.id}', 'approve')"
+                  class="px-3 py-1.5 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white font-bold cursor-pointer">
+                  Aprovar
+                </button>
+                <button onclick="publishSingle('${ev.id}')"
+                  class="px-3 py-1.5 rounded-md bg-[#FF6D00] hover:bg-[#E65100] text-white font-bold cursor-pointer">
+                  Enviar Agora
+                </button>
+              ` : ''}
+
+              ${ev.status === 'approved' ? `
+                <button onclick="setItemStatus('${ev.id}', 'pending')"
+                  class="px-3 py-1.5 rounded-md bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold cursor-pointer">
+                  Voltar
+                </button>
+              ` : ''}
+
+              ${ev.status !== 'published' ? `
+                <button onclick="setItemStatus('${ev.id}', 'reject')"
+                  class="px-3 py-1.5 rounded-md bg-red-50 hover:bg-red-100 text-red-700 font-bold ml-auto cursor-pointer">
+                  Descartar
+                </button>
+              ` : `
+                <a href="${escapeHtml(ev.sourceUrl || '#')}" target="_blank" rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-md bg-slate-100 text-slate-700 font-bold ml-auto">
+                  Ver Fonte
+                </a>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    async function runScan() {
+      const btn = document.getElementById('btn-scan');
+      btn.disabled = true;
+      btn.querySelector('span').textContent = 'Pesquisando fontes...';
+      showFeedback('Pesquisando eventos em fontes oficiais e jornais de Santa Cruz do Sul e baixando imagens...', 'info');
+      try {
+        const res = await fetch('/api/scan', { method: 'POST' });
+        const data = await res.json();
+        if (data.ok) {
+          queueState = data.queue;
+          renderQueue();
+          const summary = (data.report || []).map(r => `${r.name}: ${r.found} novo(s)`).join(' | ');
+          showFeedback(`Pesquisa concluída: ${data.newCount} novo(s) evento(s) catalogado(s). (${summary})`, 'success');
+        } else {
+          showFeedback('Erro na pesquisa: ' + data.error, 'error');
+        }
+      } catch (err) {
+        showFeedback('Erro ao executar pesquisa: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.querySelector('span').textContent = 'Pesquisar Eventos Agora';
+      }
+    }
+
+    async function importSingleUrl(e) {
+      e.preventDefault();
+      const input = document.getElementById('manual-url-input');
+      const btn = document.getElementById('btn-import-url');
+      btn.disabled = true;
+      btn.textContent = 'Importando...';
+      try {
+        const res = await fetch('/api/import-url', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: input.value })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          queueState = data.queue;
+          setTab('pending');
+          input.value = '';
+          showFeedback(`Evento "${data.item.title}" importado com sucesso!`, 'success');
+        } else {
+          showFeedback(data.error, 'error');
+        }
+      } catch (err) {
+        showFeedback('Erro ao importar link: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Importar Link e Baixar Imagem';
+      }
+    }
+
+    async function setItemStatus(id, action) {
+      const res = await fetch(`/api/queue/${encodeURIComponent(id)}/${action}`, { method: 'POST' });
+      const data = await res.json();
+      if (data.ok) {
+        queueState = data.queue;
+        renderQueue();
+      }
+    }
+
+    async function publishApproved() {
+      const btn = document.getElementById('btn-publish-all');
+      btn.disabled = true;
+      showFeedback('Gravando eventos aprovados e enviando para o GitHub do viniciusarrua...', 'info');
+      try {
+        const res = await fetch('/api/publish', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        const data = await res.json();
+        if (data.ok) {
+          queueState = data.queue;
+          renderQueue();
+          loadStatus();
+          showFeedback(data.git?.message || 'Eventos publicados com sucesso!', data.git?.pushed ? 'success' : 'error');
+        } else {
+          showFeedback(data.error, 'error');
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function publishSingle(id) {
+      showFeedback('Enviando evento para o site e para o GitHub do viniciusarrua...', 'info');
+      const res = await fetch('/api/publish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ids: [id] })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        queueState = data.queue;
+        renderQueue();
+        loadStatus();
+        showFeedback(data.git?.message || 'Evento publicado!', data.git?.pushed ? 'success' : 'error');
+      } else {
+        showFeedback(data.error, 'error');
+      }
+    }
+
+    function openEditModal(id) {
+      const ev = (queueState.items || []).find(i => i.id === id);
+      if (!ev) return;
+      document.getElementById('edit-id').value = ev.id;
+      document.getElementById('edit-title').value = ev.title || '';
+      document.getElementById('edit-category').value = ev.category || 'show';
+      document.getElementById('edit-city').value = ev.city || 'Santa Cruz do Sul';
+      document.getElementById('edit-dateLabel').value = ev.dateLabel || '';
+      document.getElementById('edit-isoDate').value = ev.isoDate || '';
+      document.getElementById('edit-time').value = ev.time || '19:00';
+      document.getElementById('edit-location').value = ev.location || '';
+      document.getElementById('edit-address').value = ev.address || '';
+      document.getElementById('edit-price').value = ev.price || '';
+      document.getElementById('edit-isFree').checked = Boolean(ev.isFree);
+      document.getElementById('edit-ticketUrl').value = ev.ticketUrl || '';
+      document.getElementById('edit-description').value = ev.description || '';
+      document.getElementById('edit-coverImage').value = ev.coverImage || '';
+      document.getElementById('edit-img-preview').src = resolvePreviewImg(ev.coverImage) || '';
+      document.getElementById('edit-img-file').value = '';
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    function uploadNewImage(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        const title = document.getElementById('edit-title').value;
+        const res = await fetch('/api/upload-image', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dataUrl: e.target.result, filename: file.name, slug: title })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById('edit-coverImage').value = data.coverImage;
+          document.getElementById('edit-img-preview').src = data.previewUrl;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function downloadImageFromInput() {
+      const url = document.getElementById('edit-coverImage').value.trim();
+      const title = document.getElementById('edit-title').value;
+      if (!/^https?:\/\//i.test(url)) return;
+      const res = await fetch('/api/download-image-url', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imageUrl: url, slug: title })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        document.getElementById('edit-coverImage').value = data.coverImage;
+        document.getElementById('edit-img-preview').src = data.previewUrl;
+      } else {
+        alert(data.error);
+      }
+    }
+
+    async function saveEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-id').value;
+      const payload = {
+        title: document.getElementById('edit-title').value,
+        category: document.getElementById('edit-category').value,
+        city: document.getElementById('edit-city').value,
+        dateLabel: document.getElementById('edit-dateLabel').value,
+        isoDate: document.getElementById('edit-isoDate').value,
+        time: document.getElementById('edit-time').value,
+        location: document.getElementById('edit-location').value,
+        address: document.getElementById('edit-address').value,
+        price: document.getElementById('edit-price').value,
+        isFree: document.getElementById('edit-isFree').checked,
+        ticketUrl: document.getElementById('edit-ticketUrl').value,
+        description: document.getElementById('edit-description').value,
+        coverImage: document.getElementById('edit-coverImage').value
+      };
+
+      const res = await fetch('/api/queue/' + encodeURIComponent(id), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.ok) {
+        queueState = data.queue;
+        renderQueue();
+        closeEditModal();
+        showFeedback('Evento atualizado com sucesso!', 'success');
+      }
+    }
+
+    function openConfigModal() {
+      document.getElementById('config-modal').classList.remove('hidden');
+    }
+
+    async function saveConfigForm(e) {
+      e.preventDefault();
+      const payload = {
+        githubOwner: document.getElementById('cfg-owner').value.trim(),
+        githubRepo: document.getElementById('cfg-repo').value.trim()
+      };
+      const token = document.getElementById('cfg-token').value.trim();
+      if (token) payload.githubToken = token;
+
+      await fetch('/api/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      document.getElementById('config-modal').classList.add('hidden');
+      loadStatus();
+    }
+
+    loadStatus();
+    loadQueue();
+    setInterval(loadStatus, 30000);
+  </script>
+</body>
+</html>

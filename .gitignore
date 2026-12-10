@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 cloudflared.exe
+**/.bot-config.json
+BOT de pesquisa de eventos/queue.json
+BOT de pesquisa de eventos/logs/
