@@ -6,13 +6,29 @@ const PodcastContext = createContext(null);
 
 const STORAGE_KEY = 'hoje_eu_vou_podcast_v1';
 
+const sanitizeEpisodeAudio = (ep) => {
+  if (!ep) return ep;
+  // Dead blob URLs from previous sessions or other origins cannot play
+  if (typeof ep.audioUrl === 'string' && ep.audioUrl.startsWith('blob:')) {
+    const isSameOriginBlob = typeof window !== 'undefined' && ep.audioUrl.startsWith(`blob:${window.location.origin}`);
+    if (!isSameOriginBlob) {
+      const fallback = PODCAST_EPISODES.find(d => d.id === ep.id);
+      return {
+        ...ep,
+        audioUrl: fallback?.audioUrl || PODCAST_EPISODES[0]?.audioUrl || ''
+      };
+    }
+  }
+  return ep;
+};
+
 export const PodcastProvider = ({ children }) => {
   const [episodes, setEpisodes] = useState(() => {
     try {
       const saved = localStorage.getItem(`${STORAGE_KEY}_episodes`);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed.map(sanitizeEpisodeAudio);
       }
       return PODCAST_EPISODES;
     } catch {
@@ -39,7 +55,12 @@ export const PodcastProvider = ({ children }) => {
   useEffect(() => {
     fetchPortalData().then(serverData => {
       if (serverData?.episodes && Array.isArray(serverData.episodes) && serverData.episodes.length > 0) {
-        setEpisodes(serverData.episodes);
+        const sanitized = serverData.episodes.map(sanitizeEpisodeAudio);
+        setEpisodes(sanitized);
+        setCurrentEpisode(prev => {
+          const updated = sanitized.find(ep => ep.id === prev?.id);
+          return updated || sanitized[0];
+        });
       }
       isLoadedFromServer.current = true;
     });
@@ -77,28 +98,47 @@ export const PodcastProvider = ({ children }) => {
     playNext();
   };
 
+  const handleAudioError = () => {
+    if (currentEpisode?.audioUrl?.startsWith('blob:')) {
+      const fallback = PODCAST_EPISODES.find(d => d.id === currentEpisode.id) || PODCAST_EPISODES[0];
+      if (fallback?.audioUrl && audioRef.current) {
+        const fixedEp = { ...currentEpisode, audioUrl: fallback.audioUrl };
+        setCurrentEpisode(fixedEp);
+        setEpisodes(prev => prev.map(ep => ep.id === fixedEp.id ? fixedEp : ep));
+        audioRef.current.src = fallback.audioUrl;
+        audioRef.current.load();
+        return;
+      }
+    }
+    setIsPlaying(false);
+  };
+
   // Play / Pause / Switch Episode
   const playEpisode = (episode, autoExpand = true) => {
     if (!episode) return;
-    const isNew = currentEpisode?.id !== episode.id;
-    setCurrentEpisode(episode);
+    const cleanEpisode = sanitizeEpisodeAudio(episode);
+    const isNew = currentEpisode?.id !== cleanEpisode.id || currentEpisode?.audioUrl !== cleanEpisode.audioUrl;
+    setCurrentEpisode(cleanEpisode);
     if (autoExpand) {
       setIsPlayerVisible(true);
     }
 
-    setTimeout(() => {
-      if (audioRef.current) {
-        if (isNew) {
-          audioRef.current.currentTime = 0;
-        }
-        audioRef.current.play().then(() => {
-          setIsPlaying(true);
-        }).catch((err) => {
-          console.warn('Autoplay prevented or audio load issue:', err);
-          setIsPlaying(true); // show playing state anyway
-        });
+    if (audioRef.current && cleanEpisode.audioUrl) {
+      if (isNew || audioRef.current.getAttribute('src') !== cleanEpisode.audioUrl) {
+        audioRef.current.src = cleanEpisode.audioUrl;
+        audioRef.current.load();
+        audioRef.current.currentTime = 0;
       }
-    }, 50);
+      audioRef.current.playbackRate = playbackRate;
+      audioRef.current.volume = volume;
+      audioRef.current.muted = isMuted;
+      audioRef.current.play().then(() => {
+        setIsPlaying(true);
+      }).catch((err) => {
+        console.warn('Autoplay prevented or audio load issue:', err);
+        setIsPlaying(false);
+      });
+    }
   };
 
   const pauseEpisode = () => {
@@ -120,13 +160,7 @@ export const PodcastProvider = ({ children }) => {
       if (isPlaying) {
         pauseEpisode();
       } else {
-        if (audioRef.current) {
-          audioRef.current.play().then(() => {
-            setIsPlaying(true);
-          }).catch(() => {
-            setIsPlaying(true);
-          });
-        }
+        playEpisode(targetEpisode, autoExpand);
       }
     } else {
       playEpisode(targetEpisode, autoExpand);
@@ -307,6 +341,7 @@ export const PodcastProvider = ({ children }) => {
         onTimeUpdate={handleTimeUpdate}
         onLoadedMetadata={handleLoadedMetadata}
         onEnded={handleEnded}
+        onError={handleAudioError}
         preload="metadata"
       />
       {children}
