@@ -5,41 +5,38 @@ import { Film, Play, Clock, ExternalLink, ChevronRight, Sparkles } from 'lucide-
 
 export const CinemaSection = ({ onPlayVideo, title, subtitle }) => {
   return (
-    <section className="py-16 bg-[#0B0F19] text-white border-t border-slate-800 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section className="py-10 sm:py-12 bg-[#002B49] text-white border-t border-[#05385C]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-5 border-b border-slate-800">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#FF6D00] animate-pulse" />
-              <span className="text-[#FF6D00] text-xs font-bold uppercase tracking-widest block">
-                Filmes &amp; Grandes Lançamentos
-              </span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-              {title ? title : <>Filmes em Cartaz <span className="font-sans font-light tracking-wide text-amber-400">esta Semana</span></>}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 pb-4 border-b border-white/15">
+          <div className="space-y-1">
+            <span className="text-[#FF6D00] text-xs font-bold uppercase tracking-wide block">
+              Filmes e Lançamentos
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+              {title ? title : 'Filmes em Cartaz esta Semana'}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl font-normal leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-200 max-w-2xl font-normal leading-relaxed">
               {subtitle || 'Confira os filmes em exibição na cidade com sinopses, trailers oficiais, duração e classificação indicativa.'}
             </p>
           </div>
 
           <Link
             to="/cinema"
-            className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition-all flex items-center gap-1.5 self-start md:self-auto shrink-0 shadow-sm"
+            className="px-4 py-2 rounded-lg bg-[#001F35] hover:bg-[#FF6D00] border border-white/15 text-white text-xs font-bold transition-colors flex items-center gap-1.5 self-start md:self-auto shrink-0"
           >
             <span>Ver Ficha dos Filmes</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* Movies Grid (Only movies in cartaz, with posters and trailer actions) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        {/* Movies Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {MOVIES.map((movie) => (
             <article
               key={movie.id}
-              className="group bg-[#0D1526] rounded-3xl overflow-hidden border border-slate-800 hover:border-amber-400/80 shadow-2xl transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between card-shimmer"
+              className="group bg-[#001F35] rounded-lg overflow-hidden border border-white/10 hover:border-[#FF6D00] transition-colors flex flex-col justify-between"
             >
               <div>
                 {/* Poster Aspect 2:3 */}
@@ -47,30 +44,18 @@ export const CinemaSection = ({ onPlayVideo, title, subtitle }) => {
                   <img
                     src={movie.poster}
                     alt={movie.title}
-                    className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D1526] via-transparent to-transparent opacity-90" />
-
-                  {/* Top Badges */}
-                  <div className="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
-                    <span className="px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider border border-white/10">
-                      {movie.genre}
-                    </span>
-                    {movie.tag && (
-                      <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[9px] font-extrabold uppercase tracking-wider">
-                        {movie.tag}
-                      </span>
-                    )}
-                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#001F35] via-transparent to-transparent opacity-80" />
 
                   {/* Age Rating Badge */}
                   <div className="absolute top-3 right-3">
-                    <span className={`w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-bold text-white shadow-md ${
-                      movie.rating === 'L' ? 'bg-emerald-500' :
-                      movie.rating === '10' ? 'bg-blue-500' :
+                    <span className={`w-6 h-6 rounded flex items-center justify-center text-[10px] font-bold text-white shadow-sm ${
+                      movie.rating === 'L' ? 'bg-emerald-600' :
+                      movie.rating === '10' ? 'bg-blue-600' :
                       movie.rating === '12' ? 'bg-amber-500 text-slate-950' :
                       movie.rating === '14' ? 'bg-orange-500' :
-                      movie.rating === '16' ? 'bg-red-500' : 'bg-slate-800'
+                      movie.rating === '16' ? 'bg-red-600' : 'bg-slate-800'
                     }`}>
                       {movie.rating}
                     </span>
@@ -80,7 +65,7 @@ export const CinemaSection = ({ onPlayVideo, title, subtitle }) => {
                   {movie.trailerYoutubeId && onPlayVideo && (
                     <button
                       onClick={() => onPlayVideo(movie.trailerYoutubeId, `Trailer: ${movie.title}`)}
-                      className="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-white/95 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-lg hover:bg-white hover:scale-105 transition-all"
+                      className="absolute bottom-3 right-3 px-3 py-1.5 rounded-md bg-white text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-md hover:bg-slate-100 transition-colors"
                       title="Assistir Trailer Oficial"
                     >
                       <Play className="w-3.5 h-3.5 fill-current text-[#FF6D00]" />

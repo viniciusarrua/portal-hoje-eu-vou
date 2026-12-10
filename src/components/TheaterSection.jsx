@@ -11,20 +11,17 @@ export const TheaterSection = ({ title, subtitle }) => {
   const otherShows = shows.filter((s) => s.id !== featuredShow?.id);
 
   return (
-    <section className="py-16 sm:py-20 bg-white border-y border-slate-200 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section className="py-10 sm:py-12 bg-white border-y border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-5 border-b border-slate-200">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF6D00] animate-pulse" />
-              <span className="text-xs font-extrabold uppercase tracking-widest text-[#FF6D00]">
-                Palcos, Espetáculos &amp; Humor
-              </span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-              {title ? title : <>Teatro, Comédia &amp; <span className="font-sans font-light tracking-wide text-slate-600">Peças em Cartaz</span></>}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 pb-4 border-b border-slate-200">
+          <div className="space-y-1">
+            <span className="text-xs font-bold uppercase tracking-wide text-[#FF6D00] block">
+              Palcos, Espetáculos e Humor
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              {title ? title : 'Teatro, Comédia e Peças em Cartaz'}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl font-normal leading-relaxed">
               {subtitle || 'Espetáculos teatrais, noites de stand-up comedy e montagens em cartaz no Teatro Mauá e na UNISC.'}
@@ -34,17 +31,17 @@ export const TheaterSection = ({ title, subtitle }) => {
           <div className="flex items-center gap-3">
             <Link
               to="/teatro"
-              className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-[#FF6D00] text-white text-xs font-extrabold transition-all shadow-2xs flex items-center gap-1.5 shrink-0"
+              className="px-4 py-2.5 rounded-lg bg-[#002B49] hover:bg-[#FF6D00] text-white text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0"
             >
-              <span>Ver Toda Programação Teatral</span>
+              <span>Ver Programação Teatral</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
 
-        {/* 1. DESTAQUE PRINCIPAL DO QUE ESTÁ EM CARTAZ (COM ESPAÇO DE PATROCÍNIO) */}
+        {/* 1. DESTAQUE PRINCIPAL */}
         {featuredShow && (
-          <div className="mb-12 rounded-3xl bg-slate-950 border border-slate-800 overflow-hidden shadow-xl text-white relative group">
+          <div className="mb-8 rounded-lg bg-[#002B49] border border-[#05385C] overflow-hidden text-white group">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
               
               {/* Poster Column (5 cols) */}
@@ -55,26 +52,21 @@ export const TheaterSection = ({ title, subtitle }) => {
                 <img
                   src={featuredShow.poster}
                   alt={featuredShow.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent lg:hidden" />
-                
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#FF6D00] text-white text-[11px] font-extrabold uppercase tracking-wider shadow-md">
-                  ★ {featuredShow.badge}
-                </span>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#002B49] via-transparent to-transparent lg:hidden" />
 
-                <span className="absolute top-4 right-4 px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md text-amber-300 text-xs font-bold font-mono">
+                <span className="absolute top-3 right-3 px-2 py-0.5 rounded bg-black/80 text-amber-300 text-xs font-bold font-mono">
                   {featuredShow.rating}
                 </span>
               </Link>
 
               {/* Details Column (7 cols) */}
-              <div className="lg:col-span-7 p-6 sm:p-10 space-y-5">
+              <div className="lg:col-span-7 p-6 sm:p-8 space-y-4">
                 
                 {featuredShow.sponsor && (
-                  <div className="flex items-center gap-2 text-xs text-slate-400 font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF6D00]" />
-                    <span>Apoio Cultural: <strong className="text-white font-semibold">{featuredShow.sponsor}</strong></span>
+                  <div className="text-xs text-slate-300 font-medium">
+                    Apoio Cultural: <strong className="text-white font-semibold">{featuredShow.sponsor}</strong>
                   </div>
                 )}
 
@@ -141,11 +133,11 @@ export const TheaterSection = ({ title, subtitle }) => {
         )}
 
         {/* 2. GRADE DE OUTRAS PEÇAS & STAND-UPS EM CARTAZ */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {otherShows.map((show) => (
             <article
               key={show.id}
-              className="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-2xs hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between"
+              className="bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-slate-300 transition-colors flex flex-col justify-between"
             >
               <div>
                 {/* Poster */}
@@ -156,28 +148,23 @@ export const TheaterSection = ({ title, subtitle }) => {
                   <img
                     src={show.poster}
                     alt={show.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                   />
-                  <div className="absolute top-3 left-3">
-                    <span className="px-2.5 py-1 rounded-full bg-slate-900/85 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider">
-                      {show.category}
-                    </span>
-                  </div>
-                  <div className="absolute top-3 right-3">
-                    <span className="px-2 py-0.5 rounded-md bg-white/95 text-slate-900 text-[10px] font-bold font-mono">
+                  <div className="absolute top-2.5 right-2.5">
+                    <span className="px-2 py-0.5 rounded bg-white text-slate-900 text-[10px] font-bold font-mono">
                       {show.rating}
                     </span>
                   </div>
                 </Link>
 
                 {/* Content */}
-                <div className="p-6 space-y-3">
-                  
-                  {show.sponsor && (
-                    <div className="text-[11px] text-slate-500 font-medium">
-                      Apoio: <strong className="text-slate-800 font-semibold">{show.sponsor}</strong>
-                    </div>
-                  )}
+                <div className="p-4 sm:p-5 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                    <span className="text-[#FF6D00] uppercase tracking-wide">{show.category}</span>
+                    {show.sponsor && (
+                      <span className="text-slate-500 truncate">Apoio: {show.sponsor}</span>
+                    )}
+                  </div>
 
                   <h4 className="text-lg font-bold text-slate-900 hover:text-[#FF6D00] transition-colors leading-snug line-clamp-2">
                     <Link to={`/teatro/${show.id}`}>

@@ -44,54 +44,34 @@ export const EventCard = ({ event, onPlayVideo }) => {
   const monthName = event.date ? ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'][parseInt(event.date.split('-')[1], 10) - 1] : 'OUT';
 
   return (
-    <article className="group bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-xs hover:shadow-card hover:border-slate-300 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+    <article className="group bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-slate-300 transition-colors flex flex-col justify-between">
       {/* Top Media Container */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
         <img
           src={event.coverImage}
           alt={event.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ease-out"
           loading="lazy"
         />
 
-        {/* Contrast Gradient for Text on top */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15 pointer-events-none" />
 
-        {/* Vibrant Date Stamp (Ticket360 Style) */}
-        <div className="absolute top-3 left-3 flex flex-col items-center justify-center w-11 h-13 rounded-xl bg-white shadow-md border border-slate-100 overflow-hidden z-10">
-          <span className={`w-full text-white text-[9px] font-bold uppercase text-center py-0.5 tracking-wider ${event.isFree ? 'bg-emerald-800' : 'bg-[#FF5500]'}`}>
+        {/* Date Stamp */}
+        <div className="absolute top-3 left-3 flex flex-col items-center justify-center w-11 h-12 rounded-md bg-white shadow-sm border border-slate-200 overflow-hidden z-10">
+          <span className={`w-full text-white text-[9px] font-bold uppercase text-center py-0.5 tracking-wide ${event.isFree ? 'bg-emerald-800' : 'bg-[#FF6D00]'}`}>
             {monthName}
           </span>
-          <span className="text-base font-bold leading-none mt-1 text-slate-950">
+          <span className="text-base font-bold leading-none mt-1 text-slate-900">
             {dayNumber}
           </span>
-          <span className="text-[8px] font-semibold text-slate-400 uppercase mt-0.5">
-            2026
-          </span>
-        </div>
-
-        {/* Badges alongside date */}
-        <div className="absolute top-3 left-16 flex flex-wrap gap-1 items-center z-10">
-          <span className="px-2 py-0.5 rounded-full bg-slate-950/80 backdrop-blur-md text-white text-[10px] font-semibold tracking-wider uppercase">
-            {event.categoryName}
-          </span>
-          {event.isFree ? (
-            <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold tracking-wider uppercase shadow-xs">
-              Rolê Free
-            </span>
-          ) : event.badge ? (
-            <span className="px-2 py-0.5 rounded-full bg-[#FF5500] text-white text-[10px] font-bold tracking-wider uppercase shadow-xs">
-              {event.badge.trim()}
-            </span>
-          ) : null}
         </div>
 
         {/* Action icons (Top Right: Calendar, Favorite, Share) */}
-        <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+        <div className="absolute top-3 right-3 flex items-center gap-1 z-10">
           <button
             onClick={handleAddToCalendar}
             title="Salvar no Google Agenda"
-            className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-700 hover:text-[#FF5500] backdrop-blur-md flex items-center justify-center transition-all shadow-xs"
+            className="w-7 h-7 rounded-md bg-white hover:bg-slate-50 text-slate-700 hover:text-[#FF6D00] flex items-center justify-center transition-colors shadow-sm"
           >
             <Calendar className="w-3.5 h-3.5" />
           </button>
@@ -99,12 +79,12 @@ export const EventCard = ({ event, onPlayVideo }) => {
           <button
             onClick={toggleSave}
             title={isSaved ? 'Remover dos favoritos' : 'Salvar evento'}
-            className={`w-8 h-8 rounded-full flex items-center justify-center transition-all backdrop-blur-md shadow-xs ${
+            className={`w-7 h-7 rounded-md flex items-center justify-center transition-colors shadow-sm ${
               heartAnimated ? 'animate-spring' : ''
             } ${
               isSaved
-                ? 'bg-rose-500 text-white'
-                : 'bg-white/90 hover:bg-white text-slate-700 hover:text-rose-600'
+                ? 'bg-rose-600 text-white'
+                : 'bg-white hover:bg-slate-50 text-slate-700 hover:text-rose-600'
             }`}
           >
             <Heart className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} />
@@ -113,7 +93,7 @@ export const EventCard = ({ event, onPlayVideo }) => {
           <button
             onClick={handleShare}
             title="Compartilhar via WhatsApp"
-            className="w-8 h-8 rounded-full bg-white/90 hover:bg-white backdrop-blur-md text-slate-700 hover:text-emerald-700 flex items-center justify-center transition-all shadow-xs"
+            className="w-7 h-7 rounded-md bg-white hover:bg-slate-50 text-slate-700 hover:text-emerald-700 flex items-center justify-center transition-colors shadow-sm"
           >
             {copiedToast ? <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" /> : <Share2 className="w-3.5 h-3.5" />}
           </button>
@@ -127,34 +107,38 @@ export const EventCard = ({ event, onPlayVideo }) => {
               e.stopPropagation();
               onPlayVideo(event.videoTeaserId, event.title);
             }}
-            className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/95 hover:bg-white text-slate-900 text-[11px] font-bold flex items-center gap-1 shadow-md backdrop-blur-md transition-all hover:scale-105 z-10"
+            className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-white hover:bg-slate-50 text-slate-900 text-[11px] font-bold flex items-center gap-1.5 shadow-sm transition-colors z-10"
           >
-            <div className="w-3.5 h-3.5 rounded-full bg-[#FF5500] text-white flex items-center justify-center">
-              <Play className="w-2 h-2 fill-current ml-0.5" />
-            </div>
+            <Play className="w-3 h-3 fill-current text-[#FF6D00]" />
             <span>Vídeo</span>
           </button>
         )}
-
-        {/* Date Tag label (Bottom Left) */}
-        <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-white text-[11px] font-medium z-10 flex items-center gap-1">
-          <Calendar className="w-3 h-3 text-amber-400" />
-          <span>{event.dateLabel.split('(')[0]}</span>
-        </div>
       </div>
 
       {/* Content */}
-      <div className="p-5 flex flex-col flex-1 justify-between bg-white space-y-3">
+      <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between bg-white space-y-3">
         <div className="space-y-1.5">
+          {/* Editorial Category & Status Line */}
+          <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+            <span className="text-[#FF6D00] uppercase tracking-wide truncate">
+              {event.categoryName}
+            </span>
+            {event.isFree ? (
+              <span className="text-emerald-700 font-bold shrink-0">Entrada Franca</span>
+            ) : event.badge ? (
+              <span className="text-slate-600 font-semibold shrink-0">{event.badge.trim()}</span>
+            ) : null}
+          </div>
+
           {/* Location & Venue */}
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 gap-2">
             <div className="flex items-center gap-1.5 min-w-0">
-              <MapPin className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+              <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span className="truncate">{event.location}</span>
             </div>
 
             {event.city && (
-              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
+              <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded shrink-0 ${
                 event.city === 'Vera Cruz'
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                   : 'bg-slate-100 text-slate-600'

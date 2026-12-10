@@ -13,33 +13,26 @@ export const YouTubeReel = ({ onPlayVideo }) => {
   const heroVideo = FEATURED_VIDEOS.find((v) => v.featured) || FEATURED_VIDEOS[0];
 
   return (
-    <section className="py-16 sm:py-20 bg-gradient-to-b from-white via-slate-50 to-[#F8FAFC] border-y border-slate-200/80 relative overflow-hidden">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-0 right-10 w-96 h-96 bg-red-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section className="py-10 sm:py-12 bg-[#F8FAFC] border-y border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* 1. Channel Header & Official Subscription Callout */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-200">
-          <div className="space-y-3">
-            <div className="flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
-              <span className="px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-600 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <YoutubeIcon className="w-3.5 h-3.5 fill-current" />
-                {YOUTUBE_CHANNEL.channelName} • YouTube Oficial
-              </span>
-              <span className="text-xs text-slate-400 font-medium hidden sm:inline">
-                {YOUTUBE_CHANNEL.handle}
+        {/* 1. Channel Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-slate-200">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 text-xs font-bold text-red-600 uppercase tracking-wide">
+              <YoutubeIcon className="w-4 h-4 fill-current" />
+              <span>{YOUTUBE_CHANNEL.channelName} • YouTube Oficial</span>
+              <span className="text-slate-400 font-normal normal-case hidden sm:inline">
+                ({YOUTUBE_CHANNEL.handle})
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
-              Vídeos, Roteiros &amp; <span className="font-sans font-light tracking-wide text-red-600">Coberturas</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Vídeos, Roteiros e Coberturas
             </h2>
 
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl font-normal leading-relaxed">
-              Assista a matérias exclusivas pelo Lago Dourado, dicas de cinema, roteiro cultural de Vera Cruz, os bastidores da 39ª Oktoberfest e as melhores cervejarias da região.
+              Matérias pelo Lago Dourado, dicas de cinema, roteiro cultural de Vera Cruz, bastidores da Oktoberfest e cervejarias da região.
             </p>
           </div>
 
@@ -96,10 +89,10 @@ export const YouTubeReel = ({ onPlayVideo }) => {
 
         {/* 3. Featured Hero Video Spotlight (When "Todos" is selected) */}
         {activeTab === 'todos' && heroVideo && (
-          <div className="mb-10 rounded-3xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl text-white relative group">
+          <div className="mb-8 rounded-lg overflow-hidden bg-[#002B49] border border-[#05385C] text-white group">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
               
-              {/* Left Video Thumbnail with Big Play Button (7 cols) */}
+              {/* Left Video Thumbnail with Play Button (7 cols) */}
               <div
                 onClick={() => onPlayVideo(heroVideo.youtubeEmbedId, heroVideo.title)}
                 className="lg:col-span-7 relative aspect-video w-full overflow-hidden cursor-pointer bg-slate-900"
@@ -107,30 +100,26 @@ export const YouTubeReel = ({ onPlayVideo }) => {
                 <img
                   src={heroVideo.thumbnail}
                   alt={heroVideo.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#002B49]/70 via-transparent to-transparent pointer-events-none" />
                 
-                {/* Center Pulsing Play Button */}
+                {/* Center Play Button */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-16 sm:w-20 h-16 sm:h-20 rounded-full bg-red-600 text-white flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-red-500 transition-all">
-                    <Play className="w-7 sm:w-8 h-7 sm:h-8 fill-current ml-1" />
+                  <div className="w-14 sm:w-16 h-14 sm:h-16 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:bg-red-700 transition-colors">
+                    <Play className="w-6 sm:w-7 h-6 sm:h-7 fill-current ml-0.5" />
                   </div>
                 </div>
 
                 {/* Duration Badge */}
-                <span className="absolute bottom-4 right-4 px-3 py-1 rounded-lg bg-black/85 backdrop-blur-md text-white font-mono text-xs font-semibold">
+                <span className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded bg-black/85 text-white font-mono text-xs font-semibold">
                   {heroVideo.duration}
-                </span>
-
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
-                  ★ Vídeo Destaque da Semana
                 </span>
               </div>
 
               {/* Right Content Meta (5 cols) */}
-              <div className="lg:col-span-5 p-6 sm:p-8 space-y-4">
-                <div className="flex items-center gap-2 text-xs text-red-400 font-bold uppercase tracking-wider">
+              <div className="lg:col-span-5 p-6 sm:p-8 space-y-3.5">
+                <div className="flex items-center gap-2 text-xs text-red-400 font-bold uppercase tracking-wide">
                   <Video className="w-4 h-4 text-red-400" />
                   <span>{heroVideo.category}</span>
                 </div>
@@ -142,12 +131,12 @@ export const YouTubeReel = ({ onPlayVideo }) => {
                   {heroVideo.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal">
                   {heroVideo.summary}
                 </p>
 
-                <div className="flex items-center gap-4 text-xs text-slate-400 pt-2 border-t border-slate-800">
-                  <span className="flex items-center gap-1 font-semibold text-slate-300">
+                <div className="flex items-center gap-4 text-xs text-slate-300 pt-2 border-t border-white/10">
+                  <span className="flex items-center gap-1 font-semibold">
                     <Eye className="w-3.5 h-3.5 text-slate-400" />
                     {heroVideo.views}
                   </span>
@@ -155,10 +144,10 @@ export const YouTubeReel = ({ onPlayVideo }) => {
                   <span>{heroVideo.date}</span>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-1">
                   <button
                     onClick={() => onPlayVideo(heroVideo.youtubeEmbedId, heroVideo.title)}
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md hover:scale-102"
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors flex items-center justify-center gap-2"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>Assistir Agora no Portal</span>
@@ -171,49 +160,43 @@ export const YouTubeReel = ({ onPlayVideo }) => {
         )}
 
         {/* 4. Grid of Recent Channel Videos */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredVideos.map((video) => (
             <div
               key={video.id}
               onClick={() => onPlayVideo(video.youtubeEmbedId, video.title)}
-              className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-2xs hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+              className="group cursor-pointer bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-slate-300 transition-colors flex flex-col justify-between"
             >
               {/* Thumbnail Container */}
               <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
                 <img
                   src={video.thumbnail}
                   alt={video.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ease-out"
                 />
 
-                {/* Big Center Play Button */}
+                {/* Center Play Button */}
                 <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
-                  <div className="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-red-500 transition-transform">
+                  <div className="w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center shadow-md group-hover:bg-red-700 transition-colors">
                     <Play className="w-4 h-4 fill-current ml-0.5" />
                   </div>
                 </div>
 
                 {/* Duration Badge */}
-                <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md text-white font-mono text-[11px] font-semibold">
+                <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/85 text-white font-mono text-[11px] font-semibold">
                   {video.duration}
                 </span>
-
-                {/* Category Badge */}
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider">
-                  {video.category}
-                </span>
-
-                {/* Status Badge */}
-                {video.badge && (
-                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[9px] font-bold uppercase tracking-wider shadow-xs">
-                    {video.badge}
-                  </span>
-                )}
               </div>
 
               {/* Video Info */}
-              <div className="p-5 flex flex-col flex-1 justify-between bg-white space-y-3">
+              <div className="p-4 flex flex-col flex-1 justify-between bg-white space-y-2.5">
                 <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                    <span className="text-red-600 uppercase tracking-wide truncate">{video.category}</span>
+                    {video.badge && (
+                      <span className="text-slate-500 shrink-0">{video.badge}</span>
+                    )}
+                  </div>
                   <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-red-600 transition-colors leading-snug line-clamp-2">
                     {video.title}
                   </h3>

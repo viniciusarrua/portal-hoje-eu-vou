@@ -41,12 +41,8 @@ export function PasswordGate({ children }) {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#002B49] flex flex-col items-center justify-center px-4 py-8 relative overflow-hidden font-sans selection:bg-[#FF6D00] selection:text-white">
-      {/* Subtle decorative background glow */}
-      <div className="pointer-events-none absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#FF6D00]/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-[#05385C] blur-3xl" />
-
-      <div className="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 p-7 sm:p-9">
+    <div className="min-h-screen w-full bg-[#002B49] flex flex-col items-center justify-center px-4 py-8 font-sans selection:bg-[#FF6D00] selection:text-white">
+      <div className="w-full max-w-md bg-white rounded-xl shadow-xl border border-slate-200 p-7 sm:p-9">
         {/* Brand header */}
         <div className="flex flex-col items-center text-center mb-7">
           <div className="bg-[#002B49] px-5 py-3 rounded-xl shadow-md mb-5">
