@@ -17,6 +17,7 @@ import { QuickSearchModal } from './components/QuickSearchModal';
 import { VideoModal } from './components/VideoModal';
 import { PodcastGlobalPlayer } from './components/PodcastGlobalPlayer';
 import { PodcastVideoModal } from './components/PodcastVideoModal';
+import { PasswordGate } from './components/PasswordGate';
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -67,7 +68,8 @@ export function App() {
   };
 
   return (
-    <BrandingProvider>
+    <PasswordGate>
+      <BrandingProvider>
       <AdvertisersProvider>
         <BannersProvider>
           <EventsProvider>
@@ -156,6 +158,7 @@ export function App() {
         </BannersProvider>
       </AdvertisersProvider>
     </BrandingProvider>
+    </PasswordGate>
   );
 }
 
