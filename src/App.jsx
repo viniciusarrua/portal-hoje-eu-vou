@@ -8,6 +8,7 @@ import { StaysProvider } from './context/StaysContext';
 import { PodcastProvider } from './context/PodcastContext';
 import { TouristSpotsProvider } from './context/TouristSpotsContext';
 import { TheaterProvider } from './context/TheaterContext';
+import { MoviesProvider } from './context/MoviesContext';
 import { LecturesProvider } from './context/LecturesContext';
 import { SocialActionsProvider } from './context/SocialActionsContext';
 import { Navbar } from './components/Navbar';
@@ -76,7 +77,8 @@ export function App() {
             <StaysProvider>
               <TouristSpotsProvider>
                 <TheaterProvider>
-                  <LecturesProvider>
+                  <MoviesProvider>
+                    <LecturesProvider>
                     <SocialActionsProvider>
                       <PodcastProvider>
                         <HashRouter>
@@ -151,6 +153,7 @@ export function App() {
                       </PodcastProvider>
                     </SocialActionsProvider>
                   </LecturesProvider>
+                  </MoviesProvider>
                 </TheaterProvider>
               </TouristSpotsProvider>
             </StaysProvider>

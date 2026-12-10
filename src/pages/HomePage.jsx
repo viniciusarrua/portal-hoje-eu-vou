@@ -11,7 +11,7 @@ import { TodayEventsSection } from '../components/TodayEventsSection';
 import { HomeWeatherWidget } from '../components/WeatherWidget';
 import { useBanners } from '../context/BannersContext';
 import { usePodcast } from '../context/PodcastContext';
-import { EVENTS } from '../data/events';
+import { useEvents } from '../context/EventsContext';
 import { CATEGORIES } from '../data/categories';
 import { ADVERTISEMENTS } from '../data/advertisements';
 import { useAdvertisers } from '../context/AdvertisersContext';
@@ -37,6 +37,7 @@ import {
 } from 'lucide-react';
 
 export const HomePage = ({ onPlayVideo }) => {
+  const { events } = useEvents();
   const { advertisers, trackWhatsAppClick } = useAdvertisers();
   const { inFeedAds, boxAds, midBanner, siteTexts } = useBanners();
   const { playEpisode, isPlaying, currentEpisode, episodes } = usePodcast();
@@ -50,10 +51,10 @@ export const HomePage = ({ onPlayVideo }) => {
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
 
   // Free events
-  const freeEvents = EVENTS.filter((e) => e.isFree);
+  const freeEvents = (events || []).filter((e) => e.isFree);
 
-  // Categorized & Filtered events (Ticket360 style)
-  const filteredEvents = EVENTS.filter((event) => {
+  // Categorized & Filtered events
+  const filteredEvents = (events || []).filter((event) => {
     if (homeCityFilter !== 'todos') {
       if (homeCityFilter === 'santa-cruz' && event.city !== 'Santa Cruz do Sul') return false;
       if (homeCityFilter === 'vera-cruz' && event.city !== 'Vera Cruz') return false;

@@ -164,6 +164,43 @@ function formatEventForPortal(ev) {
   };
 }
 
+function formatMovieForPortal(ev, publicCover) {
+  const locationName = String(ev.location || 'Cine Santa Cruz').trim();
+  const times = String(ev.time || '19:00').split('•').map(t => t.trim()).filter(Boolean);
+  return {
+    id: ev.id || `movie-${slugify(ev.title)}-${Date.now().toString().slice(-4)}`,
+    slug: ev.slug || slugify(ev.title),
+    title: String(ev.title || '').trim(),
+    originalTitle: String(ev.title || '').trim(),
+    director: String(ev.organizer || 'Cine Santa Cruz').trim(),
+    cast: '',
+    genre: String(ev.categoryName || 'Cinema em Cartaz').trim(),
+    duration: String(ev.time || 'Consulte sessões').trim(),
+    time: String(ev.time || '19:00').trim(),
+    price: String(ev.price || 'Consulte bilheteria').trim(),
+    rating: String(ev.rating || 'L').trim(),
+    synopsis: String(ev.description || ev.subtitle || '').trim(),
+    poster: String(publicCover || './hoje-eu-vou-logo.png').trim(),
+    status: 'Em Cartaz',
+    active: true,
+    location: locationName,
+    ticketUrl: String(ev.ticketUrl || ev.sourceUrl || '').trim(),
+    cinemas: [
+      {
+        cinemaId: 'cine-santa-cruz',
+        cinemaName: locationName,
+        room: 'Sala Digital',
+        sessions: times.map(t => ({
+          time: t,
+          format: '2D / Consulte',
+          price: String(ev.price || 'Consulte bilheteria').trim()
+        })),
+        bookingUrl: String(ev.ticketUrl || ev.sourceUrl || '').trim()
+      }
+    ]
+  };
+}
+
 function publishApprovedEvents(idsToPublish = null) {
   const cfg = readConfig();
   const queue = readQueue();
@@ -186,17 +223,28 @@ function publishApprovedEvents(idsToPublish = null) {
   if (!Array.isArray(portalData.events)) {
     portalData.events = [];
   }
+  if (!Array.isArray(portalData.movies)) {
+    portalData.movies = [];
+  }
 
-  const existingSlugs = new Set(portalData.events.map(e => e.slug || slugify(e.title)));
+  const existingEventSlugs = new Set(portalData.events.map(e => e.slug || slugify(e.title)));
+  const existingMovieSlugs = new Set(portalData.movies.map(m => m.slug || slugify(m.title)));
   const added = [];
   const promotedMap = new Map();
 
   for (const item of targets) {
     const formatted = formatEventForPortal(item);
     promotedMap.set(item.id, formatted.coverImage);
-    if (!existingSlugs.has(formatted.slug)) {
+
+    if (formatted.category === 'cinema') {
+      if (!existingMovieSlugs.has(formatted.slug)) {
+        portalData.movies.unshift(formatMovieForPortal(item, formatted.coverImage));
+        existingMovieSlugs.add(formatted.slug);
+        added.push(formatted);
+      }
+    } else if (!existingEventSlugs.has(formatted.slug)) {
       portalData.events.unshift(formatted);
-      existingSlugs.add(formatted.slug);
+      existingEventSlugs.add(formatted.slug);
       added.push(formatted);
     }
   }

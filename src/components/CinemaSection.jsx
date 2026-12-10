@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MOVIES } from '../data/cinema';
-import { Film, Play, Clock, ExternalLink, ChevronRight, Sparkles } from 'lucide-react';
+import { useMovies } from '../context/MoviesContext';
+import { Film, Play, Clock, ChevronRight, MapPin } from 'lucide-react';
 
 export const CinemaSection = ({ onPlayVideo, title, subtitle }) => {
+  const { movies } = useMovies();
+  const activeMovies = movies || [];
+
   return (
     <section className="py-10 sm:py-12 bg-[#002B49] text-white border-t border-[#05385C]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -18,7 +21,7 @@ export const CinemaSection = ({ onPlayVideo, title, subtitle }) => {
               {title ? title : 'Filmes em Cartaz esta Semana'}
             </h2>
             <p className="text-xs sm:text-sm text-slate-200 max-w-2xl font-normal leading-relaxed">
-              {subtitle || 'Confira os filmes em exibição na cidade com sinopses, trailers oficiais, duração e classificação indicativa.'}
+              {subtitle || 'Confira os filmes em exibição na cidade com sinopses, horários das sessões, valores e classificação indicativa.'}
             </p>
           </div>
 
@@ -32,8 +35,17 @@ export const CinemaSection = ({ onPlayVideo, title, subtitle }) => {
         </div>
 
         {/* Movies Grid */}
+        {activeMovies.length === 0 ? (
+          <div className="rounded-lg bg-[#001F35] border border-white/10 p-8 text-center space-y-2">
+            <Film className="w-8 h-8 text-[#FF6D00] mx-auto opacity-80" />
+            <p className="text-sm font-bold text-white">Nenhum filme em cartaz cadastrado no momento</p>
+            <p className="text-xs text-slate-300">
+              Os filmes aprovados pelo BOT de Pesquisa de Eventos ou cadastrados no painel aparecem automaticamente aqui.
+            </p>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {MOVIES.map((movie) => (
+          {activeMovies.map((movie) => (
             <article
               key={movie.id}
               className="group bg-[#001F35] rounded-lg overflow-hidden border border-white/10 hover:border-[#FF6D00] transition-colors flex flex-col justify-between"
@@ -77,10 +89,14 @@ export const CinemaSection = ({ onPlayVideo, title, subtitle }) => {
                 {/* Movie Meta Content */}
                 <div className="p-5 space-y-2.5">
                   <div className="flex items-center gap-2 text-xs text-slate-400">
-                    <Clock className="w-3.5 h-3.5 text-amber-400" />
-                    <span>{movie.duration}</span>
-                    <span>•</span>
-                    <span className="truncate">{movie.director}</span>
+                    <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span className="truncate">{movie.time || movie.duration || 'Consulte sessões'}</span>
+                    {movie.price && (
+                      <>
+                        <span>•</span>
+                        <span className="text-amber-300 font-semibold truncate">{movie.price}</span>
+                      </>
+                    )}
                   </div>
 
                   <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition-colors leading-snug line-clamp-1">
@@ -90,6 +106,13 @@ export const CinemaSection = ({ onPlayVideo, title, subtitle }) => {
                   <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">
                     {movie.synopsis}
                   </p>
+
+                  {movie.location && (
+                    <div className="flex items-center gap-1.5 text-[11px] text-slate-400 pt-0.5">
+                      <MapPin className="w-3 h-3 text-[#FF6D00] shrink-0" />
+                      <span className="truncate">{movie.location}</span>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -97,7 +120,7 @@ export const CinemaSection = ({ onPlayVideo, title, subtitle }) => {
               <div className="p-4 pt-0">
                 <Link
                   to="/cinema"
-                  className="w-full py-2.5 px-4 rounded-xl bg-slate-900/90 hover:bg-amber-400 hover:text-slate-950 text-slate-200 border border-slate-800 text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                  className="w-full py-2.5 px-4 rounded-lg bg-[#002B49] hover:bg-[#FF6D00] text-white border border-white/15 text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
                 >
                   <span>Ver Detalhes do Filme</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -106,6 +129,7 @@ export const CinemaSection = ({ onPlayVideo, title, subtitle }) => {
             </article>
           ))}
         </div>
+        )}
 
       </div>
     </section>

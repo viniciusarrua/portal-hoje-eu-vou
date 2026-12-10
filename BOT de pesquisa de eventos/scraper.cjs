@@ -708,10 +708,11 @@ function getExistingEventSignatures() {
   try {
     if (fs.existsSync(PORTAL_DATA_PATH)) {
       const data = JSON.parse(fs.readFileSync(PORTAL_DATA_PATH, 'utf-8'));
-      for (const ev of data.events || []) {
+      for (const ev of [...(data.events || []), ...(data.movies || [])]) {
         if (ev.title) signatures.add(slugify(ev.title));
         if (ev.slug) signatures.add(ev.slug);
         if (ev.sourceUrl) signatures.add(ev.sourceUrl);
+        if (ev.ticketUrl) signatures.add(ev.ticketUrl);
       }
     }
   } catch {}

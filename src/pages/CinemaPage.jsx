@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MOVIES } from '../data/cinema';
+import { useMovies } from '../context/MoviesContext';
 import { Film, Play, Clock, ExternalLink, ArrowLeft, ShieldCheck, Popcorn, Sparkles } from 'lucide-react';
 
 export const CinemaPage = ({ onPlayVideo }) => {
+  const { movies } = useMovies();
+  const activeMovies = movies || [];
   return (
     <div className="w-full bg-[#0B0F19] text-white min-h-screen py-10 selection:bg-[#FF6D00] selection:text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -42,12 +44,17 @@ export const CinemaPage = ({ onPlayVideo }) => {
           <span className="font-bold text-white uppercase tracking-wider">
             Filmes Atualmente em Exibição
           </span>
-          <span>{MOVIES.length} títulos em cartaz</span>
+          <span>{activeMovies.length} títulos em cartaz</span>
         </div>
 
         {/* Movies Detailed List (Only the movies in cartaz) */}
         <div className="space-y-8">
-          {MOVIES.map((movie) => (
+          {activeMovies.length === 0 ? (
+            <div className="rounded-xl bg-[#111827] border border-slate-800 p-10 text-center space-y-2">
+              <p className="text-base font-bold text-white">Nenhum filme em cartaz cadastrado no momento</p>
+              <p className="text-xs text-slate-400">Os filmes publicados pelo BOT de Pesquisa de Eventos aparecem automaticamente aqui e na Home.</p>
+            </div>
+          ) : activeMovies.map((movie) => (
             <article
               key={movie.id}
               className="group rounded-3xl bg-[#111827] border border-slate-800 hover:border-[#FF6D00] p-6 sm:p-8 transition-all duration-300 shadow-xl"
